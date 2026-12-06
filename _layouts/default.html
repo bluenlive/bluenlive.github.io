@@ -33,5 +33,55 @@
     </div>
 
     {% include scripts.html locale=locale %}
+
+{%- comment -%} Mermaid 다이어그램 가운데 정렬 및 세로 간격 축소 스타일 시작 {%- endcomment -%}
+<style>
+  .mermaid {
+    text-align: center;
+    margin: 1.5em 0;
+  }
+  .mermaid svg {
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+  }
+</style>
+
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+
+  document.addEventListener('DOMContentLoaded', async () => {
+    const blocks = document.querySelectorAll('div.language-mermaid, pre > code.language-mermaid');
+    if (blocks.length === 0) return;
+
+    blocks.forEach((block) => {
+      const isDiv = block.tagName === 'DIV';
+      const code = isDiv ? block.querySelector('code') : block;
+      const target = isDiv ? block : block.parentElement;
+      if (!code || !target) return;
+
+      const div = document.createElement('div');
+      div.className = 'mermaid';
+      div.textContent = code.textContent;
+      target.replaceWith(div);
+    });
+
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: 'neutral',
+      flowchart: {
+        rankSpacing: 30, // 상하(세로) 단계 간격 (기본값: 50)
+        nodeSpacing: 30, // 좌우 노드 간격 (기본값: 50)
+        padding: 8       // 노드 내부 여백 (기본값: 15)
+      }
+    });
+
+    await mermaid.run({
+      querySelector: '.mermaid'
+    });
+  });
+</script>
+{%- comment -%} Mermaid 다이어그램 스크립트 끝 {%- endcomment -%}
+
   </body>
 </html>
