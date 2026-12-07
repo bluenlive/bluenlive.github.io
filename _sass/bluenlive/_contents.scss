@@ -439,6 +439,12 @@ del {
   text-align: left !important;
 }
 
+// 목록의 항목에 문단 수식만 있으면 위아래 여백을 없애 다른 항목과 줄간격을 맞춤
+.page__content li > .MathJax_Preview:first-child + .MathJax_Display:nth-last-child(2) {
+  margin: 0;
+  padding: 0;
+}
+
 // 모바일에서 본문을 읽기 편하도록 글자 크기와 줄 간격을 키움
 @media (max-width: #{$medium - 1px}) {
   html {
