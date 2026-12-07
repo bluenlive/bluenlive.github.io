@@ -433,3 +433,14 @@ del {
     }
   }
 }
+
+// 모바일에서 본문을 읽기 편하도록 글자 크기와 줄 간격을 키움
+@media (max-width: #{$medium - 1px}) {
+  html {
+    font-size: 16px;
+  }
+
+  .page__content {
+    line-height: 1.65;
+  }
+}

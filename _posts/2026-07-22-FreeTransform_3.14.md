@@ -26,7 +26,7 @@ categories:
 다운은 아래 링크에서 받을 수 있다.
 
 {% include bnl_download-box.html
-   file="/attachment/2026-07-22/FreeTransform3.14.rar"
+   file="/attachment/2026-07-22/FreeTransform_3.14.rar"
    password="teus.me" %}
 
 ## 간단한 사용법
