@@ -59,17 +59,43 @@
     var searchInput = document.getElementById('search-input');
     var resultsContainer = document.getElementById('search-results');
     
-    if (searchInput && resultsContainer) {
-      SimpleJekyllSearch({
-        searchInput: searchInput,
-        resultsContainer: resultsContainer,
-        json: "{{ '/assets/js/data/search.js' | relative_url }}",
-        searchResultTemplate: '<li class="search-result-item"><a href="{url}">{title}</a><div class="search-meta"><span class="search-date">{date}</span></div></li>',
-        noResultsText: '<li class="no-result">검색 결과가 없습니다.</li>',
-        limit: 10,
-        fuzzy: false
-      });
+    if (!searchInput || !resultsContainer) return;
+
+    // 검색 데이터는 용량이 크므로 검색창을 처음 사용할 때 불러옴
+    var searchLoading = false;
+
+    function loadSearch() {
+      if (searchLoading) return;
+      searchLoading = true;
+
+      fetch("{{ '/assets/js/data/search.js' | relative_url }}")
+        .then(function (response) {
+          if (!response.ok) throw new Error('HTTP ' + response.status);
+          return response.json();
+        })
+        .then(function (data) {
+          SimpleJekyllSearch({
+            searchInput: searchInput,
+            resultsContainer: resultsContainer,
+            json: data,
+            searchResultTemplate: '<li class="search-result-item"><a href="{url}">{title}</a><div class="search-meta"><span class="search-date">{date}</span></div></li>',
+            noResultsText: '<li class="no-result">검색 결과가 없습니다.</li>',
+            limit: 10,
+            fuzzy: false
+          });
+
+          // 불러오는 동안 입력한 검색어가 있으면 바로 검색
+          if (searchInput.value) searchInput.dispatchEvent(new Event('input'));
+        })
+        .catch(function (err) {
+          searchLoading = false; // 다음에 다시 시도
+          console.error('검색 데이터 로드 실패:', err);
+        });
     }
+
+    searchInput.addEventListener('focus', loadSearch);
+    searchInput.addEventListener('input', loadSearch);
+    if (document.activeElement === searchInput) loadSearch();
   });
 </script>
 
@@ -284,6 +310,20 @@
           toggleCodeBlock(true);  // 하단에서 접을 때는 블록 상단으로 스크롤 보정
         });
       }
+    });
+  });
+</script>
+
+<script>
+  // 본문의 표가 화면보다 넓으면 표만 가로로 스크롤되도록 감쌈
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.page__content table').forEach(function (table) {
+      if (table.closest('pre, .highlight, .code-block-wrapper') || table.parentElement.closest('table')) return;
+
+      var wrapper = document.createElement('div');
+      wrapper.className = 'table-scroll';
+      table.parentNode.insertBefore(wrapper, table);
+      wrapper.appendChild(table);
     });
   });
 </script>

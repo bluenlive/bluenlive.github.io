@@ -5,7 +5,18 @@ layout: default
 <!-- BLUEnLIVE [ -->
 {%- comment -%} 수식이 있는 글에서만 MathJax를 불러옴 {%- endcomment -%}
 {% if content contains '\(' or content contains '\[' %}
-<script type="text/x-mathjax-config">MathJax.Hub.Config({ "HTML-CSS": { scale: 88 } });</script>
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({ "HTML-CSS": { scale: 88 } });
+
+  // 화면 밖으로 나가는 긴 인라인 수식을 표시 (모바일 스타일은 _contents.scss)
+  MathJax.Hub.Register.StartupHook("End", function () {
+    document.querySelectorAll('.page__content .MathJax').forEach(function (math) {
+      if (!math.closest('.MathJax_Display') && math.getBoundingClientRect().right > document.documentElement.clientWidth) {
+        math.classList.add('math-wide');
+      }
+    });
+  });
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script>
 {% endif %}
 <!-- BLUEnLIVE ] -->

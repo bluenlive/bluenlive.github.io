@@ -442,5 +442,25 @@ del {
 
   .page__content {
     line-height: 1.65;
+    overflow-wrap: break-word; // 긴 영문, 인라인 코드 줄바꿈
+
+    // 화면보다 넓은 표와 문단 수식은 그 안에서만 가로 스크롤
+    .table-scroll,
+    .MathJax_Display,
+    .math-wide {
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    .MathJax_Display,
+    .math-wide {
+      padding: 0.3em 0; // 수식의 위아래가 잘리지 않도록 여유를 둠
+    }
+
+    .math-wide {
+      display: inline-block;
+      max-width: 100%;
+      vertical-align: middle;
+    }
   }
 }
