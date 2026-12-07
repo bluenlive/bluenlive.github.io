@@ -60,6 +60,9 @@
     const blocks = document.querySelectorAll('div.language-mermaid, pre > code.language-mermaid');
     if (blocks.length === 0) return;
 
+    // 좁은 화면에서는 가로 방향 순서도를 세로로 바꿈 (글자가 작아지는 것을 막음)
+    const narrow = window.matchMedia('(max-width: 600px)').matches;
+
     blocks.forEach((block) => {
       const isDiv = block.tagName === 'DIV';
       const code = isDiv ? block.querySelector('code') : block;
@@ -68,7 +71,9 @@
 
       const div = document.createElement('div');
       div.className = 'mermaid';
-      div.textContent = code.textContent;
+      div.textContent = narrow
+        ? code.textContent.replace(/^(\s*(?:flowchart|graph)\s+)LR\b/, '$1TD')
+        : code.textContent;
       target.replaceWith(div);
     });
 
@@ -78,7 +83,8 @@
       flowchart: {
         rankSpacing: 30, // 상하(세로) 단계 간격 (기본값: 50)
         nodeSpacing: 30, // 좌우 노드 간격 (기본값: 50)
-        padding: 8       // 노드 내부 여백 (기본값: 15)
+        padding: 8,      // 노드 내부 여백 (기본값: 15)
+        subGraphTitleMargin: { top: 4, bottom: 12 } // 묶음 제목의 위아래 여백 (기본값: 0)
       }
     });
 
