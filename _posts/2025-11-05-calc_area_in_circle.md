@@ -1,34 +1,34 @@
 ---
 layout: single
-title: "정사각형 내의 사분원을 n×n 분할한 각 블럭의 면적을 적분으로 계산"
+title: "정사각형 내의 사분원을 n×n 분할한 각 블록의 면적을 적분으로 계산"
 date: 2025-11-05 22:20:00 +0900
 categories:
   - algorithm
 ---
 
-아래 그림과 같이 정사각형 내의 사분원을 $n \times n$ 분할한 각 블럭의 면적을 부정적분으로 정확히 계산하는 방법 포스팅.
+아래 그림과 같이 정사각형 내의 사분원을 $n \times n$ 분할한 각 블록의 면적을 부정적분으로 정확히 계산하는 방법 포스팅.
 
 ![image](/images/2025-11-05/checks_B_okl_s64_Q.webp)
 
-짧게 말하면, 각 블럭의 면적은 사분원의 높이 함수 $y(x)=\sqrt{L^2-x^2}$를 블럭의 세로 구간 $[y_0,y_1]$으로 잘라낸 뒤 $x$ 방향으로 적분해 정확히 계산할 수 있다.
+짧게 말하면, 각 블록의 면적은 사분원의 높이 함수 $y(x)=\sqrt{L^2-x^2}$를 블록의 세로 구간 $[y_0,y_1]$으로 잘라낸 뒤 $x$ 방향으로 적분해 정확히 계산할 수 있다.
 
-## 좌표 설정과 블럭 정의
+## 좌표 설정과 블록 정의
 
 {% capture algo0 %}
 - **정사각형 한 변의 길이:** $L$
 - **분할 개수:** $n$
-- **블럭 한 변의 길이:**
+- **블록 한 변의 길이:**
 
   $$
   \Delta=\frac{L}{n}
   $$
 
 - **사분원:** $x^2+y^2\le L^2,\; x\ge 0,\; y\ge 0$
-- **블럭 $(i,j)$:** $x\in[x_0,x_1]=[i\Delta,(i+1)\Delta],\quad y\in[y_0,y_1]=[j\Delta,(j+1)\Delta]$
+- **블록 $(i,j)$:** $x\in[x_0,x_1]=[i\Delta,(i+1)\Delta],\quad y\in[y_0,y_1]=[j\Delta,(j+1)\Delta]$
 {% endcapture %}
 {% include bnl_algorithm.html content=algo0 %}
 
-## 블럭 면적의 정확한 적분식
+## 블록 면적의 정확한 적분식
 
 {% capture algo1 %}
 - **사분원의 높이:**
@@ -37,14 +37,14 @@ categories:
   y(x)=\sqrt{L^2-x^2}
   $$
 
-- **임계 $x$:** 사분원 높이가 블럭의 $y$ 경계와 같아지는 점
+- **임계 $x$:** 사분원 높이가 블록의 $y$ 경계와 같아지는 점
 
   $$
   t_0=\sqrt{L^2-y_0^2},\quad t_1=\sqrt{L^2-y_1^2}\quad(0\le y_0<y_1\le L)
   $$
 
 - **구간 분해:**
-  - $x\le t_1$: 블럭이 사분원으로 가득 참 → 높이 $=y_1-y_0$
+  - $x\le t_1$: 블록이 사분원으로 가득 참 → 높이 $=y_1-y_0$
   - $t_1<x\le t_0$: 일부만 포함 → 높이 $=y(x)-y_0$
   - $x>t_0$: 사분원 밖 → 높이 $=0$
 
@@ -141,7 +141,7 @@ int main() {
 
     double *areas = (double *)malloc(sizeof(double) * n * n);
 
-    // 모든 블럭의 정확한 면적을 계산
+    // 모든 블록의 정확한 면적을 계산
     for (int i = 0; i < n; ++i) {
         for (int j = 0; j < n; ++j) {
             double a = block_area_exact(j, i, n, L);

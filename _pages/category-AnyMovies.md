@@ -1,5 +1,5 @@
 ---
-title: "그외 모든 영화"
+title: "그 외 모든 영화"
 layout: archive
 permalink: /AnyMovies
 ---

@@ -1,0 +1,7 @@
+{%- comment -%} 글의 대표 이미지: header.teaser > header.og_image > 본문의 첫 이미지 > 카테고리 이름 {%- endcomment -%}
+{%- assign thumb = include.post.header.teaser | default: include.post.header.og_image | default: include.post.auto_og_image -%}
+{%- if thumb -%}
+<img src="{{ thumb | relative_url | escape_once }}" alt=""{% unless include.eager %} loading="lazy"{% endunless %}>
+{%- else -%}
+<span class="noimg" aria-hidden="true">{% include home/label.html post=include.post %}</span>
+{%- endif -%}

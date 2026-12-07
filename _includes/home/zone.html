@@ -1,0 +1,14 @@
+{%- comment -%}
+  구역에 속한 최근 글을 카드로 출력
+  zone: 구역 이름, limit: 글 수, except: 제외할 카테고리, skip: 제외할 글의 주소
+{%- endcomment -%}
+{%- capture zone_categories -%}|{%- for group in site.data.navigation.sidebar-category -%}{%- for child in group.children -%}{%- if child.zone == include.zone and child.category != include.except -%}{{ child.category }}|{%- endif -%}{%- endfor -%}{%- endfor -%}{%- endcapture -%}
+{%- assign zone_count = 0 -%}
+{%- for zone_post in site.posts -%}
+  {%- if zone_count >= include.limit -%}{%- break -%}{%- endif -%}
+  {%- capture zone_key -%}|{{ zone_post.categories | first }}|{%- endcapture -%}
+  {%- if zone_categories contains zone_key and zone_post.url != include.skip %}
+  {% include home/card.html post=zone_post %}
+    {%- assign zone_count = zone_count | plus: 1 -%}
+  {%- endif -%}
+{%- endfor %}

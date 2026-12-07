@@ -1,0 +1,21 @@
+  <div id="search-wrapper" class="d-flex align-items-center">
+    <div id="search-container">
+      <i class="fas fa-search search-icon"></i>
+      <input
+        type="text"
+        id="search-input"
+        class="form-control"
+        autocomplete="off"
+        placeholder="검색어를 입력하세요..."
+      >
+      <i class="fas fa-times-circle" id="search-cleaner"></i>
+    </div>
+    
+    <div id="search-result-wrapper" class="d-none">
+      <div class="d-flex justify-content-between font-weight-light border-bottom pb-2 mb-3">
+        <span>검색 결과</span>
+        <span id="search-hints"></span>
+      </div>
+      <ul id="search-results" class="list-unstyled"></ul>
+    </div>
+  </div>

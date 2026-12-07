@@ -1,0 +1,11 @@
+{%- comment -%} 구역에 속한 카테고리 링크 (except: 제외할 카테고리) {%- endcomment -%}
+<ul class="chips">
+  {%- for group in site.data.navigation.sidebar-category -%}
+    {%- for child in group.children -%}
+      {%- assign count = site.categories[child.category].size | default: 0 -%}
+      {%- if child.zone == include.zone and child.category != include.except and count > 0 %}
+  <li><a href="{{ child.url | relative_url }}">{{ child.title }} <small>{{ count }}</small></a></li>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endfor %}
+</ul>

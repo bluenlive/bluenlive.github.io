@@ -1,5 +1,5 @@
 ---
-title: "영화잡답"
+title: "영화잡담"
 layout: archive
 permalink: /MovieTalk
 ---

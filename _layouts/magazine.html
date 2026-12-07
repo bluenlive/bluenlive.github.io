@@ -1,0 +1,183 @@
+---
+layout: default
+---
+{%- comment -%} 매거진형 홈 화면. _plugins/home.rb가 첫 화면(/)에 적용함 {%- endcomment -%}
+{%- assign lead = site.posts.first -%}
+
+<main id="main" class="mag">
+<h1 class="visually-hidden">{{ site.title }}</h1>
+
+{%- comment -%} 최신 글 {%- endcomment -%}
+<section class="mag-in top">
+  <a class="lead" href="{{ lead.url | relative_url }}">
+    {%- if lead.header.teaser or lead.header.og_image or lead.auto_og_image -%}{% include home/thumb.html post=lead eager=true %}{%- endif %}
+    <h2>{{ lead.title | escape_once }}</h2>
+    <p>{{ lead.content | home_summary }}</p>
+    <small>{% include home/label.html post=lead %}, {{ lead.date | date: site.date_format }}</small>
+  </a>
+  <div>
+    <ul class="recent">
+      {%- for post in site.posts offset: 1 limit: 6 %}
+      <li><a href="{{ post.url | relative_url }}">{% include home/thumb.html post=post eager=true %}<span><b>{{ post.title | escape_once }}</b><small>{% include home/label.html post=post %}, {{ post.date | date: "%Y. %-m. %-d." }}</small></span></a></li>
+      {%- endfor %}
+    </ul>
+    <a class="more" href="{{ '/page2/' | relative_url }}">이전 글 더 보기</a>
+  </div>
+</section>
+
+{%- comment -%} 프로그램 공방 {%- endcomment -%}
+{%- assign star = site.data.home_programs | where: "featured", true | first -%}
+<section id="program">
+  <div class="mag-in">
+    <div class="head"><h2>프로그램 공방</h2>{% include home/chips.html zone="program" %}</div>
+    <div class="prog">
+      {%- if star %}
+      <div class="star">
+        <a href="{{ star.post.url | relative_url }}" aria-label="{{ star.name }} 설명 보기">{% include home/thumb.html post=star.post %}</a>
+        <h3>{{ star.name }} <span>{{ star.version }}</span></h3>
+        <p>{{ star.description }}</p>
+        <div class="act">
+          {%- if star.file %}<a class="dl" href="{{ star.file | relative_url }}">다운로드</a>{% endif %}
+          <a class="line" href="{{ star.post.url | relative_url }}">설명 보기</a>
+        </div>
+        {%- if star.password %}<p class="pw">모든 압축 파일의 비밀번호는 <b>{{ star.password }}</b>입니다.</p>{% endif %}
+      </div>
+      {%- endif %}
+      <ul class="plist">
+        {%- for item in site.data.home_programs -%}
+          {%- unless item.featured %}
+        <li>
+          <a class="pname" href="{{ item.post.url | relative_url }}"><b>{{ item.name }}</b><small>{{ item.description }}</small></a>
+          <span class="pver">{{ item.version }}</span>
+          <time datetime="{{ item.post.date | date_to_xmlschema }}">{{ item.post.date | date: "%Y. %-m. %-d." }}</time>
+          {% if item.file %}<a class="get" href="{{ item.file | relative_url }}" aria-label="{{ item.name }} 다운로드">다운로드</a>{% else %}<a class="get" href="{{ item.post.url | relative_url }}" aria-label="{{ item.name }} 설명 보기">설명 보기</a>{% endif %}
+        </li>
+          {%- endunless -%}
+        {%- endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+{%- comment -%} 영화 {%- endcomment -%}
+{%- assign bond = site.posts | where: "series", "007_Novel_vs_Movie" | sort: "url" -%}
+<section id="movie">
+  <div class="mag-in bhead">
+    <div>
+      <h2>007<br>소설 vs 영화</h2>
+      <p>이언 플레밍의 원작과 영화를 한 편씩 비교합니다. 개봉 순서대로 {{ bond.size }}편.</p>
+    </div>
+    <ul class="list">
+      {%- assign bond_count = 0 -%}
+      {%- for post in site.categories.JamesBond -%}
+        {%- if post.series == nil and bond_count < 3 %}
+      <li><a href="{{ post.url | relative_url }}">{{ post.title | escape_once }}</a></li>
+          {%- assign bond_count = bond_count | plus: 1 -%}
+        {%- endif -%}
+      {%- endfor %}
+      <li><a href="{{ '/JamesBond' | relative_url }}"><b>007 글 {{ site.categories.JamesBond.size }}편 모두 보기</b></a></li>
+    </ul>
+  </div>
+  <ul class="shelf" tabindex="0" aria-label="007 소설 vs 영화 목록">
+    {%- for post in bond -%}
+      {%- assign parts = post.title | split: "꞉" %}
+    <li><a href="{{ post.url | relative_url }}">{% include home/thumb.html post=post %}<em>{{ post.url | split: "_mov_" | last | split: "_" | first | plus: 0 }}</em><span><b>{{ parts[0] | remove_first: "007 " | strip | escape_once }}</b><small>{{ parts[1] | strip | escape_once }}</small></span></a></li>
+    {%- endfor %}
+  </ul>
+  <div class="mag-in films">
+    <div class="head"><h3>다른 영화 이야기</h3>{% include home/chips.html zone="movie" except="JamesBond" %}</div>
+    <ul class="cards four">{% include home/zone.html zone="movie" except="JamesBond" limit=8 %}</ul>
+  </div>
+</section>
+
+{%- comment -%} 개발과 IT {%- endcomment -%}
+<section id="dev">
+  <div class="mag-in">
+    <div class="head"><h2>개발과 IT</h2>{% include home/chips.html zone="dev" %}</div>
+    <div class="dev">
+      <ul class="alist">
+        {%- for post in site.categories.algorithm limit: 8 %}
+        <li><a href="{{ post.url | relative_url }}"><b>{{ post.title | escape_once }}</b><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y. %-m. %-d." }}</time></a></li>
+        {%- endfor %}
+      </ul>
+      <ul class="cards">{% include home/zone.html zone="dev" except="algorithm" limit=4 skip=lead.url %}</ul>
+    </div>
+  </div>
+</section>
+
+{%- comment -%} 게임 {%- endcomment -%}
+<section id="game">
+  <div class="mag-in">
+    <div class="head"><h2>게임의 추억</h2>{% include home/chips.html zone="game" %}</div>
+    <div class="boot" aria-hidden="true">Ok<br>RUN"TEUS.ME"<i></i></div>
+    <ul class="cards">{% include home/zone.html zone="game" limit=6 %}</ul>
+  </div>
+</section>
+
+{%- comment -%} 일상 {%- endcomment -%}
+{%- assign photos = site.data.home.photos -%}
+<section id="life">
+  <div class="mag-in">
+    <div class="head"><h2>일상</h2>{% include home/chips.html zone="life" %}</div>
+    {%- if photos.posts.size > 0 %}
+    <h3 class="sub">{{ photos.title }}</h3>
+    <ul class="trip">
+      {%- for url in photos.posts -%}
+        {%- assign post = site.posts | where: "url", url | first -%}
+        {%- if post -%}
+          {%- assign parts = post.title | split: "꞉" %}
+      <li><a href="{{ post.url | relative_url }}">{% include home/thumb.html post=post %}<span><b>{{ parts | last | strip | escape_once }}</b>{% if parts.size > 1 %}<small>{{ parts[0] | split: " " | last }}</small>{% endif %}</span></a></li>
+        {%- endif -%}
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+    <h3 class="sub">사는 이야기</h3>
+    <ul class="cards four">{% include home/zone.html zone="life" except=photos.category limit=4 %}</ul>
+  </div>
+</section>
+
+{%- comment -%} 구역이 지정되지 않은 카테고리의 글. 없으면 나오지 않음 {%- endcomment -%}
+{%- if site.data.home_rest.size > 0 %}
+<section id="rest">
+  <div class="mag-in">
+    <div class="head"><h2>그 밖의 글</h2></div>
+    <ul class="cards four">{% for post in site.data.home_rest limit: 8 %}{% include home/card.html post=post %}{% endfor %}</ul>
+  </div>
+</section>
+{%- endif %}
+
+{%- comment -%} 전체 카테고리 {%- endcomment -%}
+<section class="foot">
+  <div class="mag-in">
+    <div>
+      <img src="{{ site.logo | relative_url }}" alt="">
+      <p>{{ site.description }}</p>
+      <ul>
+        {%- for link in site.data.navigation.main -%}
+          {%- unless link.sublinks %}
+        <li><a href="{{ link.url | relative_url }}">{{ link.title }}</a></li>
+          {%- endunless -%}
+          {%- for sub in link.sublinks -%}
+            {%- if sub.url contains "://" %}
+        <li><a href="{{ sub.url }}">{{ sub.title }}</a></li>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endfor %}
+      </ul>
+    </div>
+    {%- for group in site.data.navigation.sidebar-category %}
+    <div>
+      <h3>{{ group.title }}</h3>
+      <ul>
+        {%- for child in group.children -%}
+          {%- assign count = site.categories[child.category].size | default: 0 -%}
+          {%- if count > 0 %}
+        <li><a href="{{ child.url | relative_url }}">{{ child.title }} <small>{{ count }}</small></a></li>
+          {%- endif -%}
+        {%- endfor %}
+      </ul>
+    </div>
+    {%- endfor %}
+  </div>
+</section>
+</main>

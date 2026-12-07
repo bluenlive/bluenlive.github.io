@@ -12,7 +12,11 @@
 
   <body class="layout--{{ page.layout | default: layout.layout }}{% if page.classes or layout.classes %}{{ page.classes | default: layout.classes | join: ' ' | prepend: ' ' }}{% endif %}">
     {% include_cached skip-links.html locale=locale %}
-    {% include_cached masthead.html locale=locale %}
+    {% if page.layout == 'magazine' %}
+      {% include home/masthead.html %}
+    {% else %}
+      {% include_cached masthead.html locale=locale %}
+    {% endif %}
 
     <div class="initial-content">
       {{ content }}

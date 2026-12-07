@@ -1,0 +1,14 @@
+<header class="mag-top">
+  <div class="mag-in">
+    <a class="mag-logo" href="{{ '/' | relative_url }}"><img src="{{ site.logo | relative_url }}" alt="{{ site.title }}"></a>
+    <nav id="site-nav" aria-label="주 메뉴">
+      <a href="#program" data-scroll-ignore>프로그램</a>
+      <a href="#movie" data-scroll-ignore>영화</a>
+      <a href="#dev" data-scroll-ignore>개발</a>
+      <a href="#game" data-scroll-ignore>게임</a>
+      <a href="#life" data-scroll-ignore>일상</a>
+      <a href="{{ '/posts/' | relative_url }}">전체 글</a>
+    </nav>
+    {% include search-box.html %}
+  </div>
+</header>

@@ -1,0 +1,8 @@
+{%- comment -%} 글의 카테고리 이름을 출력 (navigation.yml의 title 사용) {%- endcomment -%}
+{%- assign label = include.post.categories | first -%}
+{%- for group in site.data.navigation.sidebar-category -%}
+  {%- for child in group.children -%}
+    {%- if child.category == include.post.categories.first -%}{%- assign label = child.title -%}{%- endif -%}
+  {%- endfor -%}
+{%- endfor -%}
+{{ label -}}

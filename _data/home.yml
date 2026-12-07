@@ -1,0 +1,52 @@
+# 홈 화면 설정
+# 카테고리가 홈의 어느 구역에 나올지는 navigation.yml의 zone에서 지정함
+
+# 프로그램 공방
+# - match: 글 제목을 찾는 정규식. 제목이 일치하는 글 중 가장 최신 글의 버전과 다운로드 파일을 자동으로 표시함
+# - featured: true인 프로그램 하나는 크게 표시함
+programs:
+  - name: "구라제거기"
+    description: "키보드 보안 프로그램 등 원치 않게 설치된 프로그램을 찾아 삭제합니다."
+    match: '^구라제거기.*(업데이트|공개)'
+    featured: true
+  - name: "Notepad4 한국어판"
+    description: "가볍고 빠른 텍스트 편집기"
+    match: '^Notepad4 .*한국어화 공개'
+  - name: "iTrans"
+    description: "가장 빠른 iDevice용 동영상 변환기"
+    match: 'iTrans \d'
+  - name: "iTrans HEIF"
+    description: "아주 빠른 HEIF 이미지 변환기"
+    match: 'iTrans HEIF \d'
+  - name: "FPO"
+    description: "사진 정리 툴 (Family Photo Organizer)"
+    match: 'FPO\('
+  - name: "iPress"
+    description: "이미지 크기를 최대한 줄여주는 툴"
+    match: 'iPress \d'
+  - name: "HIS"
+    description: "한/글(HWPX) 파일 압축기"
+    match: '\(HIS\) \d'
+  - name: "Any2MP3"
+    description: "모든 미디어를 mp3, m4a로 변환하는 툴"
+    match: 'mp3/m4a 변환 툴'
+  - name: "SRTier"
+    description: "SRT 자막 관리 도우미"
+    match: 'SRTier'
+  - name: "Free Transform"
+    description: "Paint.NET 자유 변형 플러그인"
+    match: 'Free Transform'
+  - name: "QuadDroste"
+    description: "Paint.NET 드로스테 효과 플러그인"
+    match: 'QuadDroste 플러그인 \d'
+
+# 사진으로 크게 보여줄 여행 글 (첫 번째 글이 가장 크게 나옴)
+photos:
+  title: "스위스 여행 2025"
+  category: travel2025
+  posts:
+    - "/travel2025/Switzerland_2025_day4b/"
+    - "/travel2025/Switzerland_2025_day6c/"
+    - "/travel2025/Switzerland_2025_day6b/"
+    - "/travel2025/Switzerland_2025_day7c/"
+    - "/travel2025/Switzerland_2025_day3a/"
