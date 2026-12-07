@@ -1,0 +1,41 @@
+// 프로필 아이콘을 안드로이드 앱 아이콘 모양(스퀴클)으로 표시
+$avatar-path: "M50 0C85 0 100 15 100 50S85 100 50 100 0 85 0 50 15 0 50 0Z";
+$avatar-svg: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'";
+$avatar-fill: "#{$avatar-svg}%3E%3Cpath d='#{$avatar-path}'/%3E%3C/svg%3E";
+$avatar-ring: "#{$avatar-svg}%3E%3Cpath d='#{$avatar-path}' transform='translate(.5 .5) scale(.99)' fill='none' stroke='%23000' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E";
+
+.author__avatar {
+  a {
+    position: relative;
+    display: inline-block;
+    vertical-align: top;
+
+    @include breakpoint($large) {
+      padding: 6px;
+
+      // 바깥 테두리선
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-color: $border-color;
+        -webkit-mask: url("#{$avatar-ring}") center / 100% 100% no-repeat;
+        mask: url("#{$avatar-ring}") center / 100% 100% no-repeat;
+        pointer-events: none;
+      }
+    }
+  }
+
+  img {
+    display: block;
+    border-radius: 0;
+    -webkit-mask: url("#{$avatar-fill}") center / 100% 100% no-repeat;
+    mask: url("#{$avatar-fill}") center / 100% 100% no-repeat;
+
+    @include breakpoint($large) {
+      width: 98px; // 테두리선까지 110px
+      padding: 0;
+      border: 0;
+    }
+  }
+}
