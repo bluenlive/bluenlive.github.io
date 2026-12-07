@@ -29,40 +29,29 @@
 {% endif %}
 
 <script>
-  // 각주 번호에 마우스를 올리거나(PC) 누르면(모바일) 각주 내용을 자막처럼 표시함
-  // 스타일: _sass/bluenlive/_footnote_subtitle.scss
+  // 각주 번호에 마우스를 올리거나(PC) 누르면(모바일) 그 줄 바로 아래를 벌려서 각주 내용을 표시함
+  // 스타일: _sass/bluenlive/_footnote_note.scss
   document.addEventListener("DOMContentLoaded", function () {
     const SELECTOR = 'sup a[href^="#fn"]'; // 본문 각주 번호만 선택 (sup 안에 있는 링크)
-    const links = document.querySelectorAll(SELECTOR);
-    if (links.length === 0) return;
+    const DELAY = 120;       // 마우스가 스쳐 지나갈 때는 열리지 않도록 기다리는 시간 (ms)
+    const CURSOR_LEFT = 30;  // 마우스 커서가 차지하는 폭 (px, 윈도우 커서 크기 6까지 고려)
+    const CURSOR_RIGHT = 50;
 
-    const subtitle = document.createElement("div");
-    subtitle.className = "footnote-subtitle";
-    subtitle.setAttribute("role", "status");
-    document.body.appendChild(subtitle);
+    let current = null;      // 각주를 표시 중인 번호
+    let note = null;         // 표시 중인 각주
+    let touch = false;       // 마지막 조작이 터치인지 여부
+    let timer = 0;
 
-    let current = null;  // 자막을 표시 중인 각주 번호
-    let touch = false;   // 마지막 조작이 터치인지 여부
+    // 글자가 마우스 커서에 가려지면 커서 옆으로 옮김
+    function avoidCursor(x) {
+      const box = note.getBoundingClientRect();
+      const range = document.createRange();
+      range.selectNodeContents(note);
+      const textRight = Math.max(...Array.from(range.getClientRects(), (rect) => rect.right));
+      if (textRight <= x - CURSOR_LEFT) return;
 
-    function place() {
-      if (!current) return;
-
-      const rect = current.getBoundingClientRect();
-      const screen = window.innerHeight;
-      if (rect.bottom < 0 || rect.top > screen) return hide();
-
-      const height = subtitle.offsetHeight;
-      const margin = Math.min(48, screen * 0.05);
-
-      // 번호가 화면 위쪽 절반에 있으면 위에, 아래쪽 절반에 있으면 아래에 표시
-      const upper = (rect.top + rect.bottom) / 2 < screen / 2;
-      let top = upper ? margin : screen - margin - height;
-
-      // 번호나 마우스 커서와 겹치면 비켜남
-      if (upper && rect.top < top + height + 16) top = rect.bottom + 44;
-      if (!upper && rect.bottom + 36 > top) top = rect.top - height - 20;
-
-      subtitle.style.top = `${top}px`;
+      if (x < (box.left + box.right) / 2) note.style.paddingLeft = `${x + CURSOR_RIGHT - box.left}px`;
+      else note.style.paddingRight = `${box.right - x + CURSOR_LEFT}px`;
     }
 
     function show(link) {
@@ -78,29 +67,43 @@
 
       const content = footnote.cloneNode(true);
       content.querySelectorAll(".reversefootnote").forEach((back) => back.remove()); // ↩ 제거
-      subtitle.replaceChildren(number, ...content.childNodes);
 
-      place();
-      subtitle.classList.add("visible");
+      note = document.createElement("span");
+      note.className = "footnote-note";
+      note.append(number, ...content.childNodes);
+      link.closest("sup").after(note);
     }
 
     function hide() {
+      clearTimeout(timer);
       if (current) current.classList.remove("footnote-active");
-      current = null;
-      subtitle.classList.remove("visible");
+      if (note) note.remove();
+      current = note = null;
     }
 
-    links.forEach(function (link) {
+    document.querySelectorAll(SELECTOR).forEach(function (link) {
+      let x = 0; // 마우스 커서의 가로 위치
+
       link.removeAttribute("title");
 
-      link.addEventListener("pointerenter", (e) => { if (e.pointerType !== "touch") show(link); });
+      link.addEventListener("pointermove", (e) => { x = e.clientX; });
+      link.addEventListener("pointerenter", function (e) {
+        if (e.pointerType === "touch") return;
+        x = e.clientX;
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          show(link);
+          if (note) avoidCursor(x);
+        }, DELAY);
+      });
       link.addEventListener("pointerleave", (e) => { if (e.pointerType !== "touch") hide(); });
       link.addEventListener("focus", () => { if (!touch && link.matches(":focus-visible")) show(link); });
-      link.addEventListener("blur", hide);
+      link.addEventListener("blur", () => { if (!touch) hide(); });
 
-      // 터치한 경우에는 각주로 이동하지 않고 자막만 표시
       link.addEventListener("click", function (e) {
-        if (!touch) return;
+        if (!touch) return hide(); // 글 아래의 각주로 이동
+
+        // 터치한 경우에는 이동하지 않고 각주만 표시
         e.preventDefault();
         e.stopPropagation();
         if (current === link) hide();
@@ -108,14 +111,12 @@
       });
     });
 
-    // 다른 곳을 터치하면 숨김
-    document.addEventListener("pointerdown", function (e) {
-      touch = e.pointerType === "touch";
-      if (touch && !e.target.closest(SELECTOR)) hide();
-    }, true);
+    document.addEventListener("pointerdown", (e) => { touch = e.pointerType === "touch"; }, true);
 
-    window.addEventListener("scroll", place, { passive: true });
-    window.addEventListener("resize", place);
+    // 다른 곳을 터치하면 숨김 (화면을 스크롤할 때는 pointerup이 발생하지 않음)
+    document.addEventListener("pointerup", function (e) {
+      if (e.pointerType === "touch" && !e.target.closest(`${SELECTOR}, .footnote-note`)) hide();
+    });
   });
 </script>
   
