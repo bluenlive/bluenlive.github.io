@@ -8,6 +8,14 @@ layout: default
 <script type="text/x-mathjax-config">
   MathJax.Hub.Config({ "HTML-CSS": { scale: 88 } });
 
+  // 굵은 글씨(**) 안의 수식을 두껍게 표시 (여러 줄 수식 등 \begin이 있는 수식은 제외)
+  MathJax.Hub.Register.MessageHook("End PreProcess", function () {
+    document.querySelectorAll('strong script[type^="math/tex"], b script[type^="math/tex"]').forEach(function (math) {
+      if (/\\begin\b|^\\boldsymbol\b/.test(math.text)) return;
+      math.text = '\\boldsymbol{' + math.text + '}';
+    });
+  });
+
   // 화면 밖으로 나가는 긴 인라인 수식을 표시 (모바일 스타일은 _contents.scss)
   MathJax.Hub.Register.StartupHook("End", function () {
     document.querySelectorAll('.page__content .MathJax').forEach(function (math) {

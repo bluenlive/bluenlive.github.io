@@ -434,6 +434,11 @@ del {
   }
 }
 
+// 목록 안의 문단 수식은 왼쪽 정렬 (MathJax가 넣는 인라인 스타일보다 우선해야 함)
+.page__content li .MathJax_Display {
+  text-align: left !important;
+}
+
 // 모바일에서 본문을 읽기 편하도록 글자 크기와 줄 간격을 키움
 @media (max-width: #{$medium - 1px}) {
   html {
