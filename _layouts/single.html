@@ -3,8 +3,11 @@ layout: default
 ---
 
 <!-- BLUEnLIVE [ -->
+{%- comment -%} 수식이 있는 글에서만 MathJax를 불러옴 {%- endcomment -%}
+{% if content contains '\(' or content contains '\[' %}
 <script type="text/x-mathjax-config">MathJax.Hub.Config({ "HTML-CSS": { scale: 88 } });</script>
-<script src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script>
+{% endif %}
 <!-- BLUEnLIVE ] -->
 
 {%- assign locale = page.locale | default: layout.locale | default: site.locale %}

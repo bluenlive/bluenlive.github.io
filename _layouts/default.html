@@ -34,6 +34,8 @@
 
     {% include scripts.html locale=locale %}
 
+{%- comment -%} 다이어그램이 있는 글에서만 Mermaid를 불러옴 {%- endcomment -%}
+{% if content contains 'language-mermaid' %}
 {%- comment -%} Mermaid 다이어그램 가운데 정렬 및 세로 간격 축소 스타일 시작 {%- endcomment -%}
 <style>
   .mermaid {
@@ -82,6 +84,7 @@
   });
 </script>
 {%- comment -%} Mermaid 다이어그램 스크립트 끝 {%- endcomment -%}
+{% endif %}
 
   </body>
 </html>
