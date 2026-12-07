@@ -13,7 +13,7 @@ categories:
 ### 문제 설정
 
 {% capture algo0 %}
-$$\sqrt{x}$$를 직접 함수로 두면 반복식에 제곱근이 계속 등장해 비효율적이므로, **근 찾기 문제**로 바꿔 접근한다.
+$\sqrt{x}$를 직접 함수로 두면 반복식에 제곱근이 계속 등장해 비효율적이므로, **근 찾기 문제**로 바꿔 접근한다.
 
 $$
 y^2 = x \quad \Rightarrow \quad f(y) = y^2 - x = 0
@@ -35,22 +35,23 @@ $$
 - $$f'(y) = 2y$$
 
 따라서,
+
 $$
 y_{n+1} = \frac{1}{2}\left(y_n + \frac{x}{y_n}\right)
 $$
 {% endcapture %}
 {% include bnl_algorithm.html content=algo1 %}
 
-### $$\sqrt{2}$$ 계산
+### $\sqrt{2}$ 계산
 
 {% capture algo2 %}
-- 초기값 $$y_0 = 1$$
+- 초기값 $y_0 = 1$
 - 반복 계산:
   - $$y_1 = \tfrac{1}{2}(1 + 2/1) = 1.5$$
   - $$y_2 = \tfrac{1}{2}(1.5 + 2/1.5) \approx 1.4167$$
   - $$y_3 \approx 1.4142$$
 
-빠르게 $$\sqrt{2} \approx 1.414213\cdots$$에 수렴한다.
+빠르게 $\sqrt{2} \approx 1.414213\cdots$에 수렴한다.
 {% endcapture %}
 {% include bnl_algorithm.html content=algo2 %}
 
@@ -233,7 +234,7 @@ compare_square_root_quality();
 ```
 
 위 코드에서 사용된 `0x5f3759df`는 근거 없는 경험치... 같은 건 아니다.\
-float의 bias가 127인 점을 활용해서 $$\sqrt{2^{127}}$$과 유사한 값[^3]을 사용한 것이다.
+float의 bias가 127인 점을 활용해서 $\sqrt{2^{127}}$과 유사한 값[^3]을 사용한 것이다.
 
 결과는 아래와 같다.\
 FPU가 강력하지 않은 환경이라면 충분히 적용할만한 수준의 정확도와 속도를 보여준다.
@@ -246,7 +247,7 @@ RMSE: 0.0000006315, max_diff: 0.0000039874
 ## double에서의 Fast Inverse Square Root
 
 앞에서 사용된 Quake의 알고리즘은 double에서도 적용 가능하다.\
-double의 bias는 1023이므로 $$\sqrt{2^{1023}}$$ 정도의 값을 적용하면 된다.\
+double의 bias는 1023이므로 $\sqrt{2^{1023}}$ 정도의 값을 적용하면 된다.\
 이 경우에도 약 1.3% 더 큰 값이 통상적으로 사용된다.
 
 ```cpp

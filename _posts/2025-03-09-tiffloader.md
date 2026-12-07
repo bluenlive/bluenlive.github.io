@@ -54,7 +54,7 @@ $$\begin{align}
 {Color}_{final}=Color\times\frac{alpha}{255}+Bkgr\times\frac{255-alpha}{255}
 \end{align}$$
 
-이 코드에서 의미하는 상황은 $$Bkgr = 255$$ 이므로...
+이 코드에서 의미하는 상황은 $Bkgr = 255$ 이므로...
 
 {: .algorithm}
 $$\begin{align}

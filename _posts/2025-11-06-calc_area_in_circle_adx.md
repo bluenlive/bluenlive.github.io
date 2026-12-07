@@ -39,14 +39,14 @@ $$
 \int \sqrt{L^2 - x^2}\, dx
 $$
 
-입니다. 여기서 $$ L $$은 상수입니다.  
+입니다. 여기서 $L$은 상수입니다.  
 
 ---
 
 ### 풀이 과정 ✨
 
 1. **삼각 치환**  
-   $$ x = L \sin \theta $$ 라고 두면,
+   $x = L \sin \theta$ 라고 두면,
 
    $$
    dx = L \cos \theta \, d\theta, \quad \sqrt{L^2 - x^2} = \sqrt{L^2 - L^2 \sin^2 \theta} = L \cos \theta
@@ -59,7 +59,7 @@ $$
    $$
 
 2. **삼각함수 제곱 적분**  
-   $$\cos^2 \theta = \tfrac{1}{2}(1 + \cos 2\theta)$$ 이므로,
+   $\cos^2 \theta = \tfrac{1}{2}(1 + \cos 2\theta)$ 이므로,
 
    $$\begin{align*}
    L^2 \int \cos^2 \theta \, d\theta & = \frac{L^2}{2} \int (1 + \cos 2\theta)\, d\theta\\
@@ -67,7 +67,7 @@ $$
    \end{align*}$$
 
 3. **원래 변수로 복원**  
-   $$\theta = \arcsin\left(\tfrac{x}{L}\right)$$ 이고,
+   $\theta = \arcsin\left(\tfrac{x}{L}\right)$ 이고,
 
    $$
    \sin 2\theta = 2 \sin \theta \cos \theta = \frac{2x}{L} \cdot \frac{\sqrt{L^2 - x^2}}{L} = \frac{2x \sqrt{L^2 - x^2}}{L^2}

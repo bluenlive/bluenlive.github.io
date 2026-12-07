@@ -96,7 +96,7 @@ MSB가 부호, 그 다음이 exponent(지수), 마지막으로 fraction(가수)�
 *float*
 
 여기서, 지수는 offset과 함께 정의되어 있다는 점만 고려하면 간단히 변환이 가능하다.\
-float16은 offset이 15($$ 2^4 - 1 $$)이고, float는 offset이 127($$ 2^7 - 1 $$)이다.\
+float16은 offset이 15($2^4 - 1$)이고, float는 offset이 127($2^7 - 1$)이다.\
 fraction은 간단하게 shift만 하면 된다.
 
 ```cpp

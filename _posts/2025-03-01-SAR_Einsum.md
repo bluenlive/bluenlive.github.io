@@ -12,21 +12,23 @@ categories:
 
 Cumming과 Wong의 명저인 《digital processing of SAR》를 구현하다 적용한 최적화 하나.
 
-Doppler rate를 계산하기 위해서는 radar velocity(effective velocity) $$ V_r $$을 계산해야 한다.\
-그리고, 이를 계산하려면 지상에서 빔이 이동하는 속도 $$ V_g $$를 계산해야 한다.
+Doppler rate를 계산하기 위해서는 radar velocity(effective velocity) $V_r$을 계산해야 한다.\
+그리고, 이를 계산하려면 지상에서 빔이 이동하는 속도 $V_g$를 계산해야 한다.
 
 ![image](/images/2025-03-01/Cumming_Bs64_Q.webp)
 
-위 그림에서 위성의 위치 $$ C $$를 알면 $$ V_s $$를 알 수 있다.\
-그리고, $$ C $$와 빔 벡터를 통해 지표면과의 접점 $$ B $$를 알 수 있다.\
-그리고, 이 값들을 통해 $$ \theta_{sq} $$, $$ \theta_g $$를 계산할 수 있다.
+위 그림에서 위성의 위치 $C$를 알면 $V_s$를 알 수 있다.\
+그리고, $C$와 빔 벡터를 통해 지표면과의 접점 $B$를 알 수 있다.\
+그리고, 이 값들을 통해 $\theta_{sq}$, $\theta_g$를 계산할 수 있다.
 
-그러면, 아래와 같은 식이 성립한다.\
+그러면, 아래와 같은 식이 성립한다.
+
 $$\begin{align}
 \sin \theta_{sq} : \sin \theta_g = V_g : V_s
 \end{align}$$
 
-Cumming 책에는 이 식을 각의 크기가 작기 때문에 아래와 같이 근사할 수 있다고 써두었다.\
+Cumming 책에는 이 식을 각의 크기가 작기 때문에 아래와 같이 근사할 수 있다고 써두었다.
+
 $$\begin{align}
 \theta_{sq} : \theta_g = V_g : V_s
 \end{align}$$
@@ -36,18 +38,21 @@ $$\begin{align}
 그런데, 생각을 조금만 바꿔보면 이러한 근사를 생략했을 때 오히려 더 빠르고 정확한 계산을 할 수 있다.
 
 {% capture algo0 %}
-두 벡터 $$ \overrightarrow{a} $$, $$ \overrightarrow{b} $$가 있을 때 두 벡터 사이의 각도 $$ \theta $$는 아래와 같이 계산된다.\
+두 벡터 $\overrightarrow{a}$, $\overrightarrow{b}$가 있을 때 두 벡터 사이의 각도 $\theta$는 아래와 같이 계산된다.
+
 $$\begin{align}
 \cos \theta = \frac {\overrightarrow{a} \cdot \overrightarrow{b}}{\left\| \overrightarrow{a} \right\| \cdot \left\| \overrightarrow{b} \right\|}
 \end{align}$$
 
-그런데, 우리가 원하는 값은 $$ \theta $$가 아니라 $$ \sin \theta $$다.\
-따라서, 아래의 식을 적용하면...\
+그런데, 우리가 원하는 값은 $\theta$가 아니라 $\sin \theta$다.\
+따라서, 아래의 식을 적용하면...
+
 $$\begin{align}
 \sin \theta = \sqrt{1 - \cos ^2 \theta}
 \end{align}$$
 
-아래와 같이 원하는 값을 도출할 수 있다.\
+아래와 같이 원하는 값을 도출할 수 있다.
+
 $$\begin{align}
 \sin \theta = \sqrt {1 - \frac {\left ( \overrightarrow{a} \cdot \overrightarrow{b} \right )^2}{\left ( \left\| \overrightarrow{a} \right\| \cdot \left\| \overrightarrow{b} \right\| \right )^2}}
 \end{align}$$
@@ -147,4 +152,4 @@ np.sqrt((1 - (np.einsum('ij,ij->i', C, B_to_C) ** 2 / np.einsum('ij,ij->i', C, C
         (1 - (np.einsum('ij,ij->i', B, B_to_C) ** 2 / np.einsum('ij,ij->i', B, B) / sqr_norm_B_to_C)))
 ```
 
-이렇게 하면, 많은 수의 위성 위치에 대해서 최적화된 성능으로 $$ V_g $$를 계산할 수 있다.
+이렇게 하면, 많은 수의 위성 위치에 대해서 최적화된 성능으로 $V_g$를 계산할 수 있다.
