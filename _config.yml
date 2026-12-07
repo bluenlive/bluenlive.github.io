@@ -236,6 +236,7 @@ sass:
 
 # Outputting
 permalink: /:categories/:title/
+date_format: "%Y년 %-m월 %-d일"
 timezone: Asia/Seoul  # https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
 
 

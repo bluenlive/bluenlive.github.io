@@ -364,3 +364,72 @@ mark {
 del {
   opacity: 0.4;
 }
+
+
+/* ---------------------------------------------------
+ * 글 목록: 제목 색상, 날짜/요약 글자 크기
+ * --------------------------------------------------- */
+
+.archive__item-title a {
+  color: #022e51; /* 제목은 본문 링크보다 어두운 색 유지 */
+}
+
+.list__item {
+  .page__meta {
+    font-size: 0.75em;
+  }
+
+  .archive__item-excerpt {
+    font-size: 0.85em;
+  }
+}
+
+/* ---------------------------------------------------
+ * 목차: 본문 리스트용 글자 크기(0.96em!important)가 적용되는 것 방지
+ * --------------------------------------------------- */
+
+.page__content .toc {
+  ul {
+    font-size: 0.75em!important;
+  }
+
+  ul ul {
+    font-size: 1em!important;
+  }
+
+  a {
+    overflow-wrap: anywhere; /* 긴 영문 식별자 줄바꿈 */
+  }
+}
+
+/* ---------------------------------------------------
+ * 사이드바: 세로 간격 축소, 스크롤바는 마우스를 올렸을 때만 표시
+ * --------------------------------------------------- */
+
+@include breakpoint($large) {
+  .sidebar {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+
+    &:hover {
+      scrollbar-color: #c1c1c1 transparent;
+    }
+
+    > * {
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+    }
+
+    .author__bio {
+      margin-bottom: 10px;
+    }
+
+    .nav__list {
+      margin-bottom: 0;
+    }
+
+    .nav__sub-title {
+      margin: 0.2rem 0;
+    }
+  }
+}
