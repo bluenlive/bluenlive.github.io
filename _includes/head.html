@@ -29,78 +29,94 @@
 {% endif %}
 
 <script>
+  // 각주 번호에 마우스를 올리거나(PC) 누르면(모바일) 각주 내용을 자막처럼 표시함
+  // 스타일: _sass/bluenlive/_footnote_subtitle.scss
   document.addEventListener("DOMContentLoaded", function () {
-    // 본문 각주 번호만 선택 (sup 안에 있는 링크)
-    document.querySelectorAll('sup a[href^="#fn"]').forEach(function (link) {
-      const id = link.getAttribute("href").substring(1);
-      const footnote = document.getElementById(id);
+    const SELECTOR = 'sup a[href^="#fn"]'; // 본문 각주 번호만 선택 (sup 안에 있는 링크)
+    const links = document.querySelectorAll(SELECTOR);
+    if (links.length === 0) return;
+
+    const subtitle = document.createElement("div");
+    subtitle.className = "footnote-subtitle";
+    subtitle.setAttribute("role", "status");
+    document.body.appendChild(subtitle);
+
+    let current = null;  // 자막을 표시 중인 각주 번호
+    let touch = false;   // 마지막 조작이 터치인지 여부
+
+    function place() {
+      if (!current) return;
+
+      const rect = current.getBoundingClientRect();
+      const screen = window.innerHeight;
+      if (rect.bottom < 0 || rect.top > screen) return hide();
+
+      const height = subtitle.offsetHeight;
+      const margin = Math.min(48, screen * 0.05);
+
+      // 번호가 화면 위쪽 절반에 있으면 위에, 아래쪽 절반에 있으면 아래에 표시
+      const upper = (rect.top + rect.bottom) / 2 < screen / 2;
+      let top = upper ? margin : screen - margin - height;
+
+      // 번호나 마우스 커서와 겹치면 비켜남
+      if (upper && rect.top < top + height + 16) top = rect.bottom + 44;
+      if (!upper && rect.bottom + 36 > top) top = rect.top - height - 20;
+
+      subtitle.style.top = `${top}px`;
+    }
+
+    function show(link) {
+      const footnote = document.getElementById(decodeURIComponent(link.hash.slice(1)));
       if (!footnote) return;
 
-      const text = footnote.innerText.trim().replace(/↩/g, "");
+      hide();
+      current = link;
+      link.classList.add("footnote-active");
+
+      const number = document.createElement("b");
+      number.textContent = link.textContent;
+
+      const content = footnote.cloneNode(true);
+      content.querySelectorAll(".reversefootnote").forEach((back) => back.remove()); // ↩ 제거
+      subtitle.replaceChildren(number, ...content.childNodes);
+
+      place();
+      subtitle.classList.add("visible");
+    }
+
+    function hide() {
+      if (current) current.classList.remove("footnote-active");
+      current = null;
+      subtitle.classList.remove("visible");
+    }
+
+    links.forEach(function (link) {
       link.removeAttribute("title");
-      link.setAttribute("data-tooltip", text);
-      link.classList.add("footnote-tooltip");
-  
-      function placeTooltip(tooltip, linkRect) {
-        // 먼저 보이지 않게 만든 뒤 크기 측정
-        tooltip.style.visibility = "hidden";
-        tooltip.style.left = "0px";
-        tooltip.style.top = "0px";
-  
-        const tooltipRect = tooltip.getBoundingClientRect();
-  
-        // 뷰포트 좌표 + 문서 스크롤 보정
-        let left =
-          linkRect.left +
-          linkRect.width / 2 -
-          tooltipRect.width / 2 +
-          window.scrollX;
-        let top = linkRect.bottom + 8 + window.scrollY;
-  
-        // 좌우 가장자리 보호
-        left = Math.max(8 + window.scrollX, Math.min(left, window.scrollX + window.innerWidth - tooltipRect.width - 8));
-  
-        tooltip.style.left = `${left}px`;
-        tooltip.style.top = `${top}px`;
-        tooltip.style.visibility = "visible";
-      }
-  
-      function showTooltip() {
-        const tooltip = document.createElement("div");
-        tooltip.className = "tooltip-popup";
-        tooltip.innerText = text;
-        document.body.appendChild(tooltip);
-  
-        const linkRect = link.getBoundingClientRect();
-        // 레이아웃 안정화를 위해 다음 프레임에서 배치
-        requestAnimationFrame(() => placeTooltip(tooltip, linkRect));
-  
-        // 스크롤/리사이즈 시 재배치
-        function reposition() {
-          const rect = link.getBoundingClientRect();
-          placeTooltip(tooltip, rect);
-        }
-        link._tooltip = tooltip;
-        link._reposition = reposition;
-        window.addEventListener("scroll", reposition, { passive: true });
-        window.addEventListener("resize", reposition);
-      }
-  
-      function hideTooltip() {
-        if (link._tooltip) {
-          window.removeEventListener("scroll", link._reposition);
-          window.removeEventListener("resize", link._reposition);
-          document.body.removeChild(link._tooltip);
-          link._tooltip = null;
-          link._reposition = null;
-        }
-      }
-  
-      link.addEventListener("mouseenter", showTooltip);
-      link.addEventListener("mouseleave", hideTooltip);
-      link.addEventListener("blur", hideTooltip); // 키보드 포커스 이탈 대비
+
+      link.addEventListener("pointerenter", (e) => { if (e.pointerType !== "touch") show(link); });
+      link.addEventListener("pointerleave", (e) => { if (e.pointerType !== "touch") hide(); });
+      link.addEventListener("focus", () => { if (!touch && link.matches(":focus-visible")) show(link); });
+      link.addEventListener("blur", hide);
+
+      // 터치한 경우에는 각주로 이동하지 않고 자막만 표시
+      link.addEventListener("click", function (e) {
+        if (!touch) return;
+        e.preventDefault();
+        e.stopPropagation();
+        if (current === link) hide();
+        else show(link);
+      });
     });
+
+    // 다른 곳을 터치하면 숨김
+    document.addEventListener("pointerdown", function (e) {
+      touch = e.pointerType === "touch";
+      if (touch && !e.target.closest(SELECTOR)) hide();
+    }, true);
+
+    window.addEventListener("scroll", place, { passive: true });
+    window.addEventListener("resize", place);
   });
-  </script>
+</script>
   
 <link rel="stylesheet" href="{{ '/assets/css/splide.min.css' | relative_url }}">
