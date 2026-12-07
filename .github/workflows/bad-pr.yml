@@ -12,14 +12,40 @@ jobs:
     permissions:
       pull-requests: write
     runs-on: ubuntu-latest
-    if: "contains(github.event.pull_request.body, 'by deleting this comment block') || github.event.pull_request.body == ''"
     steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+          allow-unsafe-pr-checkout: true
+          sparse-checkout: |
+            _config.yml
+      - id: config
+        env:
+          HEAD_REPOSITORY: ${{ github.event.pull_request.head.repo.name }}
+        shell: ruby {0}
+        run: |
+          require "yaml"
+
+          pages_repository = ENV.fetch("HEAD_REPOSITORY").downcase.end_with?(".github.io")
+          customized = if pages_repository || !File.exist?("_config.yml")
+            true
+          else
+            config = YAML.safe_load_file("_config.yml", aliases: true) || {}
+            !config.fetch("url", nil).nil?
+          end
+          File.open(ENV.fetch("GITHUB_OUTPUT"), "a") do |file|
+            file.puts("customized=#{customized}")
+          end
       - uses: actions-ecosystem/action-add-labels@v1
+        if: steps.config.outputs.customized == 'true'
         with:
           labels: |
             Type: Invalid
             Type: Spam
       - uses: superbrothers/close-pull-request@v3
+        if: steps.config.outputs.customized == 'true'
         with:
           # Optional. Post an issue comment just before closing a pull request.
           comment: |
@@ -28,7 +54,8 @@ jobs:
               [1]: https://mmistakes.github.io/minimal-mistakes/
               [2]: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests
       - uses: sudo-bot/action-pull-request-lock@v2
+        if: steps.config.outputs.customized == 'true'
         with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
+          github-token: ${{ github.token }}
           number: ${{ github.event.pull_request.number }}
           lock-reason: spam
