@@ -96,5 +96,11 @@
 {%- comment -%} Mermaid 다이어그램 스크립트 끝 {%- endcomment -%}
 {% endif %}
 
+{%- comment -%} 그래프가 있는 글에서만 ECharts를 불러옴 {%- endcomment -%}
+{% if content contains 'language-chart' %}
+<script defer src="https://cdn.jsdelivr.net/npm/echarts@5.6.0/dist/echarts.min.js"></script>
+<script defer src="{{ '/assets/js/chart.js' | relative_url }}"></script>
+{% endif %}
+
   </body>
 </html>
