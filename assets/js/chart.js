@@ -22,6 +22,7 @@
     단위: KINDS,
     정렬: [...BARS, ...PIES],
     기준: BARS,
+    강조: BARS,
     숨김: [...BARS, '꺾은선'],
     가로: [...BARS, '꺾은선'],
     세로: [...BARS, '꺾은선'],
@@ -30,7 +31,7 @@
     가로선: ['세로막대', '꺾은선'],
     세로선: ['막대', '꺾은선']
   };
-  const REPEATABLE = ['숨김', '가로선', '세로선'];
+  const REPEATABLE = ['강조', '숨김', '가로선', '세로선'];
 
   const esc = (s) => echarts.format.encodeHTML(String(s));
   // 이름 안의 <br>은 줄바꿈. 풍선말이나 설정에서 비교할 때는 공백으로 봄
@@ -68,7 +69,7 @@
     const head = lines.length && lines.shift().text.match(/^\s*([^\s:]+)\s*:\s*(.*)$/);
     if (!head || !KINDS.includes(head[1])) fail('그래프 종류를 알 수 없습니다.');
 
-    const chart = { kind: head[1], title: head[2].trim(), set: {}, hidden: [], lines: [] };
+    const chart = { kind: head[1], title: head[2].trim(), set: {}, hidden: [], marks: [], lines: [] };
     const isLine = chart.kind === '꺾은선';
 
     // 빈 줄까지: 설정
@@ -137,6 +138,10 @@
     const value = m[2];
     if (key === '숨김') {
       chart.hidden.push(oneLine(value));
+    } else if (key === '강조') {
+      const [name, color = '빨강'] = splitPipe(value);
+      if (!Object.hasOwn(LINE_COLORS, color || '빨강')) fail(`${no}번째 줄의 색을 알 수 없습니다: ${color}`);
+      chart.marks.push({ name: oneLine(name), color: LINE_COLORS[color || '빨강'] });
     } else if (key === '가로선' || key === '세로선') {
       const [at, label = '', color = '회색'] = splitPipe(value);
       if (!Object.hasOwn(LINE_COLORS, color || '회색')) fail(`${no}번째 줄의 색을 알 수 없습니다: ${color}`);
@@ -165,6 +170,12 @@
     }
 
     if (set.기준 && !rows.some((r) => oneLine(r.name) === oneLine(set.기준))) fail(`'기준'에 적은 이름이 표에 없습니다: ${set.기준}`);
+    chart.marks.forEach(({ name, color }) => {
+      if (series.length > 1) fail("'강조'는 값이 한 열일 때만 쓸 수 있습니다.");
+      const found = rows.filter((r) => oneLine(r.name) === name);
+      if (!found.length) fail(`'강조'에 적은 이름이 표에 없습니다: ${name}`);
+      found.forEach((r) => { r.color = color; });
+    });
     chart.hidden.forEach((name) => {
       if (series.length < 2) fail("'숨김'은 값이 여러 열일 때만 쓸 수 있습니다.");
       if (!series.some((s) => s.name === name)) fail(`'숨김'에 적은 이름이 표에 없습니다: ${name}`);
@@ -267,9 +278,13 @@
     const size = narrow ? 12 : 14;
     const all = rows.flatMap((r) => r.values).filter((v) => v !== null);
     const negative = all.some((v) => v < 0);
-    const labelled = flat ? series.length <= 3 : rows.length * series.length <= (narrow ? 5 : 12);
     const labelWidth = Math.max(...rows.flatMap((r) => r.values.map((v, i) => (v === null ? 0 : textWidth(format(v, series[i].digits), size)))));
+    const cell = box.width * 0.88 / rows.length; // 세로막대 한 칸의 폭
+    const labelled = flat ? series.length <= 3 : rows.length * series.length <= (narrow ? 5 : 12) || (series.length === 1 && labelWidth + 4 <= cell);
+    // 세로막대에서 칸에 안 들어가는 영어 단어가 있으면 이름을 기울임
+    const slanted = !flat && rows.some((r) => (r.name.match(/[!-~]+/g) || []).some((w) => textWidth(w, size) > Math.max(24, cell - 6)));
     const option = base(chart, animate);
+    const gradient = (from, to) => new echarts.graphic.LinearGradient(0, flat ? 0 : 1, flat ? 1 : 0, 0, [{ offset: 0, color: from }, { offset: 1, color: to }]);
 
     const category = {
       type: 'category',
@@ -277,7 +292,10 @@
       inverse: flat,
       axisTick: { show: false },
       axisLine: { onZero: !negative, lineStyle: { color: AXIS } },
-      axisLabel: { color: INK, fontSize: size, interval: 0, overflow: 'break', width: flat ? (narrow ? 100 : 200) : Math.max(24, box.width * 0.88 / rows.length - 6) }
+      axisLabel: Object.assign(
+        { color: (_, i) => rows[i].color || INK, fontSize: size, interval: 0 },
+        slanted ? { rotate: 45, formatter: oneLine } : { overflow: 'break', width: flat ? (narrow ? 100 : 200) : Math.max(24, cell - 6) }
+      )
     };
     const value = {
       type: 'value',
@@ -312,7 +330,7 @@
         animationDelay: (n) => n * 110,
         itemStyle: {
           color: series.length > 1 ? COLORS[i % COLORS.length]
-            : new echarts.graphic.LinearGradient(0, flat ? 0 : 1, flat ? 1 : 0, 0, [{ offset: 0, color: '#5aa2ee' }, { offset: 1, color: '#257de0' }])
+            : gradient('#5aa2ee', '#257de0')
         },
         data: rows.map((r) => {
           const v = r.values[i];
@@ -320,8 +338,12 @@
           const up = v >= 0;
           return {
             value: v,
-            itemStyle: { borderRadius: flat ? (up ? [0, 4, 4, 0] : [4, 0, 0, 4]) : (up ? [4, 4, 0, 0] : [0, 0, 4, 4]) },
-            label: { position: flat ? (up ? 'right' : 'left') : (up ? 'top' : 'bottom') }
+            itemStyle: Object.assign(
+              { borderRadius: flat ? (up ? [0, 4, 4, 0] : [4, 0, 0, 4]) : (up ? [4, 4, 0, 0] : [0, 0, 4, 4]) },
+              r.color && { color: gradient(echarts.color.lift(r.color, 0.3), r.color) }
+            ),
+            // 강조한 막대에는 항상 값을 표시
+            label: Object.assign({ position: flat ? (up ? 'right' : 'left') : (up ? 'top' : 'bottom') }, r.color && { show: true, color: r.color })
           };
         }),
         label: { show: labelled, color: INK, fontWeight: 600, fontSize: size, valueAnimation: true, formatter: (p) => (typeof p.value === 'number' ? format(p.value, s.digits) : '') }
