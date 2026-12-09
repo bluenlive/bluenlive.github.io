@@ -287,7 +287,22 @@ Box-Muller 알고리즘을 IPP로 구현하는 방식의 경우 몇 가지 아�
 모든 알고리즘에서 평균, 왜도, 첨도 모두 0.01 미만이며, 표준편차 역시 1에 가까운 값을 보였다.\
 한편, 동작 시간은 아래와 같았다.
 
-![image](/images/2025-02-09c/float_Bs64_Q.webp)
+```chart
+막대: float 정규분포 난수 생성 시간
+설명: 난수 하나를 만드는 시간, 짧을수록 빠름
+단위: ns
+기준: boxmuller_avx512
+
+cpp11random      | 9.637475
+ipps_normalrand  | 8.833903
+boxmuller        | 4.741214
+boxmuller_ipps1  | 1.659366
+boxmuller_ipps2  | 1.393267
+boxmuller_ipps3  | 1.391508
+boxmuller_sse2   | 1.942992
+boxmuller_avx    | 0.853865
+boxmuller_avx512 | 0.379131
+```
 
 위의 그래프에서 볼 수 있듯이, C++11의 random을 사용한 경우가 가장 느리고, AVX-512를 사용한 경우가 가장 빨랐다.\
 동작 속도의 차이는 무려 **25배 이상**이었다. (**Ryzen 9700X** 만세)\
@@ -308,7 +323,19 @@ Box-Muller 알고리즘을 IPP로 구현하는 방식의 경우 몇 가지 아�
 역시 평균, 왜도, 첨도 모두 0.01 미만이었으며, 표준편차는 1에 가까웠다.\
 동작 시간은 아래와 같았다.
 
-![image](/images/2025-02-09c/double_Bs64_Q.webp)
+```chart
+막대: double 정규분포 난수 생성 시간
+설명: 난수 하나를 만드는 시간, 짧을수록 빠름
+단위: ns
+기준: boxmuller_ipps3
+
+cpp11random     | 13.984739
+ipps_normalrand | 8.867235
+boxmuller       | 5.966737
+boxmuller_ipps1 | 3.282558
+boxmuller_ipps2 | 2.148526
+boxmuller_ipps3 | 1.729785
+```
 
 double에서는 AVX를 활용한 구현은 적용하지 않았다.\
 C++11의 random을 사용한 경우가 가장 느리고, Box-Muller를 IPP로 구현한 것이 가장 빨랐다.\
