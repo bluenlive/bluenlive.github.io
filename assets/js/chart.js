@@ -420,17 +420,12 @@
 
     return Object.assign(option, {
       legend: legend(chart, narrow),
-      toolbox: {
-        show: !narrow,
-        right: 0,
-        top: 0,
-        feature: {
-          dataZoom: { yAxisIndex: false, title: { zoom: '구간 확대', back: '확대 취소' } },
-          restore: { title: '처음으로' },
-          saveAsImage: { title: '그림으로 저장', name: chart.title || 'chart', backgroundColor: '#fff' }
-        }
-      },
-      grid: { left: 4, right: gap, top: topMargin(chart, set.세로), bottom: set.가로 ? 48 : 26, containLabel: true },
+      // 구간 확대: 아래의 막대를 끌어 구간을 고름. PC에서는 휠로 확대하고 끌어서 옮길 수도 있음
+      dataZoom: box.zoom ? [
+        { type: 'slider', filterMode: 'none', left: 48, right: 72, bottom: 8, height: 24, showDetail: false, brushSelect: false },
+        { type: 'inside', filterMode: 'none', disabled: narrow }
+      ] : [],
+      grid: { left: 4, right: gap, top: topMargin(chart, set.세로), bottom: (set.가로 ? 48 : 26) + (box.zoom ? 44 : 0), containLabel: true },
       tooltip: Object.assign(option.tooltip, numericX ? {
         trigger: 'item',
         formatter: (p) => (p.seriesType === 'line'
@@ -452,7 +447,8 @@
         max: xRange[1] ?? undefined,
         minInterval: points.every((p) => Number.isInteger(p.x)) ? 1 : 0,
         splitNumber: narrow ? 4 : 6,
-        axisLabel: { color: SUB, formatter: axisNumber, hideOverlap: true }
+        // 확대하면 구간의 양 끝이 어중간한 값이 되므로 끝의 눈금은 숨김
+        axisLabel: { color: SUB, formatter: axisNumber, hideOverlap: true, showMinLabel: !box.zoom, showMaxLabel: !box.zoom }
       } : {
         type: 'category',
         boundaryGap: false,
@@ -464,7 +460,7 @@
         scale: true,
         min: yRange[0] ?? undefined,
         max: yRange[1] ?? undefined,
-        axisLabel: { color: SUB, formatter: axisNumber },
+        axisLabel: { color: SUB, formatter: axisNumber, showMinLabel: !box.zoom, showMaxLabel: !box.zoom },
         splitLine: { lineStyle: { color: GRID } }
       }, leftName(set.세로, chart)),
       series: series.map((s, i) => ({
@@ -479,7 +475,7 @@
         lineStyle: { width: 2.5 },
         itemStyle: { borderColor: '#fff', borderWidth: rows.length > 40 ? 0 : 1.5 },
         emphasis: { focus: 'series', scale: 1.7 },
-        endLabel: { show: named, formatter: () => s.name, color: INK, fontWeight: 600, fontSize: 12 },
+        endLabel: { show: named && !box.zoom, formatter: () => s.name, color: INK, fontWeight: 600, fontSize: 12 },
         labelLayout: { moveOverlap: 'shiftY' }
       })).concat(guideLines(chart, (l) => (l.key === '가로선' ? [name0, l.value] : [l.value, y0])))
     });
@@ -521,7 +517,7 @@
     });
   }
 
-  function height(chart, narrow) {
+  function height(chart, narrow, zoom) {
     const rows = chart.rows.length, cols = chart.series.length;
     if (chart.kind === '막대') {
       const nameLines = Math.max(...chart.rows.map((r) => r.name.split('\n').length));
@@ -529,7 +525,7 @@
       return rows * row + topMargin(chart, chart.set.세로) + (chart.set.가로 ? 72 : 50);
     }
     if (PIES.includes(chart.kind)) return narrow ? 280 : 360;
-    return (narrow ? 330 : 380) + (chart.set.가로 ? 20 : 0);
+    return (narrow ? 330 : 380) + (chart.set.가로 ? 20 : 0) + (zoom ? 44 : 0);
   }
 
   // ======================= 화면에 표시 =======================
@@ -548,6 +544,122 @@
     if (e.isIntersecting && !view.instance) view.draw(true);
   }), { threshold: 0.2 });
 
+  // 구간 확대: 보이는 구간의 값에 맞춰 세로축을 다시 잡음
+  function fitY(chart, instance) {
+    const now = instance.getOption();
+    const zoom = now.dataZoom && now.dataZoom[0];
+    if (!zoom) return;
+
+    const range = chart.set.세로범위 || [];
+    if (zoom.start <= 0 && zoom.end >= 100) {
+      instance.setOption({ yAxis: { min: range[0] ?? null, max: range[1] ?? null } });
+      return;
+    }
+
+    const shown = (now.legend && now.legend[0].selected) || {};
+    const ys = [];
+    now.series.forEach((s) => {
+      if (s.type !== 'line' || shown[s.name] === false) return;
+      s.data.forEach((d, i) => {
+        const [x, y] = Array.isArray(d) ? d : [i, d];
+        if (y !== null && y !== undefined && x >= zoom.startValue && x <= zoom.endValue) ys.push(y);
+      });
+    });
+    if (!ys.length) return;
+
+    let lo = Math.min(...ys), hi = Math.max(...ys);
+    const span = hi - lo || Math.abs(hi) || 1;
+    const step = Math.pow(10, Math.floor(Math.log10(span)));
+    lo = Math.floor((lo - span * 0.05) / step) * step;
+    hi = Math.ceil((hi + span * 0.05) / step) * step;
+    instance.setOption({ yAxis: { min: range[0] ?? lo, max: range[1] ?? hi } });
+  }
+
+  // 글자 폭에 맞춰 줄을 나눔 (그림 저장의 설명 줄)
+  function wrap(ctx, text, width) {
+    const lines = [];
+    let line = '';
+    text.split(' ').forEach((word) => {
+      const next = line ? line + ' ' + word : word;
+      if (line && ctx.measureText(next).width > width) {
+        lines.push(line);
+        line = word;
+      } else {
+        line = next;
+      }
+    });
+    return lines.concat(line ? [line] : []);
+  }
+
+  // 지금 보이는 모습 그대로, 제목을 붙여 PNG로 저장
+  function savePicture(chart, view, note) {
+    const width = view.area.clientWidth, h = height(chart, view.narrow, false);
+    const holder = document.createElement('div');
+    holder.style.cssText = `position:fixed;left:-99999px;top:0;width:${width}px;height:${h}px`;
+    document.body.append(holder);
+
+    const copy = echarts.init(holder, null, { renderer: 'canvas' });
+    const now = view.instance.getOption();
+    const option = view.build(view.size(), false);
+    if (option.legend && now.legend) option.legend.selected = now.legend[0].selected;
+    if (view.zoom) {
+      // 확대한 구간은 유지하고, 아래의 막대는 빼고 저장
+      option.dataZoom = [{ type: 'inside', start: now.dataZoom[0].start, end: now.dataZoom[0].end, filterMode: 'none' }];
+      option.grid.bottom -= 44;
+      option.yAxis.min = now.yAxis[0].min;
+      option.yAxis.max = now.yAxis[0].max;
+    }
+    copy.setOption(option);
+
+    const scale = 2, pad = 20 * scale;
+    const picture = copy.getRenderedCanvas({ pixelRatio: scale, backgroundColor: '#fff' });
+    copy.dispose();
+    holder.remove();
+
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    const titleFont = `700 ${18 * scale}px ${FONT}`, noteFont = `${13 * scale}px ${FONT}`;
+    ctx.font = noteFont;
+    const noteLines = note ? wrap(ctx, note, picture.width - pad * 2) : [];
+    const top = pad + (chart.title ? 26 * scale : 0) + noteLines.length * 20 * scale + 8 * scale;
+
+    canvas.width = picture.width;
+    canvas.height = top + picture.height;
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.textBaseline = 'top';
+    let y = pad;
+    if (chart.title) {
+      ctx.font = titleFont;
+      ctx.fillStyle = INK;
+      ctx.fillText(chart.title, pad, y);
+      y += 26 * scale;
+    }
+    ctx.font = noteFont;
+    ctx.fillStyle = SUB;
+    noteLines.forEach((line) => {
+      ctx.fillText(line, pad, y);
+      y += 20 * scale;
+    });
+    ctx.drawImage(picture, 0, top);
+
+    canvas.toBlob((blob) => {
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = (chart.title || 'chart').replace(/[\\/:*?"<>|]/g, '_') + '.png';
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    });
+  }
+
+  function button(text) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chart-button';
+    b.textContent = text;
+    return b;
+  }
+
   function show(pre, chart, text) {
     const box = element('chart-box');
     const head = element('chart-head');
@@ -556,12 +668,14 @@
     if (chart.title) titles.append(element('chart-title', chart.title));
     if (note) titles.append(element('chart-note', note));
 
-    const replay = document.createElement('button');
-    replay.type = 'button';
-    replay.className = 'chart-replay';
-    replay.textContent = '다시 재생';
-    head.append(titles);
-    if (!STILL) head.append(replay);
+    const buttons = element('chart-buttons');
+    const zoom = chart.kind === '꺾은선' ? button('구간 확대') : null;
+    const save = button('그림 저장');
+    const replay = button('다시 재생');
+    if (zoom) buttons.append(zoom);
+    buttons.append(save);
+    if (!STILL) buttons.append(replay);
+    head.append(titles, buttons);
 
     const area = element('chart-area');
     area.setAttribute('role', 'img');
@@ -570,28 +684,45 @@
     pre.replaceWith(box);
 
     const isNarrow = () => area.clientWidth < 520;
+    const build = BARS.includes(chart.kind) ? barOption : chart.kind === '꺾은선' ? lineOption : pieOption;
     const view = {
       area,
       instance: null,
       narrow: isNarrow(),
+      zoom: false,
+      build: (size, animate) => build(chart, size, animate),
+      size: () => ({ narrow: view.narrow, width: area.clientWidth, zoom: view.zoom }),
       draw(animate) {
         if (view.instance) view.instance.dispose();
         view.narrow = isNarrow();
-        area.style.height = height(chart, view.narrow) + 'px';
-        const size = { narrow: view.narrow, width: area.clientWidth };
-        const build = BARS.includes(chart.kind) ? barOption : chart.kind === '꺾은선' ? lineOption : pieOption;
+        area.style.height = height(chart, view.narrow, view.zoom) + 'px';
         view.instance = echarts.init(area, null, { renderer: 'svg' });
-        view.instance.setOption(build(chart, size, animate));
+        view.instance.setOption(view.build(view.size(), animate));
+        view.instance.on('datazoom', () => fitY(chart, view.instance));
+        view.instance.on('legendselectchanged', () => fitY(chart, view.instance));
       },
       resize() {
-        if (!view.instance) area.style.height = height(chart, isNarrow()) + 'px';
+        if (!view.instance) area.style.height = height(chart, isNarrow(), view.zoom) + 'px';
         else if (view.narrow !== isNarrow()) view.draw(false);
         else view.instance.resize();
       }
     };
 
-    area.style.height = height(chart, view.narrow) + 'px';
+    area.style.height = height(chart, view.narrow, false) + 'px';
     replay.addEventListener('click', () => view.draw(true));
+    save.addEventListener('click', () => {
+      if (!view.instance) view.draw(false);
+      savePicture(chart, view, note);
+    });
+    if (zoom) {
+      zoom.setAttribute('aria-pressed', 'false');
+      zoom.addEventListener('click', () => {
+        view.zoom = !view.zoom;
+        zoom.textContent = view.zoom ? '전체 보기' : '구간 확대';
+        zoom.setAttribute('aria-pressed', String(view.zoom));
+        view.draw(false);
+      });
+    }
     views.push(view);
     observer.observe(area);
 

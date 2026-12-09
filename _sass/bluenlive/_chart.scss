@@ -19,6 +19,11 @@
   align-items: flex-start;
   gap: 12px;
   margin-bottom: 10px;
+
+  @media (max-width: 600px) {
+    flex-direction: column;
+    gap: 8px;
+  }
 }
 
 .chart-title {
@@ -35,8 +40,18 @@
   line-height: 1.5;
 }
 
-.chart-replay {
+.chart-buttons {
+  display: flex;
   flex: none;
+  flex-wrap: wrap;
+  gap: 6px;
+
+  @media print {
+    display: none;
+  }
+}
+
+.chart-button {
   padding: 3px 11px;
   border: 1px solid #ccd1d7;
   border-radius: 8px;
@@ -50,8 +65,10 @@
     background-color: #f2f5f8;
   }
 
-  @media print {
-    display: none;
+  &[aria-pressed="true"] {
+    border-color: #257de0;
+    background-color: #eaf3fd;
+    color: #1a5fae;
   }
 }
 
