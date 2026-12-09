@@ -78,6 +78,11 @@
     // 나머지: 표
     const raw = lines.filter((l) => l.text.trim());
     if (!raw.length) fail('표가 없습니다. 설정과 표 사이에 빈 줄이 있어야 합니다.');
+    if (GROUP.test(raw[0].text)) {
+      readGroups(chart, raw);
+      check(chart);
+      return chart;
+    }
 
     const pipe = raw.some((l) => hasPipe(l.text));
     if (!pipe && !raw.some((l) => l.text.includes('\t'))) fail('표의 칸을 |로 나누어야 합니다.');
@@ -122,6 +127,57 @@
 
     check(chart);
     return chart;
+  }
+
+  // 꺾은선을 선마다 따로 적은 표. [선 이름] 줄 아래에 '가로값 | 세로값'을 적음
+  const GROUP = /^\s*\[(.*)\]\s*$/;
+
+  function readGroups(chart, raw) {
+    if (chart.kind !== '꺾은선') fail('선마다 따로 적는 표는 꺾은선에만 쓸 수 있습니다.');
+
+    const pipe = raw.some((l) => hasPipe(l.text));
+    if (!pipe && !raw.some((l) => l.text.includes('\t'))) fail('표의 칸을 |로 나누어야 합니다.');
+
+    const groups = [];
+    raw.forEach(({ text, no }) => {
+      const m = text.match(GROUP);
+      if (m) {
+        const name = oneLine(m[1]);
+        if (!name) fail(`${no}번째 줄에 선 이름이 없습니다.`);
+        if (groups.some((g) => g.name === name)) fail(`같은 선 이름이 두 번 있습니다: ${name}`);
+        groups.push({ name, points: [] });
+        return;
+      }
+
+      const group = groups[groups.length - 1];
+      const cells = splitRow(text, pipe);
+      while (cells.length > 2 && !cells[cells.length - 1]) cells.pop();
+      if (cells.length !== 2) fail(`${no}번째 줄에는 가로값과 세로값 두 칸만 적어야 합니다.`);
+
+      // 엑셀에서 함께 복사한 제목 줄 (예: kbps | VMAF)
+      if (!group.points.length && !group.header && !cells.some(isNumber)) {
+        group.header = cells;
+        chart.firstName = chart.firstName || oneLine(cells[0]);
+        return;
+      }
+      cells.forEach((c) => isNumber(c) || fail(`${no}번째 줄의 값이 숫자가 아닙니다: ${c || '(빈 칸)'}`));
+      group.points.push({ no, x: cells[0], y: cells[1] });
+    });
+
+    groups.forEach((g) => g.points.length || fail(`'${g.name}' 선에 값이 없습니다.`));
+    chart.firstName = chart.firstName || '';
+    chart.series = groups.map((g) => ({ name: g.name, digits: Math.max(...g.points.map((p) => decimals(p.y))) }));
+
+    // 가로값이 같은 점끼리 한 줄로 모아 여러 열로 적은 표와 같은 모양으로 만듦
+    const rows = new Map();
+    groups.forEach((g, i) => g.points.forEach((p) => {
+      const x = toNumber(p.x);
+      if (!rows.has(x)) rows.set(x, { name: p.x, values: groups.map(() => null) });
+      const row = rows.get(x);
+      if (row.values[i] !== null) fail(`${p.no}번째 줄의 가로값이 '${g.name}' 선에 두 번 있습니다: ${p.x}`);
+      row.values[i] = toNumber(p.y);
+    }));
+    chart.rows = [...rows.values()];
   }
 
   function readSetting(chart, { text, no }) {
