@@ -39,6 +39,7 @@
 
     let current = null;      // 각주를 표시 중인 번호
     let note = null;         // 표시 중인 각주
+    let holder = null;       // 각주를 넣으려고 끼워 넣은 요소 (표에서는 새 줄)
     let touch = false;       // 마지막 조작이 터치인지 여부
     let timer = 0;
 
@@ -71,14 +72,33 @@
       note = document.createElement("span");
       note.className = "footnote-note";
       note.append(number, ...content.childNodes);
-      link.closest("sup").after(note);
+
+      // 표의 칸 안에 넣으면 열의 폭이 바뀌어 번호가 커서 밑에서 벗어나므로, 그 줄 아래에 새 줄을 끼워 넣음
+      const cell = link.closest("td, th");
+      if (cell) {
+        const table = cell.closest("table");
+        const view = table.closest(".table-scroll") || table; // 표가 화면보다 넓으면 보이는 폭에 맞춤
+        const columns = Math.max(...Array.from(table.rows, (row) => Array.from(row.cells).reduce((n, c) => n + c.colSpan, 0)));
+
+        holder = document.createElement("tr");
+        holder.className = "footnote-row";
+        const td = document.createElement("td");
+        td.colSpan = columns;
+        note.style.width = `${Math.min(view.clientWidth, Math.floor(table.getBoundingClientRect().width)) - 16}px`;
+        td.append(note);
+        holder.append(td);
+        cell.parentElement.after(holder);
+      } else {
+        holder = note;
+        link.closest("sup").after(note);
+      }
     }
 
     function hide() {
       clearTimeout(timer);
       if (current) current.classList.remove("footnote-active");
-      if (note) note.remove();
-      current = note = null;
+      if (holder) holder.remove();
+      current = note = holder = null;
     }
 
     document.querySelectorAll(SELECTOR).forEach(function (link) {

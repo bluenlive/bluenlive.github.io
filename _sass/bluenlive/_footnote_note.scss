@@ -40,6 +40,19 @@
   }
 }
 
+/* 표 안의 각주: 번호가 있는 줄 아래에 끼워 넣은 새 줄에 표시 */
+.footnote-row > td {
+  padding: 0 8px;
+  border: 0;
+  background: transparent;
+}
+
+.footnote-row .footnote-note {
+  float: none;
+  position: sticky; /* 가로로 스크롤한 넓은 표에서도 보이는 곳에 표시 */
+  left: 8px;
+}
+
 @keyframes footnote-note {
   from {
     opacity: 0;
