@@ -16,7 +16,7 @@ reconstructed:
   message: "에 올렸던 글을, 리뉴얼차 현 블로그에 재구성한 글입니다"
 ---
 
-{: .bluebox-transparent}
+{: .bluebox-orange}
 이 작품에 대한 기본적인 지식은 《명화 속 흥미로운 과학이야기》라는 책에서 얻었음을 미리 밝힌다.
 
 ![image](/images/2025-04-24/A_Sunday_on_La_Grande_Jatte,1884_Bs64s64.webp)

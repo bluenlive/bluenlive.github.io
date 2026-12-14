@@ -29,7 +29,7 @@ tags: []
 하지만 AI가 공식 레퍼런스를 근거로 순서 지적을 했다.\
 확인 결과 정말 순서가 반대였다.
 
-{: .bluebox-blue}
+{: .bluebox-transparent}
 > **[FFmpeg 공식 명세](https://ffmpeg.org/ffmpeg-filters.html#libvmaf):**\
 > `The first input is the distorted video, and the second input is the reference video.`\
 > (첫 번째가 사본, 두 번째가 원본이다.)

@@ -74,7 +74,7 @@ static constexpr int bisearch(const int ucs, const struct interval *table, int m
 
 C++ 표준 라이브러리(`<algorithm>`)는 안전하고 컴파일러 최적화가 극대화된 4가지 이진 탐색 도구를 제공한다.
 
-{: .bluebox-green}
+{: .bluebox-blue}
 * `std::binary_search`: 값이 존재하는지 여부(`bool`)만 반환. 위치는 알 수 없음
 * `std::lower_bound`: 지정한 값보다 **크거나 같은 첫 번째 원소**의 위치(Iterator) 반환.
 * `std::upper_bound`: 지정한 값을 **초과하는 첫 번째 원소**의 위치를 반환.
@@ -138,7 +138,7 @@ static constexpr bool bisearch_modern(const int ucs, std::span<const interval> t
 
 구간(Interval) 검색 버전을 보면 조금은 이해가 쉽다.
 
-{: .bluebox-yellow}
+{: .bluebox-blue}
 * 알고리즘이 배열의 처음부터 우측으로 검사해가며 *"이 구간의 끝(`i.last`)이 내가 찾는 값(`val`)보다 작니?"*라고 묻는다.
 * `true`가 나오면 "현재 구간은 타겟보다 완전히 왼쪽에 있으니 더 오른쪽 영역을 뒤져라"가 된다.
 * 그러다 **처음으로 `false`가 나오는 경계선**을 포착하면, "이 구간의 끝이 타겟보다 크거나 같다"는 뜻이 되므로 루프를 멈춘다.

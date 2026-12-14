@@ -177,7 +177,7 @@ void DoHybridSleep(double milliseconds)
 
 ### 두 구현이 본질적으로 동일하다는 증거
 
-{: .bluebox-pink}
+{: .bluebox-blue}
 1. **동일한 오버슛(Overshoot)꞉**\
 19ms를 요구했음에도 둘 다 28ms 근처로 밀려남.\
 OS 타이머 틱(당시 4.0ms)의 정수 배수로 양자화된 만료 지점에 동일하게 걸려든 결과.

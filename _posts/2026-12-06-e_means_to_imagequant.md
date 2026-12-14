@@ -95,7 +95,7 @@ flowchart LR
 
 Claude Code가 한 일은 이렇다.
 
-{: .bluebox-gray}
+{: .bluebox-blue}
 1. 논문 알고리즘을 Rust로 새로 구현.\
 (공식 구현(FAISS, Python/GPU)을 옮긴 게 아님)
 2. exoquant_rs에는 `EMeans` 옵티마이저를 추가.

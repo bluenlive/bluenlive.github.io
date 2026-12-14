@@ -21,7 +21,7 @@ new_ver_app_url: "/myprogram/HWPX_compressor_v5.00/"
 
 이 버전에서 수정된 사항들은 아래와 같다.
 
-{: .bluebox-blue}
+{: .bluebox-gray}
 - **TIFF** 압축 기능 추가  
 기존의 BMP와 동일한 규칙으로 png와 jpeg 변환을 알아서 선택하여 적절한 방식으로 재압축함  
 PNGquant를 선택하는 자동 옵션도 있음

@@ -17,7 +17,7 @@ DC 스튜디오 수장에서 물러난 제임스 건.\
 
 ## 1. 오늘 전해진 두 개의 대형 사건
 
-{: .bluebox-red}
+{: .bluebox-blue}
 * **제임스 건의 퇴임**:\
 [제임스 건과 피터 사프란이 12월 1일부로 DC 스튜디오 공동 CEO에서 물러난다](https://www.cbc.ca/news/entertainment/skydance-james-gunn-peter-safran-9.7415294).\
 4년 만의 하차다. 후임은 **마블** 출신의 제레미 래첨이 맡는다.\

@@ -24,7 +24,7 @@ tags: ["Lorem Ipsum","100년의 미스터리"]
 실제 라틴어 학자들과 인쇄 역사학자의 발자취를 추적하는 일종의 '연구 조사'를 진행했다.\
 그 집요한 노력 덕분에 밝혀진 핵심 사실들은 정말 흥미롭다.
 
-{: .bluebox-pink}
+{: .bluebox-blue}
 * **기존 상식의 오류:** 납 활자를 쓰던 1500년대에는 디자인만을 위한 가짜 텍스트를 미리 조판하는 게 불가능했다. 즉, 1500년대 기원설은 완전히 잘못된 역사였다.
 * **진짜 기원은 1914년:** 로렘 입숨의 독특한 오타와 문장 배열은 1914년에 발행된 키케로 저서의 특정 번역본 판본(Loeb Classical Library) 페이지 구성과 정확히 일치했다.
 * **디지털로 이어진 가교:** 1966년, 영국의 레트라셋(Letraset) 사가 타이포그래피 역사학자의 자문을 받아 이 구절을 정교하게 다듬어 디자인 시트로 보급했고, 이것이 80년대 컴퓨터 프로그램(PageMaker)에 탑재되어 지금의 디지털 로렘 입숨이 되었다.
@@ -48,11 +48,11 @@ tags: ["Lorem Ipsum","100년의 미스터리"]
 그렇다면 우리가 매일 복사해서 쓰던 그 문장들은 본래 어떤 내용이었을까?\
 기원전 45년, 키케로가 남긴 《최고 선악론(De Finibus Bonorum et Malorum)》 제1권 10장 32절의 원문과 그 의미를 소개한다.
 
-{: .bluebox-blue}
+{: .bluebox-transparent}
 > **[라틴어 원문]**\
 "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. **Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit**, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem. Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur? Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur, vel illum qui dolorem eum fugiat quo voluptas nulla pariatur?"
 
-{: .bluebox-green}
+{: .bluebox-transparent}
 > **[한국어 번역]** *(1914년 H. 래컴의 영어 번역본 기준)*\
 "하지만 나는 쾌락을 비난하고 고통을 찬양하는 이 모든 잘못된 생각이 어떻게 생겨났는지 설명해야만 한다. 나는 그 체계의 완전한 전말을 밝히고, 진리의 위대한 개척자이자 인간 행복의 설계자가 남긴 실제 가르침을 설명하고자 한다.\
 쾌락 그 자체가 쾌락이라는 이유만으로 이를 거부하거나 싫어하고 회피하는 사람은 아무도 없다. 다만 쾌락을 이성적으로 추구하는 방법을 모르는 이들이 결국 극심한 고통이라는 결과를 마주하게 되기 때문이다.\

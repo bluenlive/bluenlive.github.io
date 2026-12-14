@@ -17,7 +17,7 @@ new_ver_app_url: "/notepad4/NPP_plugin_Notepad4_1.01/"
 
 그동안 Notepad4에 추가로 구현한 기능 및 Notepad4에서 가져오고 싶은 기능들은 다음과 같았다.
 
-{: .bluebox-blue}
+{: .bluebox-gray}
 * **텍스트 좌우 정렬** (유니코드 표를 참조해서 통상적인 고정폭 글꼴의 폭을 기준으로 함)
 * **수식 계산**
 * **한국어 한자를 한글로 변환**
@@ -72,7 +72,7 @@ new_ver_app_url: "/notepad4/NPP_plugin_Notepad4_1.01/"
 
 지원되는 환경은 다음과 같으며, 이는 **Notepad++와 동일**하다.
 
-{: .bluebox-green}
+{: .bluebox-gray}
 * CPU: x64, x86, ARM64
 * OS꞉ Windows 8.1, 10, 11
 

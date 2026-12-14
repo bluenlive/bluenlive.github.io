@@ -15,7 +15,7 @@ tags: ["생명", "Game of Life", "Conway's Game of Life", "Conway", "다모앙",
 너무 좋은 글인데다, 커뮤니티 글의 특성 상 조금 지나가면 묻혀질 것 같아서 허락을 받고 여기 올린다.\
 언제라도 원작자 님의 글은 수정될 수 있고, 이 글은 원작자 님께서 삭제를 요청하시면 언제라도 삭제 예정.
 
-<div class="bluebox-blue" markdown="1">
+<div class="bluebox-transparent" markdown="1">
 [https://damoang.net/free/6221059](https://damoang.net/free/6221059)
 
 BLUEnLIVE 님이 생명 게임에 대한 정말 재미있는 글을 써주셔서, 댓글을 달려고 쓰다 보니 너무 길어져서 그냥 따로 글로 올려봅니다.
