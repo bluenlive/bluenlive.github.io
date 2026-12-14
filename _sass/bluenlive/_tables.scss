@@ -1,0 +1,79 @@
+/**************************************************************
+ * _tables.scss / 본문 표 스타일
+ * ============================================================
+ * 박스와 같은 느낌의 얇은 테두리, 겹친 그림자, 가벼운 머리글
+ * assets/css/main.scss 에서 import
+ * 본문 표는 _includes/scripts.html 의 스크립트가 .table-scroll 로 감쌈
+ * (코드 블록의 줄 번호 표는 감싸지 않으므로 여기에 해당하지 않음)
+ * 같은 스크립트가 붙이는 클래스
+ *   .num     : 칸이 모두 숫자인 열의 칸 (오른쪽 정렬)
+ *   .is-wide : 화면보다 넓어서 가로로 넘기는 표 (칸 안에서 줄바꿈하지 않음)
+ **************************************************************/
+
+$table-line: #edf0f3;         // 줄 사이 선
+$table-head-line: #c8d0da;    // 머리글 아래 선
+$table-stripe: #fafbfc;       // 짝수 줄 바탕
+$table-hover: #eef4fc;        // 마우스를 올린 줄 바탕
+
+.page__content .table-scroll {
+  margin-bottom: 1em;
+  border: 1px solid #dfe3e8;
+  border-radius: 8px;
+  box-shadow:
+    0 1px 2px rgba(20, 30, 50, 0.05),         /* 가까운 그림자 */
+    0 8px 18px -12px rgba(20, 30, 50, 0.22);  /* 아래로 퍼지는 그림자 */
+
+  > table {
+    margin: 0;
+    font-size: 0.8em;
+    font-variant-numeric: tabular-nums;  /* 숫자 폭을 같게 해서 자릿수를 맞춤 */
+    border-collapse: separate;
+    border-spacing: 0;
+
+    &.is-wide th,
+    &.is-wide td {
+      white-space: nowrap;
+    }
+  }
+
+  thead {
+    background: linear-gradient(180deg, #f7f9fb, #eef1f5);
+    border: 0;
+  }
+
+  th {
+    padding: 0.6em 0.8em;
+    font-weight: 600;
+    color: #2b3440;
+    border-bottom: 2px solid $table-head-line;
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 0.5em 0.7em;
+    border-bottom: 1px solid $table-line;
+  }
+
+  /* 각주를 펼칠 때 끼워 넣는 줄(.footnote-row)은 줄무늬 순서에서 뺌 */
+  tbody tr:nth-child(even of :not(.footnote-row)) {
+    background: $table-stripe;
+  }
+
+  tbody tr:not(.footnote-row):hover {
+    background: $table-hover;
+  }
+
+  /* 각주 줄의 칸은 _footnote_note.scss 의 여백을 그대로 씀 */
+  tbody tr.footnote-row > td {
+    padding: 0 8px;
+    border-bottom: 0;
+  }
+
+  tbody tr:last-child > td {
+    border-bottom: 0;
+  }
+
+  .num {
+    text-align: right;
+  }
+}

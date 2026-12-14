@@ -324,6 +324,22 @@
       wrapper.className = 'table-scroll';
       table.parentNode.insertBefore(wrapper, table);
       wrapper.appendChild(table);
+
+      // 칸이 모두 숫자인 열은 오른쪽 정렬 (글에서 정렬을 직접 정한 열은 그대로 둠)
+      var number = /^[-+\u2212]?[\d,]*\.?\d+(e[-+]?\d+)?\s*(%|ms|us|ns|s|x|배|MB|KB|GB)?$/i;
+      var rows = Array.prototype.slice.call(table.rows);
+      var count = rows.length ? rows[0].cells.length : 0;
+      for (var c = 0; c < count; c++) {
+        var cells = rows.map(function (r) { return r.cells[c]; }).filter(Boolean);
+        var body = cells.filter(function (cell) { return cell.tagName === 'TD' && cell.textContent.trim(); });
+        if (!body.length || cells.some(function (cell) { return cell.style.textAlign; })) continue;
+        if (body.every(function (cell) { return number.test(cell.textContent.trim()); })) {
+          cells.forEach(function (cell) { cell.classList.add('num'); });
+        }
+      }
+
+      // 화면보다 넓어서 가로로 넘기는 표는 칸 안에서 줄바꿈하지 않음
+      if (table.scrollWidth > wrapper.clientWidth + 1) table.classList.add('is-wide');
     });
   });
 </script>
