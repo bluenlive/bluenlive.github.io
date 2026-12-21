@@ -77,7 +77,7 @@ tags: ["Lorem Ipsum","100년의 미스터리"]
 본 글에 요약하고 옮긴 내용은 이 영상이 가진 매력과 수많은 세부 증거들의 **극히 일부**에 불과하다.\
 2,000년 전 키케로의 문장이 어떻게 현대 디자이너들의 화면에 안착했는지, 그 추적 과정의 전말이 궁금하다면 아래 원작자의 영상을 꼭 직접 시청해 보기를 강력히 추천한다.
 
-{% include video id="kL1PDqzqhM4" provider="youtube" title="The Unsolved Mystery of Lorem Ipsum"%}
+{% include video id="kL1PDqzqhM4" provider="youtube" caption="The Unsolved Mystery of Lorem Ipsum" %}
 
 {% include bnl_quote.html
    content="과연 나는 매일 마주치는 일상 속 익숙한 것들의 진짜 기원에 대해 의문을 품어본 적이 있는가?" %}

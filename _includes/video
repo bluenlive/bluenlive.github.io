@@ -1,9 +1,9 @@
 {%- assign video_id = include.id -%}
 {%- assign video_provider = include.provider -%}
 {%- assign video_danmaku = include.danmaku | default: 0 -%}
-{%- assign video_title = include.title | default: "" -%}
+{%- assign video_caption = include.caption | default: "" -%}
 
-{%- comment -%} 접근성을 위한 플랫폼별 기본 타이틀 설정 {%- endcomment -%}
+{%- comment -%} 플랫폼별 주소와 기본 이름 {%- endcomment -%}
 {%- case video_provider -%}
   {%- when "vimeo" -%}
     {%- assign video_title = "Vimeo video player" -%}
@@ -22,11 +22,16 @@
     {%- assign video_src = "" -%}
 {%- endcase -%}
 
-{%- comment -%} 사용자가 별도의 제목을 입력했다면 접근성 타이틀도 그것으로 교체 {%- endcomment -%}
-{%- if video_caption != "" -%}
-  {%- assign video_title = video_caption -%}
+{%- comment -%}
+  화면 낭독기가 읽는 이름: title을 적었으면 title, 아니면 캡션, 둘 다 없으면 플랫폼 기본 이름
+  caption은 영상 아래에 보이는 설명 (이미지 아래의 *...*와 같은 모양)
+{%- endcomment -%}
+{%- if include.title and include.title != "" -%}
+  {%- assign video_title = include.title -%}
+{%- elsif video_caption != "" -%}
+  {%- assign video_title = video_caption | strip_html -%}
 {%- endif -%}
 
 {%- if video_src != "" -%}
-<div class="video-outer-wrapper"><div class="responsive-video-container"><iframe src="{{ video_src }}" title="{{ video_title }}" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowfullscreen></iframe></div>{%- if video_caption != "" -%}<em class="video-caption">{{ video_caption }}</em><style>.video-caption { display: block !important; text-align: center; font-size: .8rem; color: gray; font-style: normal; margin-top: -0.6rem !important; line-height: 1.5; }</style>{%- endif -%}</div>
+<div class="video-outer-wrapper"><div class="responsive-video-container"><iframe src="{{ video_src }}" title="{{ video_title | escape }}" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowfullscreen></iframe></div>{%- if video_caption != "" -%}<em class="video-caption">{{ video_caption }}</em>{%- endif -%}</div>
 {%- endif -%}

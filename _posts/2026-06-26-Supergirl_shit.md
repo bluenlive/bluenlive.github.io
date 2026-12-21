@@ -132,7 +132,7 @@ DC 코믹스 명작 중 하나로 꼽히는 《수퍼걸꞉ 우먼 오브 투모
 
 ### 덧2. R.I.P. Comicstorian 벤 포터(Ben Potter)
 
-이번 수퍼걸 자료를 정리하는 과정에서 해외 코믹스 채널 [Comicstorian](https://youtu.be/G8zlpEU3GqM?si=4ct-oHQx1ITcQzcl)의 영상을 많이 참고했다.\
+이번 수퍼걸 자료를 정리하는 과정에서 해외 코믹스 채널 [Comicstorian](https://youtu.be/G8zlpEU3GqM)의 영상을 많이 참고했다.\
 그래픽 노블에 대한 깊은 애정을 보여주던 운영자 벤 포터 님이 안타까운 사고로 영면에 드셨다는 비보를 뒤늦게 알게 되어 마음이 무겁다.
 
 고인의 열정이 담긴 아카이브 덕분에 포스팅을 잘 마칠 수 있었습니다.\
