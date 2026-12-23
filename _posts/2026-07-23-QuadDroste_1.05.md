@@ -4,6 +4,7 @@ title: "Paint.NET QuadDroste 플러그인 1.05 공개"
 date: 2026-7-23 09:26:00 +0900
 categories:
   - MyProgram
+new_ver_app_url: "/MyProgram/QuadDroste_3.00/"
 ---
 
 ## 개요
