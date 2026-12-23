@@ -169,11 +169,13 @@ img + em {
   color: grey;
 }
 
-// 영상 캡션: 이미지 캡션(img + em)과 같은 모양
+// 영상과 표의 캡션: 이미지 캡션(img + em)과 같은 모양
 // - {% include video caption="..." %}  ⟶ <em class="video-caption">
 // - 주소 다음 줄의 *...*              ⟶ <p class="video-caption"><em>
+// - 표 다음 줄의 *...*                ⟶ <p class="table-caption"><em>
 //   (본문 문단 스타일보다 우선하도록 .page__content를 붙임)
-.page__content .video-caption {
+.page__content .video-caption,
+.page__content .table-caption {
   display: block;
   margin-top: -0.6rem;
   text-align: center;
