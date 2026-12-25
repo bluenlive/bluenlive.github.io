@@ -1,7 +1,7 @@
 ---
 layout: single
-title: "최초 기획 의도대로 된 Paint.NET QuadDroste 플러그인 3.00"
-date: 2026-12-22 21:03:00 +0900
+title: "최초 기획 의도대로 된 Paint.NET QuadDroste 플러그인 3.01"
+date: 2026-12-25 20:03:00 +0900
 categories:
   - MyProgram
 ---
@@ -12,7 +12,7 @@ Paint.NET용 드로스테(Droste) 효과 플러그인 [QuadDroste](/myprogram/Qu
 이번 버전은 거의 새로 만든 수준이다.\
 설정창과 렌더링 방식을 모두 바꿨고, 무엇보다 처음 기획했던 **사변형 모드**가 이제야 제대로 구현됐다.
 
-![image](/images/2026-12-23/S7301157_Droste2_B_okl_s36.webp)
+![image](/images/2026-12-25a/S7301157_Droste2_B_okl_s36.webp)
 *이거시 Droste 효과*
 
 ## Claude Code와 함께 작업
@@ -40,10 +40,10 @@ v3에서는 원본의 네 모서리가 지정한 네 점에 정확히 들어간�
 - **비틀기를 줄 때**: 같은 변형이 나선을 따라 이어짐.
 - **소용돌이 중심**: 반복할수록 그림이 모이는 점을 자동으로 찾음.
 
-![image](/images/2026-12-23/quadrilateral_okl_s36_Q.webp)
+![image](/images/2026-12-25a/quadrilateral_okl_s36_Q.webp)
 *사변형 모드*
 
-![image](/images/2026-12-23/rotate0_B_okl_s36.webp)
+![image](/images/2026-12-25a/rotate0_B_okl_s36.webp)
 *비틀기를 지정하지 않은 얌전한(?) 결과*
 
 중심과 반경을 지정하는 기존 방식도 **원형** 탭에 그대로 있다.
@@ -59,7 +59,7 @@ v3에서는 원본의 네 모서리가 지정한 네 점에 정확히 들어간�
 - **미리보기**: 확대와 이동이 가능.
 - **언어**: 한국어와 영어를 지원함.
 
-![image](/images/2026-12-23/circular_okl_s36_Q.webp)
+![image](/images/2026-12-25a/circular_okl_s36_Q.webp)
 *클래식한 원형 모드*
 
 ## GPU로 렌더링
@@ -87,7 +87,26 @@ GPU로 옮긴 뒤에도 최적화를 두 번 더 했다.\
 다운은 아래 링크에서 받을 수 있다.
 
 {% include bnl_download-box.html
-   file="/attachment/2026-12-23/QuadDroste3.rar"
+   file="/attachment/2026-12-25a/QuadDroste_3.01.rar"
    password="teus.me" %}
+
+## 히스토리
+
+{: .bluebox-history}
+- 2026.12.23: v3.00
+  - 버전 변경 및 이름을 **QuadDroste3**으로 변경
+  - 렌더링 엔진을 **GPU(Direct2D)**로 전면 전환
+  - 사변형 탭을 지정한 네 점에 정확히 맞는 **원근 변환 방식**으로 변경
+  - 안내선(기본 경계선, 나선 격자, 레이어 경계선)은 **별도 픽셀 셰이더**로 계산
+  - 확인을 누르면 표시를 **결과**로 바꾼 뒤 닫아 안내선이 최종 이미지에 남지 않게 함
+  - 입력점을 직접 드래그하고 픽셀 단위로 입력하는 **전용 설정창** 도입
+  - 되돌리기/다시 실행, 방향키 미세 이동, 확대/이동 지원
+  - 다크 테마, 한국어/영어 UI 지원
+  - **Paint.NET 5.2** / **.NET 11** 대응
+
+- 2026.12.25: v3.01
+  - UI 미세 튜닝
+  - 샘플링 품질을 **Standard** / **Adaptive**(기본) 두 가지로 통합 정리
+    - Adaptive: 확대되는 곳은 spline36, 축소되는 곳은 mipmap으로 처리
 
 [^1]: 지난 버전은 구글 안티그래비티로 작성했었음

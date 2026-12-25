@@ -1,7 +1,7 @@
 ---
 layout: single
-title: "Paint.NET 자유 변형(Free Transform) 플러그인 5.00 업데이트"
-date: 2026-12-25 16:36:00 +0900
+title: "Paint.NET 자유 변형(Free Transform) 플러그인 5.01 업데이트"
+date: 2026-12-25 19:59:00 +0900
 categories:
   - MyProgram
 ---
@@ -69,7 +69,7 @@ Shift를 누르면 10px, Ctrl을 누르면 0.1px 단위로 움직이고, Tab을 
 다운은 아래 링크에서 받을 수 있다.
 
 {% include bnl_download-box.html
-   file="/attachment/2026-12-25/FreeTransform5.rar"
+   file="/attachment/2026-12-25/FreeTransform_5.01.rar"
    password="teus.me" %}
 
 ## 간단한 사용법
@@ -97,3 +97,6 @@ Auto로 두면 자동으로 추정하고, 1:1, 3:2, 4:3, 16:9, 2.35:1, A4 등의
   - 되돌리기/다시 실행, 방향키 미세 이동, 확대/이동 지원
   - 다크 테마, 한국어/영어 UI 지원
   - **Paint.NET 5.2** / **.NET 11** 대응
+
+- 2026.12.25: v5.01
+  - UI 미세 튜닝
