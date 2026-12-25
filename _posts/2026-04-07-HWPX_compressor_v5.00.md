@@ -19,10 +19,9 @@ categories:
 
 이 프로그램은 아래 링크에서 다운받을 수 있으며, **AVX2**가 지원되는 CPU[^2]에서만 동작한다.
 
-{% include bnl_download-box.html
-   file="/attachment/2026/04-07b/HWPX_Image_Shrinker_v5.00.rar"
-   description="64bit only"
-   password="teus.me" %}
+[](/attachment/2026/04-07b/HWPX_Image_Shrinker_v5.00.rar)
+*64bit only*
+{: .download}
 
 ## 히스토리
 

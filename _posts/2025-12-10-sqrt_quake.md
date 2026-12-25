@@ -12,48 +12,42 @@ categories:
 
 ### 문제 설정
 
-{% capture algo0 %}
-$\sqrt{x}$를 직접 함수로 두면 반복식에 제곱근이 계속 등장해 비효율적이므로, **근 찾기 문제**로 바꿔 접근한다.
-
-$$
-y^2 = x \quad \Rightarrow \quad f(y) = y^2 - x = 0
-$$
-{% endcapture %}
-{% include bnl_algorithm.html content=algo0 %}
+> $\sqrt{x}$를 직접 함수로 두면 반복식에 제곱근이 계속 등장해 비효율적이므로, **근 찾기 문제**로 바꿔 접근한다.
+>
+> $$
+> y^2 = x \quad \Rightarrow \quad f(y) = y^2 - x = 0
+> $$
+{: .algorithm}
 
 ### 뉴턴-랩슨 공식
 
-{% capture algo1 %}
-뉴턴-랩슨 반복식은 다음과 같다.
-
-$$
-y_{n+1} = y_n - \frac{f(y_n)}{f'(y_n)}
-$$
-
-여기서
-- $$f(y) = y^2 - x$$
-- $$f'(y) = 2y$$
-
-따라서,
-
-$$
-y_{n+1} = \frac{1}{2}\left(y_n + \frac{x}{y_n}\right)
-$$
-{% endcapture %}
-{% include bnl_algorithm.html content=algo1 %}
+> 뉴턴-랩슨 반복식은 다음과 같다.
+>
+> $$
+> y_{n+1} = y_n - \frac{f(y_n)}{f'(y_n)}
+> $$
+>
+> 여기서
+> - $$f(y) = y^2 - x$$
+> - $$f'(y) = 2y$$
+>
+> 따라서,
+>
+> $$
+> y_{n+1} = \frac{1}{2}\left(y_n + \frac{x}{y_n}\right)
+> $$
+{: .algorithm}
 
 ### $\sqrt{2}$ 계산
 
-{% capture algo2 %}
-- 초기값 $y_0 = 1$
-- 반복 계산:
-  - $$y_1 = \tfrac{1}{2}(1 + 2/1) = 1.5$$
-  - $$y_2 = \tfrac{1}{2}(1.5 + 2/1.5) \approx 1.4167$$
-  - $$y_3 \approx 1.4142$$
-
-빠르게 $\sqrt{2} \approx 1.414213\cdots$에 수렴한다.
-{% endcapture %}
-{% include bnl_algorithm.html content=algo2 %}
+> - 초기값 $y_0 = 1$
+> - 반복 계산:
+>   - $$y_1 = \tfrac{1}{2}(1 + 2/1) = 1.5$$
+>   - $$y_2 = \tfrac{1}{2}(1.5 + 2/1.5) \approx 1.4167$$
+>   - $$y_3 \approx 1.4142$$
+>
+> 빠르게 $\sqrt{2} \approx 1.414213\cdots$에 수렴한다.
+{: .algorithm}
 
 이 방식은 놀랍게도 바빌로니아[^1]의 방식이나, 헤론의 방식[^2]과 사실상 일치한다.
 

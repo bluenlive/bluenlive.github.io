@@ -9,8 +9,8 @@ categories:
 
 ![image](/images/2025/10-21/poster_okl_s64.webp)
 
-{% include bnl_quote.html
-   content='"Every revolution begins by fighting the system—and ends with the revolutionaries fighting each other."' %}
+> "Every revolution begins by fighting the system—and ends with the revolutionaries fighting each other."
+{: .quote}
 
 〈원 배틀 애프터 어나더〉는 해석하면 〈끊임 없이 이어지는 전투〉라는 뜻이다.\
 이 영화는 그야말로 끊임 없이 이어지는 투쟁을 담은 영화다.\

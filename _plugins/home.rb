@@ -32,14 +32,13 @@ module HomePage
         end
 
         title = post.data['title']
-        box = post.content.scan(/\{%-?\s*include bnl_download-box\.html(.*?)-?%\}/m).flatten
-                  .find { |args| !args.match?(/\bdisabled=/) }.to_s
+        download = Boxes.find_download(post.content)
 
         item.merge(
           'post' => post,
           'version' => title[/\br\d{4,}\b/] || title[/\d+\.\d+/],
-          'file' => box[/\bfile="([^"]+)"/, 1],
-          'password' => box[/\bpassword="([^"]+)"/, 1]
+          'file' => download[:file],
+          'password' => download[:password]
         )
       end
     end

@@ -79,5 +79,5 @@ tags: ["Lorem Ipsum","100년의 미스터리"]
 
 {% include video id="kL1PDqzqhM4" provider="youtube" caption="The Unsolved Mystery of Lorem Ipsum" %}
 
-{% include bnl_quote.html
-   content="과연 나는 매일 마주치는 일상 속 익숙한 것들의 진짜 기원에 대해 의문을 품어본 적이 있는가?" %}
+> 과연 나는 매일 마주치는 일상 속 익숙한 것들의 진짜 기원에 대해 의문을 품어본 적이 있는가?
+{: .quote}

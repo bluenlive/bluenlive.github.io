@@ -14,79 +14,73 @@ categories:
 
 ## 좌표 설정과 블록 정의
 
-{% capture algo0 %}
-- **정사각형 한 변의 길이:** $L$
-- **분할 개수:** $n$
-- **블록 한 변의 길이:**
-
-  $$
-  \Delta=\frac{L}{n}
-  $$
-
-- **사분원:** $x^2+y^2\le L^2,\; x\ge 0,\; y\ge 0$
-- **블록 $(i,j)$:** $x\in[x_0,x_1]=[i\Delta,(i+1)\Delta],\quad y\in[y_0,y_1]=[j\Delta,(j+1)\Delta]$
-{% endcapture %}
-{% include bnl_algorithm.html content=algo0 %}
+> - **정사각형 한 변의 길이:** $L$
+> - **분할 개수:** $n$
+> - **블록 한 변의 길이:**
+>
+>   $$
+>   \Delta=\frac{L}{n}
+>   $$
+>
+> - **사분원:** $x^2+y^2\le L^2,\; x\ge 0,\; y\ge 0$
+> - **블록 $(i,j)$:** $x\in[x_0,x_1]=[i\Delta,(i+1)\Delta],\quad y\in[y_0,y_1]=[j\Delta,(j+1)\Delta]$
+{: .algorithm}
 
 ## 블록 면적의 정확한 적분식
 
-{% capture algo1 %}
-- **사분원의 높이:**
-
-  $$
-  y(x)=\sqrt{L^2-x^2}
-  $$
-
-- **임계 $x$:** 사분원 높이가 블록의 $y$ 경계와 같아지는 점
-
-  $$
-  t_0=\sqrt{L^2-y_0^2},\quad t_1=\sqrt{L^2-y_1^2}\quad(0\le y_0<y_1\le L)
-  $$
-
-- **구간 분해:**
-  - $x\le t_1$: 블록이 사분원으로 가득 참 → 높이 $=y_1-y_0$
-  - $t_1<x\le t_0$: 일부만 포함 → 높이 $=y(x)-y_0$
-  - $x>t_0$: 사분원 밖 → 높이 $=0$
-
-- **면적 공식:** (교집합 구간만 길이/적분, 없으면 0 처리)
-
-  $$
-  A_{i,j}=(y_1-y_0)\,\bigl[\min(x_1,t_1)-x_0\bigr]_+\;+\;\int_{\max(x_0,t_1)}^{\min(x_1,t_0)}\bigl(\sqrt{L^2-x^2}-y_0\bigr)\,dx
-  $$
-
-  여기서 $[u]_+=\max(u,0)$ 이다.
-
-- **부정적분:**  
-
-  $$
-  \int\sqrt{L^2-x^2}\,dx=\frac{x}{2}\sqrt{L^2-x^2}+\frac{L^2}{2}\arcsin\!\left(\frac{x}{L}\right)
-  $$
-  
-  따라서,
-
-  $$
-  \int_{a}^{b}\bigl(\sqrt{L^2-x^2}-y_0\bigr)\,dx=\Bigl[F(b)-F(a)\Bigr]-y_0(b-a)
-  $$
-
-  $$
-  F(x)=\frac{x}{2}\sqrt{L^2-x^2}+\frac{L^2}{2}\arcsin\!\left(\frac{x}{L}\right)
-  $$
-
-이 식을 그대로 코드로 옮기면 정확한 면적을 계산할 수 있다.
-{% endcapture %}
-{% include bnl_algorithm.html content=algo1 %}
+> - **사분원의 높이:**
+>
+>   $$
+>   y(x)=\sqrt{L^2-x^2}
+>   $$
+>
+> - **임계 $x$:** 사분원 높이가 블록의 $y$ 경계와 같아지는 점
+>
+>   $$
+>   t_0=\sqrt{L^2-y_0^2},\quad t_1=\sqrt{L^2-y_1^2}\quad(0\le y_0<y_1\le L)
+>   $$
+>
+> - **구간 분해:**
+>   - $x\le t_1$: 블록이 사분원으로 가득 참 → 높이 $=y_1-y_0$
+>   - $t_1<x\le t_0$: 일부만 포함 → 높이 $=y(x)-y_0$
+>   - $x>t_0$: 사분원 밖 → 높이 $=0$
+>
+> - **면적 공식:** (교집합 구간만 길이/적분, 없으면 0 처리)
+>
+>   $$
+>   A_{i,j}=(y_1-y_0)\,\bigl[\min(x_1,t_1)-x_0\bigr]_+\;+\;\int_{\max(x_0,t_1)}^{\min(x_1,t_0)}\bigl(\sqrt{L^2-x^2}-y_0\bigr)\,dx
+>   $$
+>
+>   여기서 $[u]_+=\max(u,0)$ 이다.
+>
+> - **부정적분:**  
+>
+>   $$
+>   \int\sqrt{L^2-x^2}\,dx=\frac{x}{2}\sqrt{L^2-x^2}+\frac{L^2}{2}\arcsin\!\left(\frac{x}{L}\right)
+>   $$
+>
+>   따라서,
+>
+>   $$
+>   \int_{a}^{b}\bigl(\sqrt{L^2-x^2}-y_0\bigr)\,dx=\Bigl[F(b)-F(a)\Bigr]-y_0(b-a)
+>   $$
+>
+>   $$
+>   F(x)=\frac{x}{2}\sqrt{L^2-x^2}+\frac{L^2}{2}\arcsin\!\left(\frac{x}{L}\right)
+>   $$
+>
+> 이 식을 그대로 코드로 옮기면 정확한 면적을 계산할 수 있다.
+{: .algorithm}
 
 ## 정규화(단위 면적의 최댓값을 1로)
 
-{% capture algo2 %}
-위의 식은 사반원의 반지름을 1로 변환하여 계산하는 개념이다.\
-이를 단위 면적의 최댓값을 1로 계산하도록 바꾸려면 $n^2$ 을 곱해주면 된다.
-
-  $$
-  A'_{i,j}=A_{i,j} \cdot n^2
-  $$
-{% endcapture %}
-{% include bnl_algorithm.html content=algo2 %}
+> 위의 식은 사반원의 반지름을 1로 변환하여 계산하는 개념이다.\
+> 이를 단위 면적의 최댓값을 1로 계산하도록 바꾸려면 $n^2$ 을 곱해주면 된다.
+>
+>   $$
+>   A'_{i,j}=A_{i,j} \cdot n^2
+>   $$
+{: .algorithm}
 
 ## C 코드(부정적분으로 정확히 계산)
 

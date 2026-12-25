@@ -24,9 +24,8 @@ new_ver_app_url: "/myprogram/QuadDroste_3.00/"
 
 다운은 아래 링크에서 받을 수 있다.
 
-{% include bnl_download-box.html
-   file="/attachment/2026/07-23/QuadDroste_1.05.rar"
-   password="teus.me" %}
+[](/attachment/2026/07-23/QuadDroste_1.05.rar)
+{: .download}
 
 ## 간단한 사용법
 

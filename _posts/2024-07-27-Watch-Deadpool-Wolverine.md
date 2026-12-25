@@ -23,6 +23,5 @@ categories:
 ![image](/images/2024/07-27a/20240724_102257648_iOSs64.webp)
 *먹고 싶었던 건 치미창가였으나...*
 
-{% include bnl_quote.html
-   align="center"
-   content="Let's Fucking Go!" %}
+> Let's Fucking Go!
+{: .quote .center}

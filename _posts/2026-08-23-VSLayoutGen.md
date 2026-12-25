@@ -80,9 +80,8 @@ UI에서 바로 다운로드를 실행할 수 있으며, 백그라운드 프로�
 
 다운은 아래 링크에서 받을 수 있다.
 
-{% include bnl_download-box.html
-   file="/attachment/2026/08-23/VSLayoutGen.rar"
-   password="teus.me" %}
+[](/attachment/2026/08-23/VSLayoutGen.rar)
+{: .download}
 
 덧. Gemini에게 아이콘 제작을 시켰더니 **불사파** 아이콘을 가져왔음…
 

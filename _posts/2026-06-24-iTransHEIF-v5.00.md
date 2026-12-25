@@ -34,10 +34,9 @@ tags: ["ffmpeg"]
 
 변환기는 아래 링크에서 다운받을 수 있으며, 별도의 설치 프로그램 따위는 없다.
 
-{% include bnl_download-box.html
-   file="/attachment/2026/06-24a/iTransHEIF_v5.04.rar"
-   description="64bit only"
-   password="teus.me" %}
+[](/attachment/2026/06-24a/iTransHEIF_v5.04.rar)
+*64bit only*
+{: .download}
 
 ## 히스토리
 

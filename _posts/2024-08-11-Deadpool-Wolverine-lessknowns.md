@@ -38,9 +38,8 @@ toc_sticky: true
 
 데드풀이 캐나다를 언급하는 TVA 요원에게 **감히 내 나라 이름을 입에 담지 말라**고 말한다.
 
-{% include bnl_quote.html
-   align="center"
-   content="Get my country's name out of your fucking mouth!" %}
+> Get my country's name out of your fucking mouth!
+{: .quote .center}
 
 이 대사는 **윌 ~~스매시~~스미스**가 **2002년 아카데미 시상식**에서 했던 미친 짓을 비꼬는 대사다.
 
@@ -64,13 +63,11 @@ toc_sticky: true
 
 ## 5명의 퍼니셔?
 
-{% include bnl_quote.html
-   align="center"
-   content="어느 퍼니셔? 5명인가 됐잖아?" %}
+> 어느 퍼니셔? 5명인가 됐잖아?
+{: .quote .center}
 
-{% include bnl_quote.html
-   align="center"
-   content="블레이드는 하나 뿐이었지" %}
+> 블레이드는 하나 뿐이었지
+{: .quote .center}
 
 블레이드의 저 대사는 물론 2025년에 개봉 예정인 **〈블레이드〉 리부트**를 두고 친 드립이다.  
 그런데, 그 앞의 데드풀의 대사도 역시 드립. 데드풀 영화 및 드라마 시리즈는 **4명**이 연기했었기 때문.
@@ -81,9 +78,8 @@ toc_sticky: true
 
 **제4의 벽**은 넘지만, **재생 능력은 갖추지 못했던** 나이스풀이 죽을 때 데드풀이 외친다.
 
-{% include bnl_quote.html
-   align="center"
-   content="He died a hero!!" %}
+> He died a hero!!
+{: .quote .center}
 
 ![image](/images/2024/08-11/nicepool-topaz-denoises64.webp)
 

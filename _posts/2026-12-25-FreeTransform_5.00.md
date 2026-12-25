@@ -68,9 +68,8 @@ Shift를 누르면 10px, Ctrl을 누르면 0.1px 단위로 움직이고, Tab을 
 
 다운은 아래 링크에서 받을 수 있다.
 
-{% include bnl_download-box.html
-   file="/attachment/2026/12-25/FreeTransform_5.01.rar"
-   password="teus.me" %}
+[](/attachment/2026/12-25/FreeTransform_5.01.rar)
+{: .download}
 
 ## 간단한 사용법
 

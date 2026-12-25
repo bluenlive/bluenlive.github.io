@@ -64,9 +64,8 @@ static constexpr int bisearch(const int ucs, const struct interval *table, int m
 이 수제 `bisearch()` 코드는 컴파일 타임 상수(`constexpr`)로 작동하며 오랫동안 훌륭하게 제 역할을 해주었다.\
 그러다 문득 코드 리뷰 과정에서 이런 생각이 들었다.
 
-{% include bnl_quote.html
-   align="center"
-   content="이미 C++ STL에 검증된 고성능 이진 탐색 함수가 있는데, 왜 굳이 이 코드를 내가 유지보수하고 있었지?" %}
+> 이미 C++ STL에 검증된 고성능 이진 탐색 함수가 있는데, 왜 굳이 이 코드를 내가 유지보수하고 있었지?
+{: .quote .center}
 
 그렇게 STL을 이용한 전면적인 리팩토링을 하기로 했다.
 

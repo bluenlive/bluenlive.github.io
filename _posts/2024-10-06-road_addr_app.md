@@ -32,9 +32,8 @@ categories:
 
 아래 링크에서 다운받을 수 있다.
 
-{% include bnl_download-box.html
-   file="/attachment/2024/10-06/RoadAddress.rar"
-   password="teus.me" %}
+[](/attachment/2024/10-06/RoadAddress.rar)
+{: .download}
 
 ## 히스토리
 

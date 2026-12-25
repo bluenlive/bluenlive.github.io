@@ -22,9 +22,8 @@ categories:
 
 그런데 꽂아놓은 **USB 케이블**을 보니 뭔가 느낌이 쎄했다.
 
-{% include bnl_quote.html
-   align="center"
-   content="케이블이 하나 더 있는 거 같은데?" %}
+> 케이블이 하나 더 있는 거 같은데?
+{: .quote .center}
 
 PC 조립 작업을 하면서 엉뚱하게 세컨 PC의 **USB 케이블을 아래와 같이** 꽂은 게 원인이었다.
 

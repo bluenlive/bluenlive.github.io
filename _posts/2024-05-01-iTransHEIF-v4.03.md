@@ -33,11 +33,9 @@ new_ver_app_url: "/idevice/iTransHEIF-v4.12/"
 
 ~~변환기는 아래 링크에서 다운받을 수 있으며, 별도의 설치 프로그램 따위는 없다.~~
 
-{% include bnl_download-box.html
-   file="/attachment/2024/05-01b/iTransHEIF_v4.04.rar"
-   description="64bit only"
-   password="teus.me"
-   disabled=true %}
+[](/attachment/2024/05-01b/iTransHEIF_v4.04.rar)
+*64bit only*
+{: .download .disabled}
 
 ## 히스토리
 

@@ -86,9 +86,8 @@ GPU로 옮긴 뒤에도 최적화를 두 번 더 했다.\
 
 다운은 아래 링크에서 받을 수 있다.
 
-{% include bnl_download-box.html
-   file="/attachment/2026/12-25a/QuadDroste_3.01.rar"
-   password="teus.me" %}
+[](/attachment/2026/12-25a/QuadDroste_3.01.rar)
+{: .download}
 
 ## 히스토리
 

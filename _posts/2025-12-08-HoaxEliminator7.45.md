@@ -40,9 +40,8 @@ PC에 설치된 프로그램들 중에 제거해야 될 프로그램들의 목�
 이 프로그램은 아래 링크에서 다운받을 수 있다.\
 x86, x64 및 ARM64 버전이 함께 들어있는데, x64 윈도우 환경이라면 x64 버전을 추천한다.
 
-{% include bnl_download-box.html
-   file="/attachment/2025/12-08a/HoaxEliminator7.53.zip"
-   password="teus.me" %}
+[](/attachment/2025/12-08a/HoaxEliminator7.53.zip)
+{: .download}
 
 ## 히스토리
 
