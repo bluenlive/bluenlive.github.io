@@ -11,7 +11,7 @@ SRT 자막 관리 도우미 SRTier를 5.31로 업데이트했다.
 
 자막 속성을 선택적으로 없애는 기능을 추가했고 반모음 오타 수정 기능을 추가했다.
 
-![image](/images/2026-01-10c/srtier_B_okl_s64_Q.webp)
+![image](/images/2026/01-10c/srtier_B_okl_s64_Q.webp)
 
 이 프로그램의 주요 기능은 아래와 같다.
 
@@ -74,7 +74,7 @@ SRT 자막 관리 도우미 SRTier를 5.31로 업데이트했다.
 이 프로그램은 아래 링크에서 다운받을 수 있다.
 
 {% include bnl_download-box.html
-   file="/attachment/2026-01-10c/SRTier_v5.31.rar"
+   file="/attachment/2026/01-10c/SRTier_v5.31.rar"
    description="64bit only"
    password="teus.me" %}
 

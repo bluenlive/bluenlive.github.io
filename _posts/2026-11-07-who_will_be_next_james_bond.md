@@ -6,7 +6,7 @@ categories:
   - JamesBond
 ---
 
-![image](/images/2026-11-07/AllJamesBonds_B_okl_s36.webp)
+![image](/images/2026/11-07/AllJamesBonds_B_okl_s36.webp)
 *도박판의 제왕(들)*
 
 ## 브로콜리 남매의 제작권 이양과 차기 제임스 본드 유력 후보 3인
@@ -58,7 +58,7 @@ EON에서 계속 제작을 했다면 브로스넌이나 무어 시절의 경쾌�
 
 ### 1. 칼럼 터너 (Callum Turner)
 
-![image](/images/2026-11-07/Callum_Turner_B_okl_s36.webp)
+![image](/images/2026/11-07/Callum_Turner_B_okl_s36.webp)
 
 - **기본 프로필:**\
 영국 런던 해머스미스 출신. 1990년생. 약 187cm, 78~80kg.
@@ -72,7 +72,7 @@ EON에서 계속 제작을 했다면 브로스넌이나 무어 시절의 경쾌�
 
 ### 2. 잭 로던 (Jack Lowden)
 
-![image](/images/2026-11-07/Jack_Lowden_B_okl_s36.webp)
+![image](/images/2026/11-07/Jack_Lowden_B_okl_s36.webp)
 *《덩케르크》의 스핏파이어 파일럿 콜린스 소위*
 
 - **기본 프로필:**\
@@ -86,7 +86,7 @@ EON에서 계속 제작을 했다면 브로스넌이나 무어 시절의 경쾌�
 
 ### 3. 조시 오코너 (Josh O'Connor)
 
-![image](/images/2026-11-07/Josh_O_Connor_B_okl_s36.webp)
+![image](/images/2026/11-07/Josh_O_Connor_B_okl_s36.webp)
 *《나이브스 아웃꞉ 웨이크 업 데드 맨》에서 제임스 본드와 연기 합을 맞춘 적 있음*
 
 - **기본 프로필:**\

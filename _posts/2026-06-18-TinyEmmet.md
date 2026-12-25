@@ -10,7 +10,7 @@ tags: []
 웹 프론트엔드 개발자들의 손가락을 보호해 주는 일등 공신은 역시 **에밋(Emmet)**이다.\
 올드 개발자들에게는 **젠 코딩(Zen Coding)**이라는 과거의 명칭이 더 친숙할 수도 있다.
 
-![image](/images/2026-06-18/zen_B_okl_s64_Q.webp)
+![image](/images/2026/06-18/zen_B_okl_s64_Q.webp)
 *젠 코딩!!!*
 
 CSS의 축약 명세(예: `div>ul>li*3`)만 입력하고 단축키를 누르면 거대한 HTML 블록을 뿜어내던 혁신적인 엔진이다.\
@@ -102,5 +102,5 @@ native C++ 환경에서 정규식을 고속으로 처리하기 까다롭던 시�
 
 당연히도 다음 단계는 Notepad4와 더불어 Notepad++에 적용하는 것.
 
-![image](/images/2026-06-18/tinyemmet_B_okl_s64_Q.webp)
+![image](/images/2026/06-18/tinyemmet_B_okl_s64_Q.webp)
 *TinyEmmet!!!*

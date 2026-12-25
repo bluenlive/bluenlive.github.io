@@ -25,7 +25,7 @@ PC 뱅킹을 하고 나면 컴퓨터가 미친 듯이 느려지기 때문이다.
 그래서 간단히 만들었다.\
 설치 프로그램 목록에서 이러한 **백해무익한 쓰레기들을 찾아서 한방에 제거**해주는 프로그램.
 
-![image](/images/2026-12-10/hoax_B_okl_s36_Q.webp)
+![image](/images/2026/12-10/hoax_B_okl_s36_Q.webp)
 
 이 프로그램을 실행하면 위와 같은 화면이 나온다.
 
@@ -40,7 +40,7 @@ PC에 설치된 프로그램들 중에 제거해야 될 프로그램들의 목�
 x86, x64 및 ARM64 버전이 함께 들어있는데, x64 윈도우 환경이라면 x64 버전을 추천한다.
 
 {% include bnl_download-box.html
-   file="/attachment/2026-12-10/HoaxEliminator7.63.zip"
+   file="/attachment/2026/12-10/HoaxEliminator7.63.zip"
    password="teus.me" %}
 
 ## 히스토리

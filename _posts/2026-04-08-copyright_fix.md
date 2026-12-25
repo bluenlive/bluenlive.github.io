@@ -33,7 +33,7 @@ tags: ["오픈소스","라이선스","C++","MFC","OxiPNG","ExoQuant","프로그�
 
 이제 프로그램 내에서 사용된 오픈소스의 권리 관계를 투명하게 확인할 수 있다.
 
-![image](/images/2026-04-08/about_B_okl_s64_Q.webp)
+![image](/images/2026/04-08/about_B_okl_s64_Q.webp)
 
 ## **3. 라이선스 전문 동봉**
 

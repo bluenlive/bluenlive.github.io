@@ -31,7 +31,7 @@ categories:
 
 그냥 이 정도로 테스트를 많이 했다는 점만 보고 넘어간다.
 
-![image](/images/2026-06-25/1.all_okl_s64_Q.webp)
+![image](/images/2026/06-25/1.all_okl_s64_Q.webp)
 *RD 커브 전체*
 
 ## 2. 첫 번째 필터링: 구형 하드웨어의 퇴장
@@ -40,7 +40,7 @@ categories:
 노이즈가 걷히기 시작한다.\
 현재 시장을 주도하는 주역들의 윤곽이 드러난다.
 
-![image](/images/2026-06-25/2.newest_okl_s64_Q.webp)
+![image](/images/2026/06-25/2.newest_okl_s64_Q.webp)
 *RD 커브 전체 중 구형 GPU 제외*
 
 ## 3. 압축 효율에 모든 것을 올인한 전용 칩의 세계
@@ -48,7 +48,7 @@ categories:
 일단 GPU를 숨기고 데이터센터 전용 ASIC과 FPGA 장비만 정렬한 결과다.\
 이를 먼저 보여주는 이유는 전용 ASIC 칩에서 이 그래프 전체의 승자가 있기 때문이다.
 
-![image](/images/2026-06-25/3.asic_fpga_okl_s64_Q.webp)
+![image](/images/2026/06-25/3.asic_fpga_okl_s64_Q.webp)
 *RD 커브에서 ASIC만 남김 (FPGA 포함)*
 
 **Tencent Canghai V1/V2**, **Kuaishou Streamlake-200**이 상단을 독점한다.\
@@ -70,7 +70,7 @@ categories:
 
 첫 번째는 가장 오래된 **H.264** 규격이다.
 
-![image](/images/2026-06-25/4.H.264_okl_s64_Q.webp)
+![image](/images/2026/06-25/4.H.264_okl_s64_Q.webp)
 *최신 GPU 3사의 H.264 vs Tencent ASIC / x265*
 
 최신 GPU라도 H.264 규격 자체의 한계가 명확하다.\
@@ -81,7 +81,7 @@ categories:
 
 현재 가장 널리 쓰이는 주류 코덱인 **HEVC** 환경에서의 비교다.
 
-![image](/images/2026-06-25/5.HEVC_okl_s64_Q.webp)
+![image](/images/2026/06-25/5.HEVC_okl_s64_Q.webp)
 *최신 GPU 3사의 HEVC vs Tencent ASIC / x265*
 
 H.264 시절보다 GPU 곡선이 눈에 띄게 위로 올라왔다.\
@@ -93,7 +93,7 @@ x265 S/W보다 나은 결과를 보이는 것을 보면 상용 GPU 미디어 엔
 라이선스 프리와 고효율을 무기로 빠르게 영역을 넓히고 있는 차세대 코덱 **AV1**이다.\
 하지만 하드웨어 인코더 시장 전체를 보면 기대만큼의 일제히 일어난 도약은 없다.
 
-![image](/images/2026-06-25/6.AV1_okl_s64_Q.webp)
+![image](/images/2026/06-25/6.AV1_okl_s64_Q.webp)
 *최신 GPU 3사의 AV1 vs Tencent ASIC / x265*
 
 지표를 뜯어보면 냉정한 현실이 보인다.\
@@ -110,7 +110,7 @@ NVIDIA의 최신 세대(Blackwell 아키텍처) AV1 인코더는 전 세대 대�
 
 최신 GPU 3사의 HEVC와 AV1을 동시에 켜고, Canghai ASIC과 대조하면 가장 흥미로운 본질이 드러난다.
 
-![image](/images/2026-06-25/7.HEVC_AV1_okl_s64_Q.webp)
+![image](/images/2026/06-25/7.HEVC_AV1_okl_s64_Q.webp)
 *최신 GPU 3사의 HEVC 및 AV1 vs Tencent ASIC / x265*
 
 상용 GPU의 AV1 인코더들은 x265 기준점을 넘어서며 훌륭하게 제 몫을 해주고 있긴 하다.\
@@ -128,7 +128,7 @@ NVIDIA의 최신 세대(Blackwell 아키텍처) AV1 인코더는 전 세대 대�
 
 여기서 인코딩 속도와 화질의 밸런스를 보는 Speed/Quality 그래프로 시선을 돌려본다.
 
-![image](/images/2026-06-25/8.speed_quality_okl_s64_Q.webp)
+![image](/images/2026/06-25/8.speed_quality_okl_s64_Q.webp)
 *Speed/Quality 환경에서의 최신 GPU 3사 코덱별 비교 vs Tencent / x265*
 
 전용 ASIC 장비들이 압축률을 짜내기 위해 시간을 소모할 때, 상용 GPU들은 압도적인 처리량을 선보인다.

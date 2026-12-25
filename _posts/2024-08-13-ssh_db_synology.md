@@ -111,16 +111,16 @@ SSH를 사용하기 위해서 SSH 전용 계정을 하나 따로 만드는 것�
 
 우선, 제어판에서 **사용자를 추가**한다.
 
-![image](/images/2024-08-13/ssh1_Q.webp)
+![image](/images/2024/08-13/ssh1_Q.webp)
 *강력한 id의 압박*
 
 앞에서도 말했듯이 관리자 권한은 필수다.
 
-![image](/images/2024-08-13/ssh2_Q.webp)
+![image](/images/2024/08-13/ssh2_Q.webp)
 
 그리고, 응용 프로그램 권한 할당에서 모든 권한을 없앤다.
 
-![image](/images/2024-08-13/ssh3_Q.webp)
+![image](/images/2024/08-13/ssh3_Q.webp)
 *DSM 권한을 없애서 웹을 통한 다른 접속을 원천차단*
 
 ## sshd_config 수정
@@ -145,7 +145,7 @@ SSH 터널링을 사용하게 되면 데이터베이스를 원격에서 접속�
 
 굳이 원격 접속을 허용할 필요가 없다.
 
-![image](/images/2024-08-13/localhost_Q.webp)
+![image](/images/2024/08-13/localhost_Q.webp)
 
 ---
 

@@ -10,7 +10,7 @@ new_ver_app_url: "/myprogram/HWPX_compressor_v5.00/"
 잊혀질만 하면 업데이트하던 한/글 파일 압축기를 이번에도 정말 오랜만에 업데이트했다.\
 우리나라 특성상 이 프로그램을 완전히 벗어나는 건 쉽지 않다.
 
-![image](/images/2026-02-13c/HIS_B_okl_s64_Q.webp)
+![image](/images/2026/02-13c/HIS_B_okl_s64_Q.webp)
 *드디어 TIFF를 지원!*
 
 읽고 압축할 수 있는 파일 포맷에 TIFF를 추가했다.\
@@ -31,7 +31,7 @@ PNGquant를 선택하는 자동 옵션도 있음
 ~~이 프로그램은 아래 링크에서 다운받을 수 있으며, **AVX2**가 지원되는 CPU[^2]에서만 동작한다.~~
 
 {% include bnl_download-box.html
-   file="/attachment/2026-02-13c/HWPX_Image_Shrinker_v4.81.rar"
+   file="/attachment/2026/02-13c/HWPX_Image_Shrinker_v4.81.rar"
    description="64bit only"
    password="teus.me"
    disabled=true %}

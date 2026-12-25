@@ -32,7 +32,7 @@ PC 뱅킹을 하고 나면 컴퓨터가 미친 듯이 느려지기 때문이다.
 
 그리고, 7.17부터 띄웠던 [토스 아이디](https://toss.me/bluenlive)는 서비스 종료로 [Buy Me A Coffee](https://buymeacoffee.com/bluenlive)로 변경되었다.
 
-![image](/images/2025-04-06/hoax_Bs64_Q.webp)
+![image](/images/2025/04-06/hoax_Bs64_Q.webp)
 *창의 디자인은 지속적으로 바뀔 예정*
 
 이 프로그램을 실행하면 위와 같은 화면이 나온다.
@@ -48,8 +48,9 @@ PC에 설치된 프로그램들 중에 제거해야 될 프로그램들의 목�
 x86과 x64 버전이 함께 들어있는데, 64비트 환경이라면 x64 버전을 추천한다.
 
 {% include bnl_download-box.html
-   file="/attachment/2025-04-06/HoaxEliminator7.42.zip"
-   password="teus.me" %}
+   file="/attachment/2025/04-06/HoaxEliminator7.42.zip"
+   password="teus.me"
+   disabled=true %}
 
 ## 히스토리
 

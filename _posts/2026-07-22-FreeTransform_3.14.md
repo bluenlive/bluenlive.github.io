@@ -27,7 +27,7 @@ new_ver_app_url: "/myprogram/FreeTransform_5.00/"
 다운은 아래 링크에서 받을 수 있다.
 
 {% include bnl_download-box.html
-   file="/attachment/2026-07-22/FreeTransform_3.14.rar"
+   file="/attachment/2026/07-22/FreeTransform_3.14.rar"
    password="teus.me" %}
 
 ## 간단한 사용법
@@ -38,12 +38,12 @@ new_ver_app_url: "/myprogram/FreeTransform_5.00/"
 
 아래와 같은 이미지가 있을 때…
 
-![image](/images/2026-07-22/source_okl_s64.webp)
+![image](/images/2026/07-22/source_okl_s64.webp)
 *〈007 살인면허〉 스팅어 미사일 장면 스토리보드*
 
 필터에서 **펴고 싶은 네 지점을 선택**한다.
 
-![image](/images/2026-07-22/step1_okl_s64.webp)
+![image](/images/2026/07-22/step1_okl_s64.webp)
 
 `quick and dirty` 모드를 선택하면 화질은 거칠지만 굉장히 빠르게 **원복된 preview**를 보여준다.\
 **적절하게 선을 그어주는 것**은 덤이다.
@@ -55,16 +55,16 @@ new_ver_app_url: "/myprogram/FreeTransform_5.00/"
 - 3:2, 16:9, A4 등 자주 쓰이는 규격 비율 프리셋을 직접 선택할 수 있음
 - Auto 모드에서는 자동 계산 결과에 **수동으로 가중치를 부여**하는 기능도 지원함
 
-![image](/images/2026-07-22/step2_okl_s64.webp)
+![image](/images/2026/07-22/step2_okl_s64.webp)
 
 원하는 결과가 나왔으면 `High Quality` 모드를 선택한다.\
 기존 버전에 구현했던 `Spline64`에 **고화질 FSAA** 기능을 추가했다.
 
-![image](/images/2026-07-22/step3_okl_s64.webp)
+![image](/images/2026/07-22/step3_okl_s64.webp)
 
 이렇게 복원된 원본은 아래와 같다.
 
-![image](/images/2026-07-22/final_okl_s64.webp)
+![image](/images/2026/07-22/final_okl_s64.webp)
 
 ## 히스토리
 

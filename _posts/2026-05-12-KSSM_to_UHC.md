@@ -18,16 +18,16 @@ categories:
 이 CD 자료들에는 옛날 자료답게 상용 조합형으로 인코딩된 파일들이 많이 들어있다.\
 그리고 이 파일들을 Notepad4로 열어보면 아래와 같이 깨져서 나온다.
 
-![image](/images/2026-05-12/KSSM_okl_s64_Q.webp)
+![image](/images/2026/05-12/KSSM_okl_s64_Q.webp)
 
 물론, 우리의 Notepad4에는 이 경우를 위한 기능이 이미 마련되어 있다.\
 **인코딩 새로 읽기**에서 **조합**을 선택하면 간단히 해결된다.
 
-![image](/images/2026-05-12/NP4_encoding_okl_s64_Q.webp)
+![image](/images/2026/05-12/NP4_encoding_okl_s64_Q.webp)
 
 아래와 같이 정상적으로 읽히는 모습을 쉽게 볼 수 있다.
 
-![image](/images/2026-05-12/UHC_okl_s64_Q.webp)
+![image](/images/2026/05-12/UHC_okl_s64_Q.webp)
 
 ## 하지만, Notepad++에서는 어떨까?
 

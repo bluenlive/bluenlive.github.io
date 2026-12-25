@@ -62,7 +62,7 @@ vs_setup.exe --noweb
 
 이 과정을 자동화하기 위해 가벼운 MFC 기반의 도구 **“Visual Studio Layout Generator”**를 제작했다.
 
-![image](/images/2026-08-23/VSLayoutGen_B_Q.webp)
+![image](/images/2026/08-23/VSLayoutGen_B_Q.webp)
 
 * **직관적인 UI 설정:**\
 VS 버전, 에디션, 언어, 기본 저장 경로를 콤보박스와 에디트 컨트롤로 손쉽게 지정
@@ -81,10 +81,10 @@ UI에서 바로 다운로드를 실행할 수 있으며, 백그라운드 프로�
 다운은 아래 링크에서 받을 수 있다.
 
 {% include bnl_download-box.html
-   file="/attachment/2026-08-23/VSLayoutGen.rar"
+   file="/attachment/2026/08-23/VSLayoutGen.rar"
    password="teus.me" %}
 
 덧. Gemini에게 아이콘 제작을 시켰더니 **불사파** 아이콘을 가져왔음…
 
-![image](/images/2026-08-23/download_icon_B_okl_s36_Q.webp)
+![image](/images/2026/08-23/download_icon_B_okl_s36_Q.webp)
 *〈넘버쓰리〉의 불사파를 아신다면 당신은…*

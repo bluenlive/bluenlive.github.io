@@ -9,7 +9,7 @@ categories:
 잊혀질만 하면 업데이트하던 한/글 파일 압축기를 이번에도 정말 오랜만에 업데이트했다.\
 우리나라 특성상 이 프로그램을 완전히 벗어나는 건 쉽지 않다.
 
-![image](/images/2026-04-07b/HWPX_okl_s64_Q.webp)
+![image](/images/2026/04-07b/HWPX_okl_s64_Q.webp)
 
 내부적으로 너무 느려 실용성이 없는 [zopflipng](https://github.com/google/zopfli)를 [OxiPNG](https://github.com/oxipng/oxipng)로 교체했다.\
 또한, 라이선스 이슈가 우려되는 [libimagequant](https://github.com/ImageOptim/libimagequant)를 [ExoQuant](https://github.com/exoticorn/exoquant-rs)로 교체했다.
@@ -20,7 +20,7 @@ categories:
 이 프로그램은 아래 링크에서 다운받을 수 있으며, **AVX2**가 지원되는 CPU[^2]에서만 동작한다.
 
 {% include bnl_download-box.html
-   file="/attachment/2026-04-07b/HWPX_Image_Shrinker_v5.00.rar"
+   file="/attachment/2026/04-07b/HWPX_Image_Shrinker_v5.00.rar"
    description="64bit only"
    password="teus.me" %}
 

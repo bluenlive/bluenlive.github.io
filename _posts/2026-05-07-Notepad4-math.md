@@ -137,7 +137,7 @@ void EditCalculateExpr(int menu) {
 
 이제 **이 기능을 제거**하고 순정품의 수식 계산 기능만 적용할 예정.
 
-![image](/images/2026-05-07/notepad4_B_Q.webp)
+![image](/images/2026/05-07/notepad4_B_Q.webp)
 *식 계산 메뉴는 도구-선택영역에 대하여 에 위치함*
 
 이에 따라 `Excel`의 일부 식에 대한 구현도 제거되고, `cbrt()`[^2] 함수도 제거.

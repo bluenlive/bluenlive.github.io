@@ -30,7 +30,7 @@ PC 뱅킹을 하고 나면 컴퓨터가 미친 듯이 느려지기 때문이다.
 
 그리고, 7.17에서는 후원 계좌를 띄우지 않고 [토스 아이디를 통해 후원](https://toss.me/bluenlive)받도록 수정했다.
 
-![image](/images/2024-05-01/hoax.webp)
+![image](/images/2024/05-01/hoax.webp)
 
 이 프로그램을 실행하면 위와 같은 화면이 나온다.
 
@@ -45,8 +45,9 @@ PC에 설치된 프로그램들 중에 제거해야 될 프로그램들의 목�
 x86과 x64 버전이 함께 들어있는데, 64비트 환경이라면 x64 버전을 추천한다.
 
 {% include bnl_download-box.html
-   file="/attachment/2024-01-02/HoaxEliminator7.32.zip"
-   password="teus.me" %}
+   file="/attachment/2024/01-02/HoaxEliminator7.32.zip"
+   password="teus.me"
+   disabled=true %}
 
 ## 히스토리
 

@@ -11,7 +11,7 @@ categories:
 
 최근 좀 바빠서 블로그에 큰 신경을 못 썼는데, 정신을 차려보니 블로그 댓글들이 보이지 않았다.
 
-![image](/images/2026-10-17/github1_okl_s36_Q.webp)
+![image](/images/2026/10-17/github1_okl_s36_Q.webp)
 *내 댓글 다 어디 감?*
 
 블로그 및 댓글 설정을 전면 확인했으나, 설정은 정상이었고 많은 댓글이 **잠금 상태**로 빠진 것을 확인했다.\
@@ -128,13 +128,13 @@ jobs:
 
 이렇게 만들어진 워크플로우를 일단 실행.
 
-![image](/images/2026-10-17/github2_okl_s36_Q.webp)
+![image](/images/2026/10-17/github2_okl_s36_Q.webp)
 *어때요... 가슴이 두근거리지 않나요?*
 
 그리고는 짜잔!\
 댓글들이 복원되었다!!!
 
-![image](/images/2026-10-17/github3_okl_s36_Q.webp)
+![image](/images/2026/10-17/github3_okl_s36_Q.webp)
 
 그런데, 복원된 목록을 다시 읽어보니 문제가 좀 있었다.\
 댓글이 잠기면 **해당 댓글 목록은 비활성화** 되는데, 그 때 다시 댓글을 달면 **새로운 댓글이 생성**된다.
@@ -143,8 +143,8 @@ jobs:
 그리고, 이런 경우에는 **깃허브엔 이 세트들을 병합하는 기능 따윈 없다**.\
 하나만 선택하고 나머지는 **버려야 한다**. ㅠㅠ
 
-![image](/images/2026-10-17/github4_okl_s36_Q.webp)
+![image](/images/2026/10-17/github4_okl_s36_Q.webp)
 
 이런 작업을 마친 결과 정상적으로 댓글이 돌아왔다.
 
-![image](/images/2026-10-17/github5_okl_s36_Q.webp)
+![image](/images/2026/10-17/github5_okl_s36_Q.webp)
