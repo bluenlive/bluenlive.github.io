@@ -1,0 +1,164 @@
+// 슬라이드 쇼 (_plugins/slides.rb가 만드는 구조)
+// .slides-box > section.splide > .splide__track … li > .slides-frame > img
+//                                                 └ em.slides-caption
+//               ├ .splide__arrows, .slides-nav (점 + 번호)
+//             > em.slides-title
+$slides-max-height: 500px;
+$slides-text: #6b6b6b;
+
+// 목록 안에서 슬라이드 앞의 문장이 다른 항목보다 작아지지 않게 함
+.page__content li > p:has(+ .slides-box) {
+  font-size: inherit;
+}
+
+.page__content .slides-box {
+  margin: 0 0 1.3em;
+
+  // 선택 표시: 키보드로 조작할 때만 보임 (마우스로 누르기만 했을 때는 안 보임)
+  .splide:focus {
+    outline: none;
+  }
+
+  .splide:focus-visible {
+    outline: 2px solid #4a90d9;
+    outline-offset: 3px;
+  }
+
+  .splide__list {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .splide__slide {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: inherit !important;
+    list-style: none;
+  }
+
+  // 모든 그림이 같은 크기의 틀을 쓰고, 남는 자리는 옅은 회색으로 채움
+  .slides-frame {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    max-height: $slides-max-height;
+    aspect-ratio: var(--slides-ratio, 1.5);
+    background: #f3f4f6;
+
+    img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      margin: 0;
+      object-fit: scale-down;
+    }
+  }
+
+  .slides-caption,
+  .slides-title {
+    display: block;
+    font-size: .8rem;
+    font-style: normal;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  .slides-caption {
+    padding: 5px 4px 0;
+    color: grey;
+  }
+
+  .slides-title {
+    margin-top: 2px;
+    color: grey;
+  }
+
+  // 화살표: 캡션을 뺀 그림 영역의 가운데에 놓음
+  .splide__arrows {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    width: 100%;
+    max-height: $slides-max-height;
+    aspect-ratio: var(--slides-ratio, 1.5);
+    pointer-events: none;
+  }
+
+  .splide__arrow {
+    width: 32px;
+    height: 32px;
+    background: rgba(255, 255, 255, .85);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .3);
+    opacity: .45;
+    pointer-events: auto;
+    transition: opacity .2s;
+
+    svg {
+      width: 14px;
+      height: 14px;
+      fill: #333;
+    }
+
+    &:focus-visible {
+      opacity: 1;
+    }
+  }
+
+  .splide__arrow--prev { left: 10px; }
+  .splide__arrow--next { right: 10px; }
+
+  .splide:hover .splide__arrow {
+    opacity: 1;
+  }
+
+  // 점과 번호
+  .slides-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 6px;
+  }
+
+  .splide__pagination {
+    position: static;
+    margin: 0 !important;
+    padding: 0 !important;
+
+    li {
+      margin: 0 !important;
+      font-size: inherit !important;
+      line-height: 1;
+    }
+  }
+
+  .splide__pagination__page {
+    width: 8px;
+    height: 8px;
+    margin: 4px;
+    background: #c9ccd1;
+    opacity: 1;
+
+    &.is-active {
+      background: #555;
+      transform: none;
+    }
+  }
+
+  .slides-count {
+    color: $slides-text;
+    font-size: .7rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+
+  // 손가락으로 넘길 수 있는 기기에서는 화살표를 숨김
+  @media (hover: none) and (pointer: coarse) {
+    .splide__arrows {
+      display: none;
+    }
+  }
+}

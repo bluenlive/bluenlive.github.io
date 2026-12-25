@@ -30,25 +30,70 @@
 
 <script src="{{ '/assets/js/splide.min.js' | relative_url }}"></script>
 <script>
+  // 슬라이드 쇼 (_plugins/slides.rb)
   document.addEventListener('DOMContentLoaded', function () {
-    var elms = document.getElementsByClassName('splide');
-    
-    for (var i = 0; i < elms.length; i++) {
-      var config = elms[i].dataset;
-      var intervalVal = parseInt(config.sInterval);
-
-      new Splide(elms[i], {
-        type        : config.sType,
-        speed       : parseInt(config.sSpeed),
-        // interval이 0보다 크면 autoplay 활성화
-        autoplay    : intervalVal > 0,
-        interval    : intervalVal,
+    document.querySelectorAll('.slides-box .splide').forEach(function (root) {
+      var interval = parseInt(root.dataset.sInterval, 10) || 0;
+      var type = root.dataset.sType;
+      var splide = new Splide(root, {
+        type: type,
+        speed: parseInt(root.dataset.sSpeed, 10) || 400,
+        autoplay: interval > 0,
+        interval: interval || 5000,
+        rewind: type !== 'loop',
         pauseOnHover: true,
-        drag        : true,
-        snap        : true,
-        rewind      : true,
-      }).mount();
-    }
+        keyboard: 'focused',
+        i18n: {
+          prev: '이전 그림',
+          next: '다음 그림',
+          first: '첫 그림으로',
+          last: '마지막 그림으로',
+          slideX: '%s번째 그림으로',
+          pageX: '%s번째 그림으로',
+          carousel: '슬라이드 쇼',
+          slide: '그림',
+          select: '보여줄 그림 고르기',
+          slideLabel: '%s / %s'
+        }
+      });
+
+      // 점과 번호를 그림 아래에 함께 놓음
+      var nav = document.createElement('div');
+      nav.className = 'slides-nav';
+      var count = document.createElement('span');
+      count.className = 'slides-count';
+      count.setAttribute('aria-hidden', 'true');
+      splide.on('pagination:mounted', function (data) {
+        nav.append(data.list, count);
+        root.append(nav);
+      });
+      splide.on('mounted move', function () {
+        count.textContent = (splide.index + 1) + ' / ' + splide.length;
+      });
+      splide.mount();
+
+      // 슬라이드를 누르거나 Tab 키로 선택하면 좌우 커서키로 넘길 수 있게 함
+      root.tabIndex = 0;
+      root.addEventListener('click', function (e) {
+        if (!e.target.closest('a, button')) root.focus({ preventScroll: true });
+      });
+
+      // 화면에 가까워지면 나머지 그림도 미리 불러와서, 넘길 때 빈 칸이 보이지 않게 함
+      var load = function () {
+        root.querySelectorAll('img[loading="lazy"]').forEach(function (img) { img.loading = 'eager'; });
+      };
+      if ('IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          if (entries.some(function (e) { return e.isIntersecting; })) {
+            observer.disconnect();
+            load();
+          }
+        }, { rootMargin: '600px 0px' });
+        observer.observe(root);
+      } else {
+        load();
+      }
+    });
   });
 </script>
 
