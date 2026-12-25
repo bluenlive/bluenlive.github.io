@@ -1,6 +1,6 @@
 ---
 layout: single
-title: "둠스데이꞉ 지루하고 게으르고 난잡한 무언가 (스포일러 주의)"
+title: "〈둠스데이〉꞉ 지루하고 게으르고 난잡한 무언가 (스포일러 주의)"
 date: 2026-12-18 23:32:00 +0900
 categories:
   - MarvelHero
