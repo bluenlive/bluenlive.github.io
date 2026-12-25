@@ -10,7 +10,7 @@ new_ver_app_url: "/myprogram/HWPX_compressor_v5.00/"
 잊혀질만 하면 업데이트하던 한/글 파일 압축기를 이번에도 정말 오랜만에 업데이트했다.\
 우리나라 특성상 이 프로그램을 완전히 벗어나는 건 쉽지 않다.
 
-![image](/images/2026/02-13c/HIS_B_okl_s64_Q.webp)
+![](/images/2026/02-13c/HIS_B_okl_s64_Q.webp)
 *드디어 TIFF를 지원!*
 
 읽고 압축할 수 있는 파일 포맷에 TIFF를 추가했다.\

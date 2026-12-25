@@ -9,7 +9,7 @@ tags: ["ffmpeg", "VideoLAN", "AV1", "AV2"]
 
 ## AV2 코덱 정식 릴리즈
 
-![image](/images/2026/06-09/av2logo_B_okl_s64.webp)
+![](/images/2026/06-09/av2logo_B_okl_s64.webp)
 
 [FlatpanelsHD](https://www.flatpanelshd.com/news.php?subaction=showfull&id=1780642255)에서 AV2 스펙을 공개했다는 소식을 알렸다.\
 기사에는 [AOMedia](https://aomedia.org/)가 오랜 개발 기간과 지연 끝에 공식적으로 **AV2 v1.0.0 스펙**을 확정하고 출시했다는 내용이 담겨 있다.
@@ -20,7 +20,7 @@ tags: ["ffmpeg", "VideoLAN", "AV1", "AV2"]
 하지만, 개판이 되어버린 특허 문제로 인해 **웹 스트리밍 및 오픈 생태계 시장에선 사멸**[^1]되었다.\
 그리고, 덕분에 소비자 시장에서 빼앗긴 점유율을 보고 반성을 했느냐…
 
-![image](/images/2026/06-09/Gemini_Generated_SameMistake_B_okl_s64.webp)
+![](/images/2026/06-09/Gemini_Generated_SameMistake_B_okl_s64.webp)
 
 MPEG LA에서 튀어나온 Access Advance, Velos Media, Avanci Video에서 각자의 로열티를 여전히 요구하고 있다.\
 VVC가 엉망이 되니까 **원플러스원** 꼼수를 부린대나 어쩐대나…

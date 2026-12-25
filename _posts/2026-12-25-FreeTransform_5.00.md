@@ -12,7 +12,7 @@ categories:
 이후 조금씩 고쳐 오다가 지난 7월에 3.14를 공개했다.\
 이번에 공개하는 5.00에서는 렌더링은 GPU로 옮기고, 네 꼭짓점을 지정하는 UI를 새로 만들었다.
 
-![image](/images/2026/12-25/freetransform5_B_okl_s36_Q.webp)
+![](/images/2026/12-25/freetransform5_B_okl_s36_Q.webp)
 
 ## Claude Code와 함께 작업
 
@@ -38,7 +38,7 @@ Adaptive / Anisotropic / Linear 중에서 선택 가능, 기본값은 Adaptive.\
 Adaptive는 배율에 따라 확대는 spline36, 축소는 Anisotropic로 처리하며, 그 사이는 서서히 섞음.\
 3.x의 spline36, 2x RGSS, 4x SSAA 슈퍼샘플링을 이렇게 재편함.
 
-![image](/images/2026/12-25/freetransform5a_B_okl_s36.webp)
+![](/images/2026/12-25/freetransform5a_B_okl_s36.webp)
 
 ## 전용 설정창
 

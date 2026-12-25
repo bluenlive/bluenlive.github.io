@@ -26,7 +26,7 @@ categories:
 에디터에서 에밋(Zen Code) 축약식을 타이핑한 뒤, 단축키 `Ctrl + Alt + Shift + Z`를 누르면 끝이다.\
 또는, 그냥 단축키를 눌러 다이얼로그를 띄워 축약식을 타이핑해도 된다.
 
-![image](/images/2026/06-22/notepad4-emmet-menu_B_okl_s64_Q.webp)
+![](/images/2026/06-22/notepad4-emmet-menu_B_okl_s64_Q.webp)
 
 ### 1. 기본 전개 흐름
 

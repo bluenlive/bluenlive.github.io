@@ -59,10 +59,7 @@ module Slides
   end
 
   def self.slide(image, caption)
-    if caption
-      text = CGI.escapeHTML(CGI.unescapeHTML(caption.gsub(%r{<sup\b.*?</sup>}m, '').gsub(/<[^>]+>/, '')).strip)
-      image = image.sub(/\balt="(?:image)?"/i) { %(alt="#{text}") }
-    end
+    image = ImageAlt.fill(image, caption) if caption
     html = +%(<li class="splide__slide"><div class="slides-frame">#{image}</div>)
     html << %(<em class="slides-caption">#{caption.strip}</em>) if caption
     html << '</li>'

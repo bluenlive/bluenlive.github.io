@@ -14,7 +14,7 @@ categories:
 
 제작사의 **자작곡**이지만 왠지 《The Entertainer》를 연상시키는 음악을 듣다 보니 그 때의 기억들이 하나씩 떠올랐다.
 
-![image](/images/2026/04-23/advanchuta_B_okl_s64_Q.webp)
+![](/images/2026/04-23/advanchuta_B_okl_s64_Q.webp)
 
 ### **1. 게임을 ‘소유’하는 가장 고된 방법, 타이핑**
 

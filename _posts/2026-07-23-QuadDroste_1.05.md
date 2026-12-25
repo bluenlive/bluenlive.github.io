@@ -34,7 +34,7 @@ new_ver_app_url: "/myprogram/QuadDroste_3.00/"
 `Quadrilateral`, `Circular`라는 두 개의 탭이 있다.\
 간단하게 말해 각각 **사각**, **원형** 모드.
 
-![image](/images/2026/07-23/quaddroste_B_okl_l3_Q.webp)
+![](/images/2026/07-23/quaddroste_B_okl_l3_Q.webp)
 
 **사각 모드**에서는 **회전을 시킬 영역의 네 꼭짓점을 선택**하고, **원형 모드**에서는 **영역의 중심과 반경을 선택**한다.\
 그 외에 UI를 보면서 선택할 내용들을 선택하고 `Render Mode`를 변경하면 Droste 효과를 볼 수 있다.

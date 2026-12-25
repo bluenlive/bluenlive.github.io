@@ -20,14 +20,14 @@ WebP는 물론 [구글에서 공개한 라이브러리](https://github.com/webmp
 WIC-HEIF에 비해 **PSNR-HVS-M**이 심각하게 낮다.\
 참고로, 모든 그래프의 **가로축은 원본(jpeg) 대비 압축률**이다.
 
-![image](/images/2026/03-20/compare1_okl_s64_Q.webp)
+![](/images/2026/03-20/compare1_okl_s64_Q.webp)
 *뭘 해도 20dB 부근에서 헤매는 x265 진영, 이 값은 33dB를 하한선으로 보는 게 일반적임*
 
 **SSIM** 역시도 마찬가지로 심각하게 낮다.\
 이 정도면 **오픈 소스를 활용한 HEIF 압축은 포기**하는 것이 좋다.\
 더군다나 x265 쪽은 **라이선스 문제**까지 엮여있어 프로그램을 배포하는 것도 주의가 필요하다.
 
-![image](/images/2026/03-20/compare2_okl_s64_Q.webp)
+![](/images/2026/03-20/compare2_okl_s64_Q.webp)
 *x265 진영은 유사도 역시 0.84 정도에서 헤매고 있음*
 
 ---
@@ -38,12 +38,12 @@ WIC-HEIF에 비해 **PSNR-HVS-M**이 심각하게 낮다.\
 내 예상은 HEIF 쪽이 품질이 더 높게 나오는 것이었는데, WebP가 더 높게 나왔다.\
 물론 33dB를 다 넘는 값들이라 눈에 띄는 정도는 아니다.
 
-![image](/images/2026/03-20/compare3_okl_s64_Q.webp)
+![](/images/2026/03-20/compare3_okl_s64_Q.webp)
 *이게 높다는 것은 고주파 영역 디테일에 WebP가 더 강하다는 뜻*
 
 **SSIM**은 용량 대비 차이가 거의 없다.
 
-![image](/images/2026/03-20/compare4_okl_s64_Q.webp)
+![](/images/2026/03-20/compare4_okl_s64_Q.webp)
 
 결론적으로 WebP와 HEIF(WIC)는 **구조적인 면**에서 용량 대비 차이는 **거의 없고**, **세부 디테일**은 **WebP가 좀 높다**.\
 그리고, **WebP**로 압축할 때 품질(fidelity)는 **88이** 용량이 작으면서도 품질이 훌륭한 **sweet spot**이라는 결론.

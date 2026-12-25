@@ -8,13 +8,13 @@ categories:
 
 ## 1. Notepad4의 기본 입장은 단일 툴바 이미지 세트 유지
 
-![image](/images/2026/11-22/notepad4_a_okl_s36_Q.webp)
+![](/images/2026/11-22/notepad4_a_okl_s36_Q.webp)
 *목표는 이 툴바 이미지 한 세트만 사용하는 것*
 
 최근 Notepad4 메인 브랜치에 다크 모드가 정식으로 반영되었다.\
 그러면서 어두운 배경에 기존 툴바 아이콘이 파묻히는(?) 문제가 수면 위로 올라왔다.
 
-![image](/images/2026/11-22/notepad4_a0_okl_s36_Q.webp)
+![](/images/2026/11-22/notepad4_a0_okl_s36_Q.webp)
 *아이콘이 어두운 배경에 파묻힌 결과*
 
 라이트/다크용 이미지를 따로 두거나 SVG로 교체하자는 의견도 나왔다.\
@@ -60,7 +60,7 @@ void BitmapInvertColor(HBITMAP hbmp) noexcept {
 * 구현은 가장 간단하다.
 * 하지만 보색 반전이 일어나 유채색 아이콘의 색상이 엉뚱하게 뒤집힌다. 결과물이 다소 거칠다.
 
-![image](/images/2026/11-22/notepad4_b_okl_s36_Q.webp)
+![](/images/2026/11-22/notepad4_b_okl_s36_Q.webp)
 *비트맵 반전의 결과꞉ 너무 공격적인 색상 반전*
 
 2. **A안 (명도 반전 + 색상 유지)**
@@ -79,7 +79,7 @@ g = clamp(g + delta, 0, 255);
 b = clamp(b + delta, 0, 255);
 ```
 
-![image](/images/2026/11-22/notepad4_c_okl_s36_Q.webp)
+![](/images/2026/11-22/notepad4_c_okl_s36_Q.webp)
 *외곽선은 살아남았지만, 아이콘의 색이 어색해짐*
 
 3. **B안 (어두운 픽셀만 선택 반전)**
@@ -98,7 +98,7 @@ if (luma < 128) {
 }
 ```
 
-![image](/images/2026/11-22/notepad4_d_okl_s36_Q.webp)
+![](/images/2026/11-22/notepad4_d_okl_s36_Q.webp)
 *너무 공격적인 결과*
 
 ---
@@ -126,11 +126,11 @@ if (effectiveChroma < 255) {
 }
 ```
 
-![image](/images/2026/11-22/notepad4_e_okl_s36_Q.webp)
+![](/images/2026/11-22/notepad4_e_okl_s36_Q.webp)
 *최종 선택*
 
 ---
 
 덧. 구현된 툴바 이미지들을 한 자리에서 비교하면 다음과 같음.
 
-![image](/images/2026/11-22/notepad4_dark_compare_okl_s36_Q.webp)
+![](/images/2026/11-22/notepad4_dark_compare_okl_s36_Q.webp)

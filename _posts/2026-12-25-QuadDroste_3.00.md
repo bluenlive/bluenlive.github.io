@@ -12,7 +12,7 @@ Paint.NET용 드로스테(Droste) 효과 플러그인 [QuadDroste](/myprogram/Qu
 이번 버전은 거의 새로 만든 수준이다.\
 설정창과 렌더링 방식을 모두 바꿨고, 무엇보다 처음 기획했던 **사변형 모드**가 이제야 제대로 구현됐다.
 
-![image](/images/2026/12-25a/S7301157_Droste2_B_okl_s36.webp)
+![](/images/2026/12-25a/S7301157_Droste2_B_okl_s36.webp)
 *이거시 Droste 효과*
 
 ## Claude Code와 함께 작업
@@ -40,10 +40,10 @@ v3에서는 원본의 네 모서리가 지정한 네 점에 정확히 들어간�
 - **비틀기를 줄 때**: 같은 변형이 나선을 따라 이어짐.
 - **소용돌이 중심**: 반복할수록 그림이 모이는 점을 자동으로 찾음.
 
-![image](/images/2026/12-25a/quadrilateral_okl_s36_Q.webp)
+![](/images/2026/12-25a/quadrilateral_okl_s36_Q.webp)
 *사변형 모드*
 
-![image](/images/2026/12-25a/rotate0_B_okl_s36.webp)
+![](/images/2026/12-25a/rotate0_B_okl_s36.webp)
 *비틀기를 지정하지 않은 얌전한(?) 결과*
 
 중심과 반경을 지정하는 기존 방식도 **원형** 탭에 그대로 있다.
@@ -59,7 +59,7 @@ v3에서는 원본의 네 모서리가 지정한 네 점에 정확히 들어간�
 - **미리보기**: 확대와 이동이 가능.
 - **언어**: 한국어와 영어를 지원함.
 
-![image](/images/2026/12-25a/circular_okl_s36_Q.webp)
+![](/images/2026/12-25a/circular_okl_s36_Q.webp)
 *클래식한 원형 모드*
 
 ## GPU로 렌더링

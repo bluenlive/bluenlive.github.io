@@ -16,7 +16,7 @@ VMAF 계산 시 원본과 변형본의 입력 순서가 바뀌어 발생한 비�
 
 ## 지난 테스트의 핵심: 규격을 압도하는 구현
 
-![image](/images/2026/07-06/6.AV1_okl_s64_Q.webp)
+![](/images/2026/07-06/6.AV1_okl_s64_Q.webp)
 *최신 GPU 3사의 HEVC 및 AV1 vs Tencent ASIC / x265*
 
 **극상으로 튜닝된 Tencent Canghai HEVC ASIC이 최신 GPU들의 AV1보다 확연히 앞서있다.**
@@ -31,7 +31,7 @@ VMAF 계산 시 원본과 변형본의 입력 순서가 바뀌어 발생한 비�
 
 ## HEVC 인코더 테스트 결과
 
-![image](/images/2026/07-06/VMAF-HEVC_okl_s64_Q.webp)
+![](/images/2026/07-06/VMAF-HEVC_okl_s64_Q.webp)
 *x264/x265 vs HW HEVC 인코더*
 
 이전에 AMD RX 7700XT, 인텔 A570 등으로 직접 확인했던 결과는 모두 눈물로 폐기했다.\
@@ -45,7 +45,7 @@ GPU 인코더들이 x265를 다소 앞섰던 [2025 MSU 하드웨어 레포트](h
 
 ## AV1 인코더 테스트 결과
 
-![image](/images/2026/07-06/VMAF-AV1_okl_s64_Q.webp)
+![](/images/2026/07-06/VMAF-AV1_okl_s64_Q.webp)
 *x265 vs HW AV1 인코더*
 
 **하드웨어(RTX 5070 Ti) AV1 인코더가 x265를 근소하게 앞선다**.\

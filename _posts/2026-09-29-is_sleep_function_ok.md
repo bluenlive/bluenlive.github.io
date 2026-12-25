@@ -165,7 +165,7 @@ void DoHybridSleep(double milliseconds)
 
 동일한 시스템 환경에서 19.0ms 대기를 15회씩 반복 계측하여 네 가지 방식을 대조했다.
 
-![image](/images/2026/09-29/sleeptester_B_okl_s36_Q.webp)
+![](/images/2026/09-29/sleeptester_B_okl_s36_Q.webp)
 *단순해 보이지만 무려 4개의 퀑기술이…*
 
 | 측정 항목 | Win32 Sleep() | STL sleep_for() | Spin-Yield | Hybrid Sleep |

@@ -14,7 +14,7 @@ tags: ["Claude","Code","K-means","E-maens","ExoQuant"]
 사진을 저장할 때 8비트(256색)로 줄이는 라이브러리들이다.\
 이러한 디더링 기법 자체는 오래된 기법이지만, **최대한 true color에 가깝게 보이도록** 해주는 게 이들의 특장점이다.
 
-![image](/images/2026/12-06a/dithering_B_okl_s36_Q.webp)
+![](/images/2026/12-06a/dithering_B_okl_s36_Q.webp)
 *ExoQuant는 놀랍게도 256색 이미지임*
 
 libimagequant는 최초 C로 만들어졌으나, v4에 와서 전면적으로 Rust로 재작성되었다.\
