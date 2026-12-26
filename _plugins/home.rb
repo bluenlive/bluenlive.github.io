@@ -36,7 +36,7 @@ module HomePage
 
         item.merge(
           'post' => post,
-          'version' => title[/\br\d{4,}\b/] || title[/\d+\.\d+/],
+          'version' => title[/\br\d{4,}\b/] || title[/\d+\.\d+/] || item['version'],
           'file' => download[:file],
           'password' => download[:password]
         )

@@ -3,6 +3,7 @@
 
 # 프로그램 공방
 # - match: 글 제목을 찾는 정규식. 제목이 일치하는 글 중 가장 최신 글의 버전과 다운로드 파일을 자동으로 표시함
+# - version: 글 제목에 버전이 없을 때 표시할 버전 (생략 가능)
 # - featured: true인 프로그램 하나는 크게 표시함
 programs:
   - name: "구라제거기"
@@ -39,6 +40,16 @@ programs:
   - name: "QuadDroste"
     description: "Paint.NET 드로스테 효과 플러그인"
     match: 'QuadDroste 플러그인 \d'
+  - name: "NPP_Notepad4"
+    description: "Notepad++용 Notepad4 기능 지원 플러그인"
+    match: 'Notepad4 기능 지원을 위한 플러그인'
+  - name: "VS Layout Generator"
+    description: "Visual Studio 오프라인 설치본 다운로더"
+    match: 'Visual Studio 오프라인 설치본 다운로더'
+  - name: "도로명 주소 검색"
+    description: "영문 주소도 보여주는 도로명 주소 검색 앱"
+    match: '도로명 주소 검색 앱'
+    version: "1.04"
 
 # 사진으로 크게 보여줄 여행 글 (첫 번째 글이 가장 크게 나옴)
 photos:
