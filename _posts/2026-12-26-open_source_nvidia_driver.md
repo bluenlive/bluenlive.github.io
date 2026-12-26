@@ -75,9 +75,8 @@ MainConcept이 Video Codec SDK 13.x에 맞춰 자체 코드를 수정해야 한�
 그래도 소프트웨어 제한 해제 같은 시도는 꽤 반갑다.\
 정식 서명 버전이 나올 때까지 느긋하게 지켜볼 생각이다.
 
----
+## 참고 링크
 
-**참고 링크**
 {: .bluebox-green}
 * Linux: https://github.com/nvdriver/nvdriver
 * Windows: https://github.com/nvdriver/nvdriver-windows
