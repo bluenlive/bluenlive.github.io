@@ -95,12 +95,8 @@ layout: default
   <div class="mag-in">
     <div class="head"><h2>개발과 IT</h2>{% include home/chips.html zone="dev" %}</div>
     <div class="dev">
-      <ul class="alist">
-        {%- for post in site.categories.algorithm limit: 8 %}
-        <li><a href="{{ post.url | relative_url }}"><b>{{ post.title | escape_once }}</b><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y. %-m. %-d." }}</time></a></li>
-        {%- endfor %}
-      </ul>
-      <ul class="cards">{% include home/zone.html zone="dev" except="algorithm" limit=4 %}</ul>
+      <ul class="cards">{% include home/zone.html zone="dev" limit=4 %}</ul>
+      <ul class="alist">{% include home/zone.html zone="dev" offset=4 limit=8 row=true %}</ul>
     </div>
   </div>
 </section>

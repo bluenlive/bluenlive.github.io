@@ -1,14 +1,22 @@
 {%- comment -%}
-  구역에 속한 최근 글을 카드로 출력
-  zone: 구역 이름, limit: 글 수, except: 제외할 카테고리, skip: 제외할 글의 주소
+  구역에 속한 최근 글을 카드(기본) 또는 한 줄 목록으로 출력
+  zone: 구역 이름, limit: 글 수, except: 제외할 카테고리, offset: 건너뛸 글 수, row: true이면 한 줄 목록
 {%- endcomment -%}
 {%- capture zone_categories -%}|{%- for group in site.data.navigation.sidebar-category -%}{%- for child in group.children -%}{%- if child.zone == include.zone and child.category != include.except -%}{{ child.category }}|{%- endif -%}{%- endfor -%}{%- endfor -%}{%- endcapture -%}
 {%- assign zone_count = 0 -%}
+{%- assign zone_offset = include.offset | default: 0 -%}
+{%- assign zone_end = zone_offset | plus: include.limit -%}
 {%- for zone_post in site.posts -%}
-  {%- if zone_count >= include.limit -%}{%- break -%}{%- endif -%}
+  {%- if zone_count >= zone_end -%}{%- break -%}{%- endif -%}
   {%- capture zone_key -%}|{{ zone_post.categories | first }}|{%- endcapture -%}
-  {%- if zone_categories contains zone_key and zone_post.url != include.skip %}
+  {%- if zone_categories contains zone_key -%}
+    {%- if zone_count >= zone_offset -%}
+      {%- if include.row %}
+  <li><a href="{{ zone_post.url | relative_url }}"><b>{{ zone_post.title | escape_once }}</b><small>{% include home/label.html post=zone_post %}, <time datetime="{{ zone_post.date | date_to_xmlschema }}">{{ zone_post.date | date: "%Y. %-m. %-d." }}</time></small></a></li>
+      {%- else %}
   {% include home/card.html post=zone_post %}
+      {%- endif -%}
+    {%- endif -%}
     {%- assign zone_count = zone_count | plus: 1 -%}
   {%- endif -%}
 {%- endfor %}

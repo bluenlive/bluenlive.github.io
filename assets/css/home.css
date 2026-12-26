@@ -104,7 +104,7 @@
 .mag .alist { border-top:2px solid var(--ink); }
 .mag .alist a { display:flex; justify-content:space-between; gap:24px; padding:13px 0; border-bottom:1px solid var(--line); align-items:baseline; }
 .mag .alist b { font-weight:600; }
-.mag .alist time { white-space:nowrap; }
+.mag .alist small { white-space:nowrap; }
 
 /* 게임 */
 .mag #game { background:#3a3ad6; color:#fff; }
@@ -168,7 +168,7 @@
   .mag .recent a { grid-template-columns:96px 1fr; gap:14px; }
   .mag .recent img, .mag .recent .noimg { width:96px; height:72px; }
   .mag .alist a { display:block; }
-  .mag .alist time { display:block; }
+  .mag .alist small { display:block; }
 }
 
 @media (prefers-reduced-motion:no-preference) {
