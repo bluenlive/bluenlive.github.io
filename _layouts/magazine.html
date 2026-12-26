@@ -100,7 +100,7 @@ layout: default
         <li><a href="{{ post.url | relative_url }}"><b>{{ post.title | escape_once }}</b><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y. %-m. %-d." }}</time></a></li>
         {%- endfor %}
       </ul>
-      <ul class="cards">{% include home/zone.html zone="dev" except="algorithm" limit=4 skip=lead.url %}</ul>
+      <ul class="cards">{% include home/zone.html zone="dev" except="algorithm" limit=4 %}</ul>
     </div>
   </div>
 </section>
