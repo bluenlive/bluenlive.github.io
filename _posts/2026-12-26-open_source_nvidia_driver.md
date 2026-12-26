@@ -69,17 +69,18 @@ MainConcept이 Video Codec SDK 13.x에 맞춰 자체 코드를 수정해야 한�
 ## 지켜볼 만한 흐름
 
 엔비디아 공식 진영도 장기적으로 `open-gpu-kernel-modules`를 Rust 기반 `Nova` 드라이버로 대체할 계획이다.\
-커뮤니티와 공식 진영 모두 Rust를 택한 셈이다.
+커뮤니티와 공식 진영 모두 **Rust**[^3]를 택한 셈이다.
 
 이 드라이버는 당장 주력 PC에 올리기엔 이르다.\
 그래도 소프트웨어 제한 해제 같은 시도는 꽤 반갑다.\
-정식 서명 버전이 나올 때까지 느긋하게 지켜볼 생각이다.
+정식 서명 버전이 나올 때까지 **느긋하게 지켜볼 생각**이다.
 
 ## 참고 링크
 
 {: .bluebox-green}
-* Linux: https://github.com/nvdriver/nvdriver
-* Windows: https://github.com/nvdriver/nvdriver-windows
+* Linux: [https://github.com/nvdriver/nvdriver](https://github.com/nvdriver/nvdriver)
+* Windows: [https://github.com/nvdriver/nvdriver-windows](https://github.com/nvdriver/nvdriver-windows)
 
 [^1]: `nvEncodeAPI64.dll`, `nvcuda64.dll`, `nvml.dll` 등
-[^2]: MainConcept에 문의한 결과, RTX 50xx에서 정상 작동하는 새 엔진은 이미 있지만, 라이선스 보호 체계와 암호화가 강하게 묶여 있어 라이브러리만 단순 교체할 수 없고 SDK 재컴파일도 쉽지 않다는 답변을 받았음.
+[^2]: MainConcept에 문의한 결과, RTX 50xx에서 정상 작동하는 새 엔진은 이미 있지만, 라이선스 보호 체계와 암호화가 강하게 묶여 있어 라이브러리만 단순 교체할 수 없고 SDK 재컴파일도 쉽지 않다는 답변을 받았음
+[^3]: Rust보다는 AI로 잘 정리한 C의 우세를 기대했던 나에겐 신선한 충격임
