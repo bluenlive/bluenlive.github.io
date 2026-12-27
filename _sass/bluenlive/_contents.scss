@@ -235,11 +235,14 @@ u {
   text-decoration-thickness: 1px;
 }
 
+/* 형광펜, ==강조== 또는 <mark>강조</mark> 로 사용 (_plugins/highlight_mark.rb) */
 mark {
-  background-color: #fff3bf; /* 부드러운 하이라이트 색상 */
+  background-color: rgba(255, 255, 0, 0.6); /* 반투명이라 색상 박스 안에서는 박스 색 위에 덧칠한 것처럼 보임 */
   color: inherit;
   padding: 0.1em 0.2em;
   border-radius: 3px;
+  -webkit-box-decoration-break: clone; /* 줄이 바뀌어도 양쪽 여백과 모서리를 유지 */
+  box-decoration-break: clone;
 }
 
 /* ---------------------------------------------------
