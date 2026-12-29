@@ -7,9 +7,9 @@ categories:
 ---
 
 RTX 4070 Super에서 사용하던 [MainConcept HEVC 인코더](https://www.mainconcept.com/ffmpeg)가 RTX 5070 Ti로 교체한 뒤부터 동작하지 않았다.\
-NVENC-driven과 NVENC-hybrid 모드에서 **CUDA_ERROR_NO_BINARY_FOR_GPU** 오류가 발생하며 인코딩이 시작되지 않았다.
+NVENC-hybrid 모드 등에서 **CUDA_ERROR_NO_BINARY_FOR_GPU** 오류가 발생하며 인코딩이 시작되지 않는 것.
 
-2026년 1월 지원팀에 문의해 받은 답변에 따르면 원인은 하위 HEVC 인코더 엔진(libmc_enc_hevc.so)에 있었다.\
+2026년 1월 지원팀에 문의해 받은 답변에 따르면 원인은 하위 HEVC 인코더 엔진(`libmc_enc_hevc.so`)에 있었다.\
 해당 라이브러리가 RTX 50xx 시리즈를 지원하지 않는 **구형 Nvidia SDK로 오래전에 컴파일**되었기 때문이다.
 
 당시의 설명은 좀 더 구체적으로는 아래와 같았다.
@@ -30,6 +30,10 @@ NVENC-driven과 NVENC-hybrid 모드에서 **CUDA_ERROR_NO_BINARY_FOR_GPU** 오�
 > 일반 사용자용 FFmpeg 플러그인 배포가 중단되어 3.3 버전 이후 추가 릴리즈는 나오지 않음
 {: .quote}
 
-공식 입장에 따르면 FFmpeg 4.0 출시 이후 관련 제품군은 단독 판매 제품이 아닌 **고객 맞춤형 프로젝트 및 솔루션용 기술 포트폴리오**로 전환되었다.
+공식 입장은 다음과 같다.
 
-오래 손에 익었던 인코딩 도구지만 이제는 여기서 마침표를 찍게 되었다.
+{: .bluebox-blue}
+- FFmpeg 4.0 출시 이후 관련 제품군은 단독 판매되지 않음
+- **고객 맞춤형 프로젝트 및 솔루션용 기술 포트폴리오**로 전환됨
+
+오래 손에 익었던 인코딩 도구지만 이제는 여기서 마침표를 찍게 된 것이다.
