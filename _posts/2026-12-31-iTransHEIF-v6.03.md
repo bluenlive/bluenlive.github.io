@@ -67,6 +67,5 @@ tags: ["ffmpeg"]
     - [libheif](https://github.com/strukturag/libheif): v1.23.7로 업데이트
     - [libde265](https://github.com/strukturag/libde265): v1.1.3으로 업데이트
     - [libpng](https://github.com/pnggroup/libpng)(x64)를 1.8.0.git(Dec 19, 2026 수정사항 반영)으로, [zlib-ng](https://github.com/zlib-ng/zlib-ng)를 2.4.0-rc2(Dec 29, 2026)로 업데이트
-    - [FFmpeg](http://ffmpeg.org/download.html)(x64)을 8.1.1\[gyan.dev\]로 업데이트
 
 [^1]: 윈도우 확장 쪽이 많이 느림
