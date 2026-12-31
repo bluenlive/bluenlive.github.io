@@ -4,6 +4,7 @@ title: "한/글(HWPX) 파일 압축기(HIS) 5.00 업데이트"
 date: 2026-4-7 13:05:00 +0900
 categories:
   - MyProgram
+new_ver_app_url: "/myprogram/HWPX_Is_Slim_v6.00/"
 ---
 
 잊혀질만 하면 업데이트하던 한/글 파일 압축기를 이번에도 정말 오랜만에 업데이트했다.\
