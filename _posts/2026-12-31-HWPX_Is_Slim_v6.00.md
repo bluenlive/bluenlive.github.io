@@ -1,6 +1,6 @@
 ---
 layout: single
-title: "한/글(HWPX) 파일 압축기(HIS) 5.00 업데이트"
+title: "한/글(HWPX) 파일 압축기(HIS) 6.00 업데이트"
 date: 2026-12-31 23:59:00 +0900
 categories:
   - MyProgram
