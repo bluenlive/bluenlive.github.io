@@ -23,7 +23,7 @@ new_ver_app_url: "/idevice/iTransHEIF-v5.00/"
 이 프로그램은 이전 버전과 마찬가지로 HEIF를 jpeg/png로 변환해주며 **성능도 안정성도 더욱 향상되었다**.
 
 {: .bluebox-gray}
-1. **\*\*ICC Profile\*\***, **\*\*Exif\*\*** 등을 모두 제대로 읽어내어 변환
+1. **ICC Profile**, **Exif** 등을 모두 제대로 읽어내어 변환
 2. 파일의 시간 정보를 Exif와 동일하게 맞춰줌
 3. 타일 방식이 아니라 AniGIF처럼 여러 장의 이미지가 들어있는 경우 각각의 이미지 파일로 추출
 4. [libjpeg-turbo](https://github.com/libjpeg-turbo/libjpeg-turbo) 및 [zlib-ng](https://github.com/zlib-ng/zlib-ng)이 적용된 [libpng](https://github.com/glennrp/libpng)를 활용하여 아주 빠른 속도로 저장

@@ -26,7 +26,7 @@ tags: ["ffmpeg"]
 {: .bluebox-gray}
 1. [libheif](https://github.com/strukturag/libheif) 및 [libde265](https://github.com/strukturag/libde265)를 활용하여 **윈도우 확장을 설치하지 않아도** 변환 가능
    - WIC(윈도우 확장)를 이용하는 것보다 읽는 속도가 **더 빠름**
-2. **\*\*ICC Profile\*\***, **\*\*Exif\*\*** 등을 모두 제대로 읽어내어 변환
+2. **ICC Profile**, **Exif** 등을 모두 제대로 읽어내어 변환
 3. 파일의 시간 정보를 Exif와 동일하게 맞춰줌
 4. 타일 방식이 아니라 AniGIF처럼 여러 장의 이미지가 들어있는 경우 각각의 이미지 파일로 추출
 5. [libjpeg-turbo](https://github.com/libjpeg-turbo/libjpeg-turbo) 및 [zlib-ng](https://github.com/zlib-ng/zlib-ng)이 적용된 [libpng](https://github.com/glennrp/libpng)를 활용하여 아주 빠른 속도로 저장

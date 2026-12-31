@@ -15,7 +15,8 @@ tags: ["ffmpeg"]
 하지만, 그래도 아직은 **jpeg/png로 변환**해야 하는 경우가 종종 발생한다.
 
 [libheif](https://github.com/strukturag/libheif) 및 [libde265](https://github.com/strukturag/libde265)를 활용해서 **더더욱 빨라진** HEIF→JPEG/PNG 변환기를 공개한다.\
-성능 확인 결과 [Windows 11의 HEIF 확장](https://www.microsoft.com/store/productId/9PMMSR1CGPWG?ocid=pdpshare) 및 [HEVC 확장](https://www.microsoft.com/store/productId/9NMZLZ57R3T7?ocid=pdpshare)을 활용하는 기능은 퇴출시켰다[^1].\
+성능 확인 결과 [Windows 11의 HEIF 확장](https://www.microsoft.com/store/productId/9PMMSR1CGPWG?ocid=pdpshare) 및 [HEVC 확장](https://www.microsoft.com/store/productId/9NMZLZ57R3T7?ocid=pdpshare)을 활용하는 기능은 제거했다[^1].\
+이와 더불어 초기에 지원했던 `ffmpeg`을 이용한 변환 기능 역시 제거했다.
 오픈소스 프로그램만을 활용하며, 다중코어를 활용해 빠르게 변환하는 기존의 기능도 더욱 안정화시켰다.
 
 ![](/images/2026/12-31b/iTransHEIF_B_okl_s36_Q.webp)
@@ -25,7 +26,7 @@ tags: ["ffmpeg"]
 {: .bluebox-gray}
 1. [libheif](https://github.com/strukturag/libheif) 및 [libde265](https://github.com/strukturag/libde265)를 활용하여 변환하므로 **윈도우 확장을 설치할 필요가 없음**
    - WIC(윈도우 확장)를 이용하는 것보다 읽는 속도가 **더 빠름**
-2. **\*\*ICC Profile\*\***, **\*\*Exif\*\*** 등을 모두 제대로 읽어내어 변환
+2. **ICC Profile**, **Exif** 등을 모두 제대로 읽어내어 변환
 3. 파일의 시간 정보를 Exif와 동일하게 맞춰줌
 4. [libjpeg-turbo](https://github.com/libjpeg-turbo/libjpeg-turbo) 및 [zlib-ng](https://github.com/zlib-ng/zlib-ng)이 적용된 [libpng](https://github.com/glennrp/libpng)를 활용하여 아주 빠른 속도로 저장
 5. **png 파일에도 Exif 정보를 함께 저장**
@@ -68,4 +69,4 @@ tags: ["ffmpeg"]
     - [libpng](https://github.com/pnggroup/libpng)(x64)를 1.8.0.git(Dec 19, 2026 수정사항 반영)으로, [zlib-ng](https://github.com/zlib-ng/zlib-ng)를 2.4.0-rc2(Dec 29, 2026)로 업데이트
     - [FFmpeg](http://ffmpeg.org/download.html)(x64)을 8.1.1\[gyan.dev\]로 업데이트
 
-[^1]: 윈도우 확장 쪽이 의외로 많이 느리다는 결론
+[^1]: 윈도우 확장 쪽이 많이 느림
