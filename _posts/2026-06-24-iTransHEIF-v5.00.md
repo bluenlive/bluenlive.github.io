@@ -1,9 +1,10 @@
 ---
 layout: single
-title: "아주 빠른 HEIF 이미지 변환기 iTrans HEIF 5.04 업데이트"
+title: "아주 빠른 HEIF 이미지 변환기 iTrans HEIF 6.03 업데이트"
 date: 2026-6-24 8:55:00 +0900
 categories:
   - iDevice
+new_ver_app_url: "/idevice/iTransHEIF-v6.03/"
 tags: ["ffmpeg"]
 ---
 
