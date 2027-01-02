@@ -51,7 +51,7 @@ module Slides
     interval = [attribute(options, 'interval').to_i, 0].max
 
     label = title.empty? ? '슬라이드 쇼' : title
-    html = +%(<div class="slides-box" style="--slides-ratio: #{ratio(doc, images)}">)
+    html = +%(<div class="slides-box" style="#{frame_style(doc, images)}">)
     html << %(<section class="splide" aria-label="#{label}" data-s-type="#{type}" data-s-speed="#{speed}" data-s-interval="#{interval}">)
     html << %(<div class="splide__track"><ul class="splide__list">#{slides.join}</ul></div></section>)
     html << %(<em class="slides-title">#{title}</em>) unless title.empty?
@@ -65,17 +65,21 @@ module Slides
     html << '</li>'
   end
 
-  # 가장 세로로 긴 이미지의 비율(가로/세로)을 틀의 비율로 사용함.
-  def self.ratio(doc, images)
-    ratios = images.filter_map do |image|
+  # 틀의 비율은 가장 세로로 긴 이미지의 비율(가로/세로)을, 최대 높이는 가장 높은 이미지의 높이를 사용함.
+  # 그래서 단일 이미지로 넣었을 때와 같은 크기로 보임.
+  def self.frame_style(doc, images)
+    sizes = images.filter_map do |image|
       src = CGI.unescapeHTML(image[/\bsrc="([^"]+)"/, 1].to_s)
       next unless src.start_with?('/') && !src.start_with?('//')
 
       path = File.join(doc.site.source, Addressable::URI.unencode(src))
       size = FastImage.size(path) if File.file?(path)
-      size[0].fdiv(size[1]) if size && size.min.positive?
+      size if size && size.min.positive?
     end
-    (ratios.min || 1.5).round(4)
+    return '--slides-ratio: 1.5' if sizes.empty?
+
+    ratio = sizes.map { |width, height| width.fdiv(height) }.min.round(4)
+    "--slides-ratio: #{ratio}; --slides-max-height: #{sizes.map(&:last).max}px"
   end
 
   def self.attribute(options, name)
