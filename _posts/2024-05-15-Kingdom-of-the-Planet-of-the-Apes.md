@@ -3,7 +3,7 @@ layout: single
 #classes: wide
 title: "〈혹성탈출꞉ 새로운 시대〉꞉ 오마주에 함몰된 졸작 (스포일러 주의)"
 categories:
-  - AnyMovies
+  - anymovies
 ---
 
 {: .bluebox-spoiler}

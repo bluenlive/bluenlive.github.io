@@ -4,7 +4,7 @@ layout: single
 title: "PC 내장 스피커는 어떨까?"
 date: 2026-01-11 20:08:00 +0900
 categories:
-  - ITTalk
+  - ittalk
 ---
 
 **HP**나 **Dell**과 같은 기성품 PC를 구매하면 본체 내에 **스피커가 내장**되어 있다.

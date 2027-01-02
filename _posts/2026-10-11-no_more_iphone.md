@@ -3,7 +3,7 @@ layout: single
 title: "아이폰16에서 갤럭시 Z폴드8로 기변"
 date: 2026-10-11 15:17:00 +0900
 categories:
-  - ITTalk
+  - ittalk
 tags: []
 ---
 

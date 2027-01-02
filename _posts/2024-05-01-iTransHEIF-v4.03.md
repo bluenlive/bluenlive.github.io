@@ -4,7 +4,7 @@ title: "아주 빠른 HEIF 이미지 변환기 iTrans HEIF 4.04 업데이트"
 date: 2024-5-1
 last_modified_at: 2024-5-1
 categories:
-  - iDevice
+  - idevice
 tags: ["ffmpeg"]
 new_ver_app_url: "/idevice/iTransHEIF-v4.12/"
 ---

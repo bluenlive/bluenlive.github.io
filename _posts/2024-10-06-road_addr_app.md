@@ -3,7 +3,7 @@ layout: single
 title: "간단히 만들어본 도로명 주소 검색 앱"
 date: 2024-10-06 23:34:00 +0900
 categories:
-  - MyProgram
+  - myprogram
 ---
 
 [이전 포스팅](/algorithm/road_addr_csharp/)을 쓰면서 간단히 예제 삼아 만들어본 **도로명 주소 검색 앱**을 소개한다.

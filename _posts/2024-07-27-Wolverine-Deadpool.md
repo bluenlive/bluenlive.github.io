@@ -3,7 +3,7 @@ layout: single
 #classes: wide
 title: "〈데드풀과 울버린〉꞉ 폭스 시절에 대한 헌정작 (스포일러 주의)"
 categories:
-  - MarvelHero
+  - marvelhero
 ---
 
 {: .bluebox-spoiler}

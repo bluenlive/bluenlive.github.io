@@ -1,7 +1,7 @@
 ---
 title: "farewell"
 layout: archive
-permalink: /farewell
+permalink: /farewell/
 ---
 
 

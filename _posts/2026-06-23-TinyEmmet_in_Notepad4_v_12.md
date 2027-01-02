@@ -3,7 +3,7 @@ layout: single
 title: "Notepad4에 적용된 TinyEmmet v1.2 주요 개선 사항"
 date: 2026-06-23 22:57:00 +0900
 categories:
-  - Notepad4
+  - notepad4
 ---
 
 TinyEmmet를 v1.2로 업데이트했다.\

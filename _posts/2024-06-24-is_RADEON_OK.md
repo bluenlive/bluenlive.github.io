@@ -3,7 +3,7 @@ layout: single
 #classes: wide
 title: "AMD 라데온은 이제는 쓸만해졌는가?"
 categories:
-  - ITTalk
+  - ittalk
 tags: ["AV1", "RTX", "ffmpeg"]
 ---
 

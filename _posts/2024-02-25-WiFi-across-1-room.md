@@ -3,7 +3,7 @@ layout: single
 #classes: wide
 title: "벽 2개를 가로지르는 Wi-Fi 연결 테스트"
 categories:
-  - ITTalk
+  - ittalk
 toc: true
 toc_label: "Contents"
 #toc_icon: "cog"

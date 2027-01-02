@@ -4,7 +4,7 @@ layout: single
 title: "Claude 덕분에 E-means를 ExoQuant에 적용"
 date: 2026-12-6 23:31:00 +0900
 categories:
-  - ITTalk
+  - ittalk
 tags: ["Claude","Code","K-means","E-maens","ExoQuant"]
 ---
 

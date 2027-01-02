@@ -3,7 +3,7 @@ layout: single
 #classes: wide
 title: "드디어 애니메이션으로 공개된 걸작 〈플루토〉"
 categories:
-  - Animation
+  - animation
 ---
 
 ## 만화 《플루토》

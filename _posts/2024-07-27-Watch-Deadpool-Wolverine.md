@@ -3,7 +3,7 @@ layout: single
 #classes: wide
 title: "〈데드풀과 울버린〉 개봉일 감상!!"
 categories:
-  - MarvelHero
+  - marvelhero
 ---
 
 티저 예고편이 공개된지 **5개월**만에 드디어 〈데드풀과 울버린〉이 개봉했다.  

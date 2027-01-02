@@ -3,7 +3,7 @@ layout: single
 #classes: wide
 title: "다음 그래픽 카드는 무엇으로 사야 하는가"
 categories:
-  - ITTalk
+  - ittalk
 tags: ["AV1", "RTX", "5060Ti", "RDNA4", "B570", "ffmpeg"]
 ---
 

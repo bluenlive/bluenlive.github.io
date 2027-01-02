@@ -3,7 +3,7 @@ layout: single
 title: "libpng/zlib-ng를 cmake로 컴파일 할 때 유의사항"
 date: 2025-11-14 11:45:00 +0900
 categories:
-  - ITTalk
+  - ittalk
 ---
 
 최근 [libpng](https://github.com/pnggroup/libpng)는 1.8.0 beta 단계로 들어왔고, [zlib-ng](https://github.com/zlib-ng/zlib-ng/commits/develop/)는 2.3.0 RC1 단계로 들어왔다.\

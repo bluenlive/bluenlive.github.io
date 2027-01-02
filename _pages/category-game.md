@@ -1,7 +1,7 @@
 ---
 title: "게임"
 layout: archive
-permalink: /game
+permalink: /game/
 ---
 
 

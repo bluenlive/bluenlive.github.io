@@ -3,7 +3,7 @@ layout: single
 title: "Visual Studio 오프라인 설치본 다운로더 공개"
 date: 2026-8-23 22:32:00 +0900
 categories:
-  - MyProgram
+  - myprogram
 ---
 
 ## 1. 폐쇄망 환경과 오프라인 설치본이 필요한 이유

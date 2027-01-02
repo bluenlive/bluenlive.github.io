@@ -3,7 +3,7 @@ layout: single
 title: "전설로 불리는 독립군 촬영지를 가보다"
 date: 2025-2-15 23:25:00 +0900
 categories:
-  - MovieTalk
+  - movietalk
 ---
 
 ## 〈미스터 션샤인〉

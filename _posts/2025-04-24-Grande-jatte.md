@@ -3,7 +3,7 @@ layout: single
 title: "컴퓨터 사이언스의 관점에서 본 《그랑드자트섬의 일요일 오후》"
 date: 2025-4-24 21:38:00 +0900
 categories:
-  - ITTalk
+  - ittalk
 tags: ["CMYK","걸작","손더하임","쇠라","스위니 토드","신인상주의"]
 toc: true
 toc_label: "Contents"

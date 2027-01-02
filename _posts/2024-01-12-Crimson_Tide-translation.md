@@ -3,7 +3,7 @@ layout: single
 #classes: wide
 title: "한심한 〈크림슨 타이드〉 번역"
 categories:
-  - ActionAdventure
+  - actionadventure
 tags: ["덴젤 워싱턴","진 해크만","크림슨 타이드","토니 스콧"]
 toc: true
 toc_label: "Contents"

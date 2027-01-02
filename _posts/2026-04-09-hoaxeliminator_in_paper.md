@@ -3,7 +3,7 @@ layout: single
 title: "구라제거기, 세계 최고 권위 보안 논문(USENIX Security)에 등장"
 date: 2026-4-9 00:35:00 +0900
 categories:
-  - ITTalk
+  - ittalk
 tags: ["구라제거기","HoaxEliminator","USENIXSecurity","보안논문","금융보안","오픈소스","개발일지","보안취약점","한국금융보안의현주소"]
 ---
 

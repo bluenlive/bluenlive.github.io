@@ -3,7 +3,7 @@ layout: single
 title: "과연 다음 제임스 본드는 누가 맡을 것인가?"
 date: 2026-11-7 22:31:00 +0900
 categories:
-  - JamesBond
+  - jamesbond
 ---
 
 ![](/images/2026/11-07/AllJamesBonds_B_okl_s36.webp)

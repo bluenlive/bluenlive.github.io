@@ -4,7 +4,7 @@ layout: single
 title: "중국발 가짜 미니 PC가 극성인 듯"
 date: 2026-02-03 23:12:00 +0900
 categories:
-  - ITTalk
+  - ittalk
 ---
 
 요즘 PC 부품 가격이 너무 비싸다.\

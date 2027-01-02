@@ -2,7 +2,7 @@
 layout: single
 title: "나에겐 만족스럽지 않은 영화 〈수퍼맨〉"
 categories:
-  - DCHero
+  - dchero
 ---
 
 ![](/images/2025/07-22/Superman_logos64.webp)

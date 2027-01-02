@@ -3,7 +3,7 @@ layout: single
 title: "ChatGPT가 찾아준 런던의 전화 부스 위치"
 date: 2025-09-07 22:35:00 +0900
 categories:
-  - ITTalk
+  - ittalk
 ---
 
 윈도우 잠금 화면으로 런던으로 추측되는 곳의 전화 부스가 표시됐다.

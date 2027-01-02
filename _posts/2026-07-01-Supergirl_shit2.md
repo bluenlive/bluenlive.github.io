@@ -3,7 +3,7 @@ layout: single
 title: "〈수퍼걸〉꞉ 무능과 오만이 낳은 총체적 난국"
 date: 2026-7-1 11:12:00 +0900
 categories:
-  - DCHero
+  - dchero
 ---
 
 [이전 포스팅](/dchero/Supergirl_shit/)에서 원작을 베끼고도 실패한 이유를 얘기했었다.\

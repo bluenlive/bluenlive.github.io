@@ -3,7 +3,7 @@ layout: single
 title: "배포 프로그램 라이선스 체계 정비 및 업데이트"
 date: 2026-4-8 23:18:00 +0900
 categories:
-  - ITTalk
+  - ittalk
 tags: ["오픈소스","라이선스","C++","MFC","OxiPNG","ExoQuant","프로그램업데이트","개발일지"]
 ---
 

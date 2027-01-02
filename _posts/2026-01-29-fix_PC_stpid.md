@@ -4,7 +4,7 @@ layout: single
 title: "멍청했던(?) PC 고장 수리"
 date: 2026-01-29 19:10:00 +0900
 categories:
-  - ITTalk
+  - ittalk
 ---
 
 지난 주말에 지인의 PC를 조립해줬다.\

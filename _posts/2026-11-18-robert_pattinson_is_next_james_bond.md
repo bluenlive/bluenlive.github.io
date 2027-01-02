@@ -3,7 +3,7 @@ layout: single
 title: "로버트 패틴슨 007 캐스팅이 씁쓸한 이유"
 date: 2026-11-18 07:24:00 +0900
 categories:
-  - JamesBond
+  - jamesbond
 ---
 
 ## Robert Pattinson is James Bond

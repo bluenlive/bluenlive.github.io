@@ -3,7 +3,7 @@ layout: single
 title: "Notepad++에서 Notepad4 기능 지원을 위한 플러그인 v1.00 공개"
 date: 2026-05-19 17:29:00 +0900
 categories:
-  - Notepad4
+  - notepad4
 new_ver_app_url: "/notepad4/NPP_plugin_Notepad4_1.01/"
 ---
 

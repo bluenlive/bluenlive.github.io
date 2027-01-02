@@ -2,7 +2,7 @@
 layout: single
 title: "〈듄2〉꞉ 우주 시대에 웬 마일 단위를?"
 categories:
-  - SciFi
+  - scifi
 ---
 
 요즘 〈파묘〉에 이어 〈듄2〉까지 오랜만에 극장에서 볼만한 영화가 나와 행복하다...

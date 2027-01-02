@@ -3,7 +3,7 @@ layout: single
 #classes: wide
 title: "〈쿵푸허슬〉의 가벼운 뒷이야기"
 categories:
-  - ActionAdventure
+  - actionadventure
 ---
 
 쿵푸허슬은 2004년에 개봉한 주성치 감독의 영화다.  

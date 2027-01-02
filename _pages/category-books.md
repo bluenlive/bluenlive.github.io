@@ -1,7 +1,7 @@
 ---
 title: "책"
 layout: archive
-permalink: /books
+permalink: /books/
 ---
 
 

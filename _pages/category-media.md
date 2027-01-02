@@ -1,7 +1,7 @@
 ---
 title: "미디어"
 layout: archive
-permalink: /media
+permalink: /media/
 ---
 
 

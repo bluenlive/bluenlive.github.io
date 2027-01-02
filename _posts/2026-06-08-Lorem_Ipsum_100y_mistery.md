@@ -4,7 +4,7 @@ layout: single
 title: "매일 보던 'Lorem Ipsum' 뒤에 숨겨진 100년의 미스터리"
 date: 2026-6-8 14:14:00 +0900
 categories:
-  - ITTalk
+  - ittalk
 tags: ["Lorem Ipsum","100년의 미스터리"]
 ---
 

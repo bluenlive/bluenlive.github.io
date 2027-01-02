@@ -3,7 +3,7 @@ layout: single
 title: "AI와 Rust로 만든 오픈소스 NVIDIA 드라이버, nvdriver"
 date: 2026-12-26 23:36:00 +0900
 categories:
-  - ITTalk
+  - ittalk
 ---
 
 ## AI와 Rust로 만든 오픈소스 NVIDIA 드라이버, `nvdriver`

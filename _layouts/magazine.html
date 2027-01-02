@@ -69,13 +69,13 @@ layout: default
     </div>
     <ul class="list">
       {%- assign bond_count = 0 -%}
-      {%- for post in site.categories.JamesBond -%}
+      {%- for post in site.categories.jamesbond -%}
         {%- if post.series == nil and bond_count < 3 %}
       <li><a href="{{ post.url | relative_url }}">{{ post.title | escape_once }}</a></li>
           {%- assign bond_count = bond_count | plus: 1 -%}
         {%- endif -%}
       {%- endfor %}
-      <li><a href="{{ '/JamesBond' | relative_url }}"><b>007 글 {{ site.categories.JamesBond.size }}편 모두 보기</b></a></li>
+      <li><a href="{{ '/jamesbond/' | relative_url }}"><b>007 글 {{ site.categories.jamesbond.size }}편 모두 보기</b></a></li>
     </ul>
   </div>
   <ul class="shelf" tabindex="0" aria-label="007 소설 vs 영화 목록">
@@ -85,8 +85,8 @@ layout: default
     {%- endfor %}
   </ul>
   <div class="mag-in films">
-    <div class="head"><h3>다른 영화 이야기</h3>{% include home/chips.html zone="movie" except="JamesBond" %}</div>
-    <ul class="cards four">{% include home/zone.html zone="movie" except="JamesBond" limit=8 %}</ul>
+    <div class="head"><h3>다른 영화 이야기</h3>{% include home/chips.html zone="movie" except="jamesbond" %}</div>
+    <ul class="cards four">{% include home/zone.html zone="movie" except="jamesbond" limit=8 %}</ul>
   </div>
 </section>
 

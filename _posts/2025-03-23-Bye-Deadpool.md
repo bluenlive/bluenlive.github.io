@@ -2,7 +2,7 @@
 layout: single
 title: "이제는 데드풀도 보내줘야 할 때인가..."
 categories:
-  - MarvelHero
+  - marvelhero
 ---
 
 내가 DC, 마블 히어로 물에 푹 빠져 덕질한 지도 20년이 넘었다.\

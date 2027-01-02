@@ -3,7 +3,7 @@ layout: single
 title: "Paint.NET levels 필터 오류 우회법 #2"
 date: 2025-11-20 19:53:00 +0900
 categories:
-  - ITTalk
+  - ittalk
 ---
 
 [이전 글](/ittalk/workaround_paint_net_level_bug/)보다 더 발전된(?) 오류 우회법을 발견하여 포스팅.

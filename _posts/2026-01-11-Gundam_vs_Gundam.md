@@ -4,7 +4,7 @@ layout: single
 title: "건덕 친구 회사에서 잠시 꾸며본 건담 vs 건담"
 date: 2026-1-11 10:07:00 +0900
 categories:
-  - Animation
+  - animation
 ---
 
 친구가 경영하는 회사에 갔다.\

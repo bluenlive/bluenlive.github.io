@@ -4,7 +4,7 @@ layout: single
 title: "나에게 주는 연말 선물은 RTX 4070 Super"
 date: 2024-12-27 10:47:00 +0900
 categories:
-  - ITTalk
+  - ittalk
 tags: ["RTX", "Ryzen", "4070", "4070s"]
 ---
 

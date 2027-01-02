@@ -3,7 +3,7 @@ layout: single
 #classes: wide
 title: "힘세고 강한 새로고침"
 categories:
-  - ITTalk
+  - ittalk
 ---
 
 크롬을 비롯한 대부분의 웹브라우저에서 새로고침 단축키는 `Ctrl + R` 및 `F5`이다.\

@@ -1,7 +1,7 @@
 ---
 title: "기타 등등"
 layout: archive
-permalink: /etc
+permalink: /etc/
 ---
 
 

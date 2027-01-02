@@ -1,7 +1,7 @@
 ---
 title: "블로그"
 layout: archive
-permalink: /blog
+permalink: /blog/
 ---
 
 

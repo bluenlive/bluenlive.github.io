@@ -3,7 +3,7 @@ layout: single
 #classes: wide
 title: "〈크림슨 타이드〉에 숨겨진 인종차별 코드"
 categories:
-  - ActionAdventure
+  - actionadventure
 tags: ["Lipizzaner","덴젤 워싱턴","인종차별","진 해크만","크림슨 타이드","토니 스콧"]
 toc: true
 toc_label: "Contents"

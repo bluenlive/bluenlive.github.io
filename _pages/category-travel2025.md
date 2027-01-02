@@ -1,7 +1,7 @@
 ---
 title: "스위스 여행 2025"
 layout: archive
-permalink: /travel2025
+permalink: /travel2025/
 ---
 
 

@@ -2,7 +2,7 @@
 layout: single
 title: "〈데드풀과 울버린〉에서 잘 알려지지 않은 드립들 7가지"
 categories:
-  - MarvelHero
+  - marvelhero
 toc: true
 toc_label: "Contents"
 toc_icon: "book-open"

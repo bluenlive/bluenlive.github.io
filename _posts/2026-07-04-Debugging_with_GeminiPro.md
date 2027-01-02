@@ -3,7 +3,7 @@ layout: single
 title: "제미나이 프로와 함께한 디버깅"
 date: 2026-7-4 23:05:00 +0900
 categories:
-  - ITTalk
+  - ittalk
 tags: []
 ---
 

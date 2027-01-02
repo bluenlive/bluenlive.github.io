@@ -2,7 +2,7 @@
 layout: single
 title: "〈원 배틀 애프터 어나더〉꞉ 이런 걸 우린 걸작이라고 부르기로 했어요"
 categories:
-  - AnyMovies
+  - anymovies
 ---
 
 ## 이 영화는…

@@ -3,7 +3,7 @@ layout: single
 #classes: wide
 title: "RTX 4060 Ti 언더볼팅"
 categories:
-  - ITTalk
+  - ittalk
 tags: ["RTX"]
 ---
 

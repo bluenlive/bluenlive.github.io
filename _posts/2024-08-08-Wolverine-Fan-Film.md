@@ -2,7 +2,7 @@
 layout: single
 title: "〈LOGAN THE WOLF〉 (WOLVERINE 팬 무비, 닥치고 추천)"
 categories:
-  - MarvelHero
+  - marvelhero
 ---
 
 [Godefroy Ryckewaert](https://www.imdb.com/name/nm6219935/?ref_=tt_cl_dr_1)라는 분이 계시다.  

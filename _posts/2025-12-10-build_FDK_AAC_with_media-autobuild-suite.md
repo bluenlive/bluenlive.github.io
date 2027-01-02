@@ -3,7 +3,7 @@ layout: single
 title: "media-autobuild_suite로 FDK AAC 인코더 빌드하기"
 date: 2025-12-10 20:55:00 +0900
 categories:
-  - ITTalk
+  - ittalk
 tags: ["ffmpeg"]
 ---
 

@@ -3,7 +3,7 @@ layout: single
 title: "엉망진창 Nvidia 드라이버"
 date: 2025-2-9 16:55:00 +0900
 categories:
-  - ITTalk
+  - ittalk
 tags: ["RTX", "4070", "4070s", "ffmpeg"]
 ---
 

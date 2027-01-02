@@ -3,7 +3,7 @@ layout: single
 title: "Paint.NET levels 필터 오류 우회법"
 date: 2025-10-29 23:18:00 +0900
 categories:
-  - ITTalk
+  - ittalk
 tags: ["RTX", "Ryzen", "4070", "4070s"]
 ---
 

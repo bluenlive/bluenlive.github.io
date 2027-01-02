@@ -3,7 +3,7 @@ layout: single
 title: "SpaceX는 SPECTRE였던 거냐"
 date: 2026-2-23 16:45:00 +0900
 categories:
-  - JamesBond
+  - jamesbond
 ---
 
 **1967년**에 나온 007 영화인 〈두번산다〉는 아폴로 11호 미션 2년 전에 나온 작품이다.

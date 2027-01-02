@@ -3,7 +3,7 @@ layout: single
 title: "Notepad4 다크 모드 툴바 아이콘 처리 과정"
 date: 2026-11-22 15:46:00 +0900
 categories:
-  - Notepad4
+  - notepad4
 ---
 
 ## 1. Notepad4의 기본 입장은 단일 툴바 이미지 세트 유지

@@ -3,7 +3,7 @@ layout: single
 title: "SRT 자막 관리 도우미 SRTier v5.33 공개"
 date: 2026-12-31 21:26:00 +0900
 categories:
-  - MyProgram
+  - myprogram
 ---
 
 

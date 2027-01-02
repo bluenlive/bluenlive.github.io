@@ -2,7 +2,7 @@
 layout: single
 title: "〈크레이븐 더 헌터〉 8분 클립 공개"
 categories:
-  - MarvelHero
+  - marvelhero
 ---
 
 아무도 기대하지 않는 영화, 스파이더맨이 나오지 않는 스파이더맨 빌런 영화 〈크레이븐 더 헌터〉의 8분 클립이 공개됐다.\

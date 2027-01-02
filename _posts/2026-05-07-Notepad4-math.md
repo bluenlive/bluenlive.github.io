@@ -3,7 +3,7 @@ layout: single
 title: "Notepad4에 적용된 천재적인 수식 계산 아이디어"
 date: 2026-5-7 10:59:00 +0900
 categories:
-  - Notepad4
+  - notepad4
 ---
 
 ## 메모장에도 수식 계산 기능이 있으면 좋잖아?

@@ -3,7 +3,7 @@ layout: single
 title: "윈도우에서도 tar를 쓸 수 있더라"
 date: 2026-8-23 22:01:00 +0900
 categories:
-  - ITTalk
+  - ittalk
 tags: []
 ---
 

@@ -3,7 +3,7 @@ layout: single
 title: "Notepad++에서 Notepad4 기능 지원을 위한 플러그인 v1.01 업뎃"
 date: 2026-05-25 22:29:00 +0900
 categories:
-  - Notepad4
+  - notepad4
 ---
 
 [Notepad++](https://notepad-plus-plus.org/)는 [Notepad4](https://github.com/zufuliu/notepad4)에 비해 **다중 탭**과 **플러그인 기능**으로 무장한 **만능 도구**이다.

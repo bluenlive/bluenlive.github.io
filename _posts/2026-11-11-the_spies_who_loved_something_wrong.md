@@ -3,7 +3,7 @@ layout: single
 title: "The Spy Who ??? Me: 제임스 건과 젠슨 황"
 date: 2026-11-11 22:16:00 +0900
 categories:
-  - JamesBond
+  - jamesbond
 ---
 
 007 시리즈의 고전 〈**나를 사랑한 스파이(The Spy Who Loved Me)**〉.\

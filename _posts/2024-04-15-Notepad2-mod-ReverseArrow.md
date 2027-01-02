@@ -2,7 +2,7 @@
 layout: single
 title: "Notepad2-mod 마우스 커서 뒤집기 삽질기"
 categories:
-  - Notepad4
+  - notepad4
 ---
 
 Notepad2-mod에서는 특정 영역에 마우스 커서를 올리면 좌우가 바뀐 화살표가 표시된다.  

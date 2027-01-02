@@ -3,7 +3,7 @@ layout: single
 title: "Paint.NET 자유 변형(Free Transform) 플러그인 3.14 업데이트"
 date: 2026-7-22 22:15:00 +0900
 categories:
-  - MyProgram
+  - myprogram
 new_ver_app_url: "/myprogram/FreeTransform_5.00/"
 ---
 

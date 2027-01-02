@@ -3,7 +3,7 @@ layout: single
 #classes: wide
 title: "드디어 제대로 영화화된 〈시티헌터〉"
 categories:
-  - Animation
+  - animation
 ---
 
 ## 만화 《시티헌터》

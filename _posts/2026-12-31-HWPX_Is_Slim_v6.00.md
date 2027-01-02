@@ -3,7 +3,7 @@ layout: single
 title: "한/글(HWPX) 파일 압축기(HIS) 6.00 업데이트"
 date: 2026-12-31 23:59:00 +0900
 categories:
-  - MyProgram
+  - myprogram
 ---
 
 잊혀질만 하면 업데이트하던 한/글 파일 압축기를 이번에도 정말 오랜만에 업데이트했다.\

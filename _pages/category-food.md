@@ -1,7 +1,7 @@
 ---
 title: "먹거리"
 layout: archive
-permalink: /food
+permalink: /food/
 ---
 
 

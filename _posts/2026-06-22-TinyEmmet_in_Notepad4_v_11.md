@@ -3,7 +3,7 @@ layout: single
 title: "Notepad4에 적용된 TinyEmmet v1.1 간단 사용법"
 date: 2026-06-22 22:17:00 +0900
 categories:
-  - Notepad4
+  - notepad4
 ---
 
 ## 들어가기에 앞서…

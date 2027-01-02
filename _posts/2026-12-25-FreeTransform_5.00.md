@@ -3,7 +3,7 @@ layout: single
 title: "Paint.NET 자유 변형(Free Transform) 플러그인 5.01 업데이트"
 date: 2026-12-25 19:59:00 +0900
 categories:
-  - MyProgram
+  - myprogram
 ---
 
 ## 개요

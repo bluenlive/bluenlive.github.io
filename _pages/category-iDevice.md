@@ -1,9 +1,9 @@
 ---
 title: "iDevice"
 layout: archive
-permalink: /iDevice
+permalink: /idevice/
 ---
 
 
-{% assign posts = site.categories.iDevice %}
+{% assign posts = site.categories.idevice %}
 {% for post in posts %} {% include archive-single.html type=page.entries_layout %} {% endfor %}

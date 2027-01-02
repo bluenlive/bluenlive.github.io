@@ -3,7 +3,7 @@ layout: single
 #classes: wide
 title: "〈우뢰매〉로 확인한 80년대 강원도 개봉관 일정"
 categories:
-  - MovieTalk
+  - movietalk
 ---
 
 유튜브 《이강민의 잡지사》에서 1980년대까지도 **강원도 탄광촌에서는 개봉관**이 있었다는 얘기를 들었다.\

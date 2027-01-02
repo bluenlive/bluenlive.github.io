@@ -4,7 +4,7 @@ layout: single
 title: "구라제거기(키보드 보안 프로그램 삭제) 7.42 업데이트"
 date: 2025-4-6 22:35:00 +0900
 categories:
-  - HoaxEliminator
+  - hoaxeliminator
 tags: ["activex","nProtect","구라제거기","뱅킹","보안","안랩"]
 new_ver_app_url: "/hoaxeliminator/HoaxEliminator7.45/"
 ---

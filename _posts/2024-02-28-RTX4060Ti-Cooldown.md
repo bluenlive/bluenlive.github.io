@@ -3,7 +3,7 @@ layout: single
 #classes: wide
 title: "RTX 4060 Ti 시스템 온도와의 싸움 2차전"
 categories:
-  - ITTalk
+  - ittalk
 tags: ["RTX", "Ryzen"]
 ---
 

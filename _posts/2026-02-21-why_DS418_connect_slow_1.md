@@ -4,7 +4,7 @@ layout: single
 title: "시놀로지 속도 이슈 #1꞉ 왜 100Mbps인가?"
 date: 2026-2-21 23:59:00 +0900
 categories:
-  - ITTalk
+  - ittalk
 series: "Synology_NAS_Speed_Issue"
 series_title: "시놀로지 NAS 접속 속도 이슈"
 ---

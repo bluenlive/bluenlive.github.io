@@ -2,7 +2,7 @@
 layout: single
 title: "〈데드풀과 울버린〉에서 《Bye Bye Bye》가 나온 이유는?"
 categories:
-  - MarvelHero
+  - marvelhero
 ---
 
 〈데드풀과 울버린〉 오프닝에서 NSYNC의 《Bye Bye Bye》를 들을 수 있다.  

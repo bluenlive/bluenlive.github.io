@@ -3,7 +3,7 @@ layout: single
 #classes: wide
 title: "AMD CPU의 안전한 메모리 속도는?"
 categories:
-  - ITTalk
+  - ittalk
 tags: ["Ryzen", "QVL"]
 ---
 

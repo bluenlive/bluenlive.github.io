@@ -3,7 +3,7 @@ layout: single
 title: "TinyEmmet 테스트 케이스 목록"
 date: 2026-6-18 18:18:00 +0900
 categories:
-  - ITTalk
+  - ittalk
 tags: []
 ---
 

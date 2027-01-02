@@ -3,7 +3,7 @@ layout: single
 title: "MainConcept HEVC Encoder 사실상 종료"
 date: 2026-12-29 22:30:00 +0900
 categories:
-  - ITTalk
+  - ittalk
 ---
 
 RTX 4070 Super에서 사용하던 [MainConcept HEVC 인코더](https://www.mainconcept.com/ffmpeg)가 RTX 5070 Ti로 교체한 뒤부터 동작하지 않았다.\

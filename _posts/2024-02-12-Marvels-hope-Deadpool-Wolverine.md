@@ -3,7 +3,7 @@ layout: single
 #classes: wide
 title: "〈데드풀과 울버린〉 티저 예고편 떴다!!"
 categories:
-  - MarvelHero
+  - marvelhero
 ---
 
 〈데드풀〉, 〈007〉, 〈배트맨〉 등은 내가 너무나 좋아하는 캐릭터들이다.

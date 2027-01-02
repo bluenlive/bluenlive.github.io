@@ -4,7 +4,7 @@ layout: single
 title: "시놀로지 속도 이슈 #3꞉ 희망고문의 끝"
 date: 2026-3-3 0:0:00 +0900
 categories:
-  - ITTalk
+  - ittalk
 series: "Synology_NAS_Speed_Issue"
 series_title: "시놀로지 NAS 접속 속도 이슈"
 ---

@@ -3,7 +3,7 @@ layout: single
 title: "최초 기획 의도대로 된 Paint.NET QuadDroste 플러그인 3.01"
 date: 2026-12-25 20:03:00 +0900
 categories:
-  - MyProgram
+  - myprogram
 ---
 
 Paint.NET용 드로스테(Droste) 효과 플러그인 [QuadDroste](/myprogram/QuadDroste_1.05/)를 v3로 업그레이드했다.\

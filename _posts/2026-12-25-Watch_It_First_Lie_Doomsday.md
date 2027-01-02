@@ -3,7 +3,7 @@ layout: single
 title: "〈둠스데이〉를 보려면 뭘 먼저 봐야 한다는 거짓말에 대하여"
 date: 2026-12-25 23:11:00 +0900
 categories:
-  - MarvelHero
+  - marvelhero
 ---
 
 ## 1. 〈닥터 스트레인지꞉ 대혼돈의 멀티버스〉때에도 했던 거짓말

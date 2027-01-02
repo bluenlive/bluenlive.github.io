@@ -2,7 +2,7 @@
 layout: single
 title: "Notepad2-mod 마우스 커서 뒤집기 삽질기 #2"
 categories:
-  - Notepad4
+  - notepad4
 ---
 
 [이전 글](/notepad4/Notepad2-mod-ReverseArrow/)에서 다뤘던 마우스 커서 뒤집기가 수정되어 간단히 포스팅.

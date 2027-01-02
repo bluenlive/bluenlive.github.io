@@ -4,7 +4,7 @@ layout: single
 title: "시놀로지 속도 이슈 #2꞉ 2.5Gbps라는 꿈"
 date: 2026-2-22 09:44:00 +0900
 categories:
-  - ITTalk
+  - ittalk
 series: "Synology_NAS_Speed_Issue"
 series_title: "시놀로지 NAS 접속 속도 이슈"
 ---

@@ -3,7 +3,7 @@ layout: single
 title: "사진 정리 툴 FPO(Family Photo Organizer) 11.01 업데이트"
 date: 2026-12-31 23:5:00 +0900
 categories:
-  - MyProgram
+  - myprogram
 ---
 
 이제 DSLR 이외의 수많은 장비들이 카메라의 자리를 대신하고 있다.  

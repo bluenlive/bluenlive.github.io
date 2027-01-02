@@ -2,7 +2,7 @@
 layout: single
 title: "사진 정리 툴 FPO(Family Photo Organizer) 9.01 업데이트"
 categories:
-  - MyProgram
+  - myprogram
 new_ver_app_url: "/myprogram/Family-Photo-Organizer-9.24/"
 ---
 

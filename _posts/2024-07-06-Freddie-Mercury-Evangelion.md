@@ -3,7 +3,7 @@ layout: single
 #classes: wide
 title: "프레디 머큐리가 부르는 《잔혹한 천사의 테제》"
 categories:
-  - Animation
+  - animation
 ---
 
 AI가 모창하는 노래 컨텐츠는 이제 너무 많이 나와 식상해졌다.\

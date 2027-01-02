@@ -19,9 +19,9 @@ main:
   - title: Recommended
     sublinks:
       - title: 구라제거기
-        url: /HoaxEliminator
+        url: /hoaxeliminator/
       - title: Notepad4
-        url: /Notepad4
+        url: /notepad4/
       - title: (구) TEUS.me
         url: https://teus.tistory.com/
 
@@ -31,94 +31,94 @@ sidebar-category:
   - title: "영화"
     children:
     - title: "007"
-      url:  "/JamesBond"
-      category: "JamesBond"
+      url:  "/jamesbond/"
+      category: "jamesbond"
       zone: movie
     - title: "DC 히어로"
-      url:  "/DCHero"
-      category: "DCHero"
+      url:  "/dchero/"
+      category: "dchero"
       zone: movie
     - title: "마블 히어로"
-      url:  "/MarvelHero"
-      category: "MarvelHero"
+      url:  "/marvelhero/"
+      category: "marvelhero"
       zone: movie
     - title: "액션 어드벤처"
-      url:  "/ActionAdventure"
-      category: "ActionAdventure"
+      url:  "/actionadventure/"
+      category: "actionadventure"
       zone: movie
     - title: "SF"
-      url:  "/SciFi"
-      category: "SciFi"
+      url:  "/scifi/"
+      category: "scifi"
       zone: movie
     - title: "애니"
-      url:  "/Animation"
-      category: "Animation"
+      url:  "/animation/"
+      category: "animation"
       zone: movie
     - title: "그 외 모든 영화"
-      url:  "/AnyMovies"
-      category: "AnyMovies"
+      url:  "/anymovies/"
+      category: "anymovies"
       zone: movie
     - title: "영화잡담"
-      url:  "/MovieTalk"
-      category: "MovieTalk"
+      url:  "/movietalk/"
+      category: "movietalk"
       zone: movie
   - title: "IT"
     children:
     - title: "구라제거기"
-      url:  "/HoaxEliminator"
-      category: "HoaxEliminator"
+      url:  "/hoaxeliminator/"
+      category: "hoaxeliminator"
       zone: program
     - title: "Notepad4"
-      url:  "/Notepad4"
-      category: "Notepad4"
+      url:  "/notepad4/"
+      category: "notepad4"
       zone: program
     - title: "iDevice"
-      url:  "/iDevice"
-      category: "iDevice"
+      url:  "/idevice/"
+      category: "idevice"
       zone: program
     - title: "자작 프로그램"
-      url:  "/MyProgram"
-      category: "MyProgram"
+      url:  "/myprogram/"
+      category: "myprogram"
       zone: program
     - title: "블로그"
-      url:  "/blog"
+      url:  "/blog/"
       category: "blog"
       zone: dev
     - title: "미디어"
-      url:  "/media"
+      url:  "/media/"
       category: "media"
       zone: dev
     - title: "알고리즘"
-      url:  "/algorithm"
+      url:  "/algorithm/"
       category: "algorithm"
       zone: dev
     - title: "게임"
-      url:  "/game"
+      url:  "/game/"
       category: "game"
       zone: game
     - title: "잡담"
-      url:  "/ITTalk"
-      category: "ITTalk"
+      url:  "/ittalk/"
+      category: "ittalk"
       zone: dev
   - title: "신변잡기"
     children:
     - title: "스위스 여행 2025"
-      url:  "/travel2025"
+      url:  "/travel2025/"
       category: "travel2025"
       zone: life
     - title: "먹거리"
-      url:  "/food"
+      url:  "/food/"
       category: "food"
       zone: life
     - title: "책"
-      url:  "/books"
+      url:  "/books/"
       category: "books"
       zone: life
     - title: "farewell"
-      url:  "/farewell"
+      url:  "/farewell/"
       category: "farewell"
       zone: life
     - title: "기타 등등"
-      url:  "/etc"
+      url:  "/etc/"
       category: "etc"
       zone: life
